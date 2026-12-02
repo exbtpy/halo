@@ -165,7 +165,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Codex", model: "TODO"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}]
+agents: [{name: "Codex", model: "GPT-6-Luna (medium)"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}]
 notes: >-
   Project files live under alonso/. base_commit is the Halo competition-branch tip that work started from (setup.sh writes this locally and does not commit it; committed here with the first change).
   alonso/train/halo_modal.py is the Modal launcher; it writes the --data file to /alonso/data/smoke.jsonl
