@@ -1,0 +1,67 @@
+{
+ "v4b_rows": 605,
+ "new_rows": 315,
+ "total": 920,
+ "specs": 351,
+ "drops": {
+  "filter_or_judge": 36
+ },
+ "new_by_category": {
+  "read_papers": 28,
+  "abstracts": 29,
+  "email_professor": 28,
+  "office_hours": 28,
+  "conference_qa": 25,
+  "applications": 26,
+  "citing": 22,
+  "correct_input": 45,
+  "false_premise": 28,
+  "invented_citation": 24,
+  "identity": 20,
+  "no_invented_name": 12
+ },
+ "new_by_kind": {
+  "academic": 186,
+  "correct_input": 45,
+  "false_premise": 28,
+  "invented_citation": 24,
+  "identity": 20,
+  "normal": 12
+ },
+ "new_by_mode": {
+  "ENGLISH": 231,
+  "STUDY": 75,
+  "GUIDE": 9
+ },
+ "new_by_level": {
+  "B2": 98,
+  "B1": 120,
+  "unknown": 8,
+  "A2": 66,
+  "A1": 23
+ },
+ "specs_by_category": {
+  "read_papers": 32,
+  "abstracts": 32,
+  "email_professor": 32,
+  "office_hours": 28,
+  "conference_qa": 28,
+  "applications": 28,
+  "citing": 28,
+  "correct_input": 46,
+  "false_premise": 33,
+  "invented_citation": 28,
+  "identity": 22,
+  "no_invented_name": 14
+ },
+ "new_from_regeneration": 119,
+ "old_rows_with_contamination_hits": {
+  "g0360": [
+   [
+    "exact_norm",
+    "eval_prompts",
+    "g0029"
+   ]
+  ]
+ }
+}
