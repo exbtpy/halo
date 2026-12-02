@@ -19,7 +19,8 @@ def train(config_text: str, data_text: str, cfg_name: str, extra: str = "", env:
     pathlib.Path("/alonso/data/smoke.jsonl").write_text(data_text)
     # Repo YAMLs point at alonso/data/train_v4b.jsonl (Halo checkout root). Inside the
     # container the uploaded --data file is written to /alonso/data/smoke.jsonl.
-    config_text = config_text.replace("alonso/data/train_v4b.jsonl", "/alonso/data/smoke.jsonl")
+    import re
+    config_text = re.sub(r"alonso/data/train_[\w.-]+\.jsonl", "/alonso/data/smoke.jsonl", config_text)
     cfg = f"/alonso/{cfg_name}"; pathlib.Path(cfg).write_text(config_text)
     subprocess.run("nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; python -c 'import torch,transformers;print(torch.__version__, transformers.__version__)'; cat /workspace/pyproject.toml | grep -m1 '^version' || true", shell=True, cwd="/workspace")
     t0 = time.time()

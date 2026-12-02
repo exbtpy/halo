@@ -1,0 +1,6 @@
+seed 0: n=80 think_tags=0 ends_with_emoji=65 maybe_truncated=65 (of which end in emoji: 65) emoji_rule_fail=50 fail_only_maybe_truncated=9 words max=143 median=97 clean%=2.5 clean%_if_emoji_ending_not_truncation=13.8
+seed 1: n=80 think_tags=0 ends_with_emoji=73 maybe_truncated=73 (of which end in emoji: 73) emoji_rule_fail=54 fail_only_maybe_truncated=8 words max=150 median=90 clean%=2.5 clean%_if_emoji_ending_not_truncation=12.5
+seed 2: n=80 think_tags=0 ends_with_emoji=65 maybe_truncated=65 (of which end in emoji: 65) emoji_rule_fail=53 fail_only_maybe_truncated=11 words max=149 median=95 clean%=0.0 clean%_if_emoji_ending_not_truncation=13.8
+gemma base seed 0: maybe_truncated=21 of which end in emoji=21
+gemma base seed 1: maybe_truncated=21 of which end in emoji=21
+gemma base seed 2: maybe_truncated=20 of which end in emoji=20
