@@ -293,10 +293,10 @@ def main():
     combined = results[2]
 
     lines = []
-    lines.append("# Contamination check: train_v4b vs eval sets")
+    lines.append(f"# Contamination check: {Path(args.train).stem} vs eval sets")
     lines.append("")
     lines.append(f"Command: `python3 {sys.argv[0].split('/')[-1]}`"
-                 f" (defaults: train `{args.train}`, eval `{args.eval}`,"
+                 f" (settings: train `{args.train}`, eval `{args.eval}`,"
                  f" probes `{args.probes}`, word n-gram n={args.ngram_n},"
                  f" Jaccard threshold {args.ngram_threshold})")
     lines.append("")
