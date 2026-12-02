@@ -5,3 +5,7 @@
 - judged_rows*.jsonl: prompt, both replies, judge JSON per prompt.
 - sanity_base.json: base-model check before training (plain-HF assistant-token NLL on 3 train rows + 3 generations).
 Caveat: the judge has a strong position-A bias (pass 1: tuned preferred 29/31 when shown as A, 8/19 as B) and missed several violations found by hand (see the report).
+
+## Contamination check
+- `contamination_check.py`: compares `alonso/data/train_v4b.jsonl` against `alonso/data/eval_prompts.jsonl` and `alonso/eval/compare/probes_academic.jsonl` — exact, normalized (NFKC/case/whitespace, then punctuation-stripped), and word 3-gram Jaccard (threshold 0.5). The shared Alonso system prompt is excluded by design; train assistant turns are checked against eval user turns too. Stdlib-only, CPU, no tokens: `python3 alonso/eval/contamination_check.py`.
+- `contamination_report.md`: the report from the last run (method, thresholds, counts, every flagged pair, score distribution, conclusion).
