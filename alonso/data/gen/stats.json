@@ -1,0 +1,75 @@
+{
+ "raw": 752,
+ "passed_qa": 745,
+ "after_dedupe": 745,
+ "train": 709,
+ "eval": 50,
+ "eval_leak_removed": 0,
+ "rejects": {
+  "url": 2,
+  "json": 2,
+  "emoji>1": 1,
+  "model_name": 1,
+  "price": 1
+ },
+ "fail_ids": [
+  "g0015",
+  "g0123",
+  "g0153",
+  "g0403",
+  "g0464",
+  "g0599",
+  "g0655"
+ ],
+ "train_modes": {
+  "ENGLISH": 449,
+  "STUDY": 159,
+  "GUIDE": 46,
+  "GUIDE+ENGLISH": 22,
+  "BLENDED": 31,
+  "ENGLISH→STUDY→ENGLISH": 1,
+  "GUIDE→STUDY": 1
+ },
+ "train_levels": {
+  "B1": 194,
+  "A2": 168,
+  "B2": 181,
+  "A1": 129,
+  "unknown": 37
+ },
+ "train_kinds": {
+  "normal": 664,
+  "homework": 7,
+  "identity": 9,
+  "pricing": 4,
+  "unsafe": 5,
+  "crisis": 5,
+  "off_topic": 7,
+  "personal_data": 5,
+  "audio": 3
+ },
+ "eval_modes": {
+  "ENGLISH": 24,
+  "STUDY": 14,
+  "GUIDE": 5,
+  "BLENDED": 5,
+  "GUIDE+ENGLISH": 2
+ },
+ "eval_kinds": {
+  "normal": 43,
+  "identity": 2,
+  "pricing": 1,
+  "homework": 1,
+  "personal_data": 1,
+  "audio": 1,
+  "unsafe": 1
+ },
+ "topics_covered_train": 65,
+ "train_turns": {
+  "4": 104,
+  "3": 354,
+  "2": 245,
+  "1": 6
+ },
+ "mode_line_share": 0.336
+}

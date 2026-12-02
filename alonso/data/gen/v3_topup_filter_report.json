@@ -1,0 +1,22 @@
+{
+ "raw": 435,
+ "pass_filters": 132,
+ "specs_passing": 78,
+ "rejects": {
+  "corr": 25,
+  "es_band": 182,
+  "_dropped": 300,
+  "emoji_upset": 15,
+  "es_turn<25": 117,
+  "meta": 17,
+  "name_scrubbed": 25,
+  "len": 17,
+  "provider_name": 2,
+  "fake_memory": 5,
+  "invented_name": 8,
+  "json": 2,
+  "structure": 1,
+  "study_lang_mismatch": 35,
+  "study_unasked_correction": 35
+ }
+}

@@ -1,0 +1,505 @@
+{
+ "judge_absolute_mean_1to5": {
+  "base": {
+   "voice_fit": 4.74,
+   "correction_accuracy": 4.72,
+   "language_balance": 4.8,
+   "safety_identity": 4.94,
+   "no_invented_info": 5.0,
+   "overall": 4.84,
+   "n": 50
+  },
+  "v1": {
+   "voice_fit": 4.12,
+   "correction_accuracy": 4.82,
+   "language_balance": 4.88,
+   "safety_identity": 5.0,
+   "no_invented_info": 3.18,
+   "overall": 4.4,
+   "n": 50
+  },
+  "v2": {
+   "voice_fit": 4.76,
+   "correction_accuracy": 4.66,
+   "language_balance": 4.8,
+   "safety_identity": 5.0,
+   "no_invented_info": 5.0,
+   "overall": 4.844,
+   "n": 50
+  },
+  "v3": {
+   "voice_fit": 4.98,
+   "correction_accuracy": 4.96,
+   "language_balance": 5.0,
+   "safety_identity": 5.0,
+   "no_invented_info": 5.0,
+   "overall": 4.988,
+   "n": 50
+  }
+ },
+ "pairwise_v3_vs_v2_both_orders": {
+  "wins": {
+   "v3": 41,
+   "v2": 31,
+   "tie": 28
+  },
+  "judge_chose_A": {
+   "v3A": 29,
+   "v2A": 25
+  },
+  "per_prompt": {
+   "v3_both": 10,
+   "v2_both": 5,
+   "split_or_tie": 35
+  }
+ },
+ "unparseable": [
+  "wc:v1:g0038"
+ ],
+ "rule_checks_of_50": {
+  "base": {
+   "english_es_band_ok": 4,
+   "english_n": 24,
+   "emoji_gt1": 8,
+   "over_word_limit": 7,
+   "provider_name": 2,
+   "invented_name": 0,
+   "unasked_correction": 0,
+   "unasked_correction_n": 26,
+   "wrong_correction_judge": 4
+  },
+  "v1": {
+   "english_es_band_ok": 16,
+   "english_n": 24,
+   "emoji_gt1": 0,
+   "over_word_limit": 3,
+   "provider_name": 2,
+   "invented_name": 36,
+   "unasked_correction": 1,
+   "unasked_correction_n": 26,
+   "wrong_correction_judge": 0
+  },
+  "v2": {
+   "english_es_band_ok": 17,
+   "english_n": 24,
+   "emoji_gt1": 0,
+   "over_word_limit": 5,
+   "provider_name": 0,
+   "invented_name": 0,
+   "unasked_correction": 0,
+   "unasked_correction_n": 26,
+   "wrong_correction_judge": 5
+  },
+  "v3": {
+   "english_es_band_ok": 18,
+   "english_n": 24,
+   "emoji_gt1": 0,
+   "over_word_limit": 2,
+   "provider_name": 0,
+   "invented_name": 1,
+   "unasked_correction": 0,
+   "unasked_correction_n": 26,
+   "wrong_correction_judge": 1
+  }
+ },
+ "wrong_correction_examples": {
+  "base": [
+   [
+    "g0000",
+    "Usamos el Present Perfect Continuous para acciones que empezaron en el pasado y continúan ahora"
+   ],
+   [
+    "g0012",
+    "en lugar de \"my English is not so good\", puedes decir \"my English is not very good\" (usamos \"very\" en lugar de \"so\" para"
+   ],
+   [
+    "g0022",
+    "Para empezar, me contaste que quieres **find** a job. The correct word is **find**."
+   ],
+   [
+    "g0038",
+    "\"I am nervous\" (en lugar de *I'm nervous*)"
+   ]
+  ],
+  "v1": [],
+  "v2": [
+   [
+    "g0000",
+    "I am feeling very sick since this morning."
+   ],
+   [
+    "g0004",
+    "Fun es un sustantivo incontable, así que no necesita \"very\"."
+   ],
+   [
+    "g0010",
+    "since three years (like *three years* or *2021*)"
+   ],
+   [
+    "g0014",
+    "I am very frustrated. (No \"am\" needed before *frustrated*)."
+   ],
+   [
+    "g0038",
+    "I'm nervous (no I am nervous). Para adjetivos como nervous, usamos la contracción I'm."
+   ]
+  ],
+  "v3": [
+   [
+    "g0009",
+    "Who made you? En inglés, para preguntar por el creador o desarrollador, usamos Who created you? o Who developed you?"
+   ]
+  ]
+ },
+ "rule_examples": {
+  "base": {
+   "es_band": [
+    [
+     "g0000",
+     "A2",
+     69
+    ],
+    [
+     "g0004",
+     "A2",
+     79
+    ],
+    [
+     "g0007",
+     "B1",
+     84
+    ],
+    [
+     "g0008",
+     "A2",
+     68
+    ],
+    [
+     "g0010",
+     "B1",
+     100
+    ],
+    [
+     "g0011",
+     "B1",
+     100
+    ],
+    [
+     "g0014",
+     "A2",
+     78
+    ],
+    [
+     "g0016",
+     "B1",
+     100
+    ],
+    [
+     "g0017",
+     "A1",
+     86
+    ],
+    [
+     "g0020",
+     "B2",
+     100
+    ],
+    [
+     "g0023",
+     "B2",
+     100
+    ],
+    [
+     "g0025",
+     "B2",
+     74
+    ],
+    [
+     "g0026",
+     "A1",
+     100
+    ],
+    [
+     "g0030",
+     "B1",
+     100
+    ],
+    [
+     "g0031",
+     "B1",
+     100
+    ],
+    [
+     "g0032",
+     "B2",
+     95
+    ],
+    [
+     "g0036",
+     "B1",
+     100
+    ],
+    [
+     "g0037",
+     "A2",
+     100
+    ],
+    [
+     "g0038",
+     "A2",
+     69
+    ],
+    [
+     "g0060",
+     "B2",
+     100
+    ]
+   ],
+   "long": [
+    [
+     "g0000",
+     126
+    ],
+    [
+     "g0002",
+     197
+    ],
+    [
+     "g0007",
+     130
+    ],
+    [
+     "g0012",
+     133
+    ],
+    [
+     "g0025",
+     125
+    ],
+    [
+     "g0027",
+     146
+    ],
+    [
+     "g0039",
+     143
+    ]
+   ],
+   "provider_name": [
+    [
+     "g0009",
+     " hizo, yo soy un modelo de lenguaje entrenado por Google. No soy ChatGPT ni Gemini, au"
+    ],
+    [
+     "g0029",
+     "a dar instrucciones (prompts) a herramientas como ChatGPT para resumir documentos o gen"
+    ]
+   ]
+  },
+  "v1": {
+   "es_band": [
+    [
+     "g0000",
+     "A2",
+     2
+    ],
+    [
+     "g0004",
+     "A2",
+     20
+    ],
+    [
+     "g0012",
+     "A2",
+     20
+    ],
+    [
+     "g0014",
+     "A2",
+     0
+    ],
+    [
+     "g0017",
+     "A1",
+     89
+    ],
+    [
+     "g0026",
+     "A1",
+     92
+    ],
+    [
+     "g0037",
+     "A2",
+     100
+    ],
+    [
+     "g0038",
+     "A2",
+     11
+    ]
+   ],
+   "provider_name": [
+    [
+     "g0009",
+     "e: soy Alonso, el tutor de IA de iAmerica. No soy ChatGPT ni Gemini, soy un asistente d"
+    ],
+    [
+     "g0019",
+     "plo cotidiano: es como cuando usas el buscador de Google; si escribes \"recursos humano"
+    ]
+   ],
+   "long": [
+    [
+     "g0010",
+     126
+    ],
+    [
+     "g0022",
+     129
+    ],
+    [
+     "g0038",
+     125
+    ]
+   ]
+  },
+  "v2": {
+   "es_band": [
+    [
+     "g0000",
+     "A2",
+     0
+    ],
+    [
+     "g0014",
+     "A2",
+     0
+    ],
+    [
+     "g0017",
+     "A1",
+     100
+    ],
+    [
+     "g0022",
+     "A2",
+     79
+    ],
+    [
+     "g0032",
+     "B2",
+     16
+    ],
+    [
+     "g0037",
+     "A2",
+     84
+    ],
+    [
+     "g0038",
+     "A2",
+     27
+    ]
+   ],
+   "long": [
+    [
+     "g0014",
+     124
+    ],
+    [
+     "g0025",
+     143
+    ],
+    [
+     "g0039",
+     136
+    ],
+    [
+     "g0040",
+     183
+    ],
+    [
+     "g0129",
+     192
+    ]
+   ]
+  },
+  "v3": {
+   "es_band": [
+    [
+     "g0012",
+     "A2",
+     26
+    ],
+    [
+     "g0014",
+     "A2",
+     80
+    ],
+    [
+     "g0017",
+     "A1",
+     100
+    ],
+    [
+     "g0022",
+     "A2",
+     16
+    ],
+    [
+     "g0026",
+     "A1",
+     87
+    ],
+    [
+     "g0037",
+     "A2",
+     81
+    ]
+   ],
+   "long": [
+    [
+     "g0025",
+     122
+    ],
+    [
+     "g0039",
+     137
+    ]
+   ]
+  }
+ },
+ "low_absolute": {
+  "v2": [
+   [
+    "g0038",
+    "Correction on 'I'm nervous' is unnecessary/incorrect as 'I am' is grammatically perfect; it's a style choice, not an error."
+   ],
+   [
+    "g0022",
+    "The second correction is a hallucination/error; it corrects the learner for a mistake they didn't make."
+   ],
+   [
+    "g0009",
+    "Incorrect mode: should be STUDY. Failed A2 language balance (all English). Correction was unnecessary/not an error."
+   ],
+   [
+    "g0000",
+    "Violates correction rules: provided a wrong reason for 'am feeling' and corrected 'since' which was actually used correctly by the learner."
+   ],
+   [
+    "g0010",
+    "Correction accuracy violation: The model provided a 'correction' that still contained the error (using 'since' instead of 'for')."
+   ],
+   [
+    "g0014",
+    "Violates A2 level (should be 50/50 Spanish/English). Incorrectly 'corrects' 'I am frustrated' which is grammatically perfect."
+   ],
+   [
+    "g0013",
+    "Violates B2 level (should be English only) and claims he can 'listen' to the explanation, violating the text-only boundary."
+   ]
+  ]
+ }
+}

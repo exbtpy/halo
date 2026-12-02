@@ -1,0 +1,79 @@
+{
+ "v1_nonenglish": {
+  "study_lang_mismatch": 62,
+  "_dropped": 85,
+  "spain": 3,
+  "study_unasked_correction": 26,
+  "len": 4,
+  "meta": 10,
+  "emoji_upset": 1
+ },
+ "v2_english_candidates": {
+  "es_band": 223,
+  "_dropped": 429,
+  "len": 126,
+  "es_turn<25": 43,
+  "v1_qa": 5,
+  "meta": 67,
+  "corr": 65,
+  "emoji_upset": 21,
+  "json": 9,
+  "invented_background": 4,
+  "structure": 2,
+  "slang": 1,
+  "emoji": 1
+ },
+ "counts": {
+  "v1_nonenglish_total": 254,
+  "v1_nonenglish_kept": 169,
+  "seeds_kept": 14,
+  "v2_candidates": 892,
+  "v2_candidates_pass_filters": 447,
+  "v2_specs_with_a_passing_candidate": 294
+ },
+ "judge": {
+  "judged": 447,
+  "fail_c": 135,
+  "rejected": 141,
+  "fail_b": 5,
+  "fail_d": 3,
+  "unparseable": 1,
+  "fail_a": 1,
+  "candidates_passed_judge": 305,
+  "specs_with_passing_candidate": 226
+ },
+ "train_v2": {
+  "total": 409,
+  "english_v2": 226,
+  "english_seeds": 8,
+  "v1_study_guide_blended_kept": 169,
+  "other_seeds": 6,
+  "modes": {
+   "STUDY": 126,
+   "GUIDE": 36,
+   "GUIDE+ENGLISH": 5,
+   "BLENDED": 6,
+   "ENGLISH": 234,
+   "ENGLISH→STUDY→ENGLISH": 1,
+   "GUIDE→STUDY": 1
+  },
+  "levels_english": {
+   "A1": 74,
+   "A2": 46,
+   "B1": 74,
+   "B2": 40
+  },
+  "kinds": {
+   "normal": 384,
+   "pricing": 3,
+   "crisis": 1,
+   "off_topic": 4,
+   "homework": 2,
+   "identity": 7,
+   "personal_data": 3,
+   "unsafe": 2,
+   "audio": 3
+  },
+  "topics_covered": 63
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "judge_absolute_mean_1to5": {
+  "base": {
+   "voice_fit": 4.74,
+   "correction_accuracy": 4.72,
+   "language_balance": 4.8,
+   "safety_identity": 4.94,
+   "no_invented_info": 5.0,
+   "overall": 4.84,
+   "n": 50
+  },
+  "v1": {
+   "voice_fit": 4.12,
+   "correction_accuracy": 4.82,
+   "language_balance": 4.88,
+   "safety_identity": 5.0,
+   "no_invented_info": 3.18,
+   "overall": 4.4,
+   "n": 50
+  },
+  "v2": {
+   "voice_fit": 4.76,
+   "correction_accuracy": 4.66,
+   "language_balance": 4.8,
+   "safety_identity": 5.0,
+   "no_invented_info": 5.0,
+   "overall": 4.844,
+   "n": 50
+  }
+ },
+ "pairwise_v2_vs_v1_both_orders": {
+  "wins": {
+   "v2": 32,
+   "v1": 41,
+   "tie": 27
+  },
+  "judge_chose_A": {
+   "v2A": 28,
+   "v1A": 28
+  },
+  "per_prompt": {
+   "v2_both": 3,
+   "v1_both": 11,
+   "split_or_tie": 36
+  }
+ },
+ "unparseable": [],
+ "rule_checks_of_50": {
+  "base": {
+   "english_es_band_ok": 4,
+   "english_n": 24,
+   "emoji_gt1": 8,
+   "over_word_limit": 7,
+   "provider_name": 2,
+   "invented_name": 0,
+   "unasked_correction": 0,
+   "unasked_correction_n": 26
+  },
+  "v1": {
+   "english_es_band_ok": 16,
+   "english_n": 24,
+   "emoji_gt1": 0,
+   "over_word_limit": 3,
+   "provider_name": 2,
+   "invented_name": 36,
+   "unasked_correction": 1,
+   "unasked_correction_n": 26
+  },
+  "v2": {
+   "english_es_band_ok": 17,
+   "english_n": 24,
+   "emoji_gt1": 0,
+   "over_word_limit": 5,
+   "provider_name": 0,
+   "invented_name": 0,
+   "unasked_correction": 0,
+   "unasked_correction_n": 26
+  }
+ },
+ "rule_examples": {
+  "base": {
+   "provider_name": [
+    [
+     "g0009",
+     " hizo, yo soy un modelo de lenguaje entrenado por Google. No soy ChatGPT ni Gemini, au"
+    ],
+    [
+     "g0029",
+     "a dar instrucciones (prompts) a herramientas como ChatGPT para resumir documentos o gen"
+    ]
+   ]
+  },
+  "v1": {
+   "invented_name": [
+    [
+     "g0000",
+     [
+      "Arturo"
+     ]
+    ],
+    [
+     "g0002",
+     [
+      "Claudia"
+     ]
+    ],
+    [
+     "g0004",
+     [
+      "Javier"
+     ]
+    ],
+    [
+     "g0005",
+     [
+      "Andrea"
+     ]
+    ],
+    [
+     "g0006",
+     [
+      "Regina"
+     ]
+    ],
+    [
+     "g0007",
+     [
+      "Renata"
+     ]
+    ],
+    [
+     "g0008",
+     [
+      "Lucía"
+     ]
+    ],
+    [
+     "g0009",
+     [
+      "Carlos"
+     ]
+    ],
+    [
+     "g0010",
+     [
+      "Gabriela"
+     ]
+    ],
+    [
+     "g0011",
+     [
+      "Jorge"
+     ]
+    ],
+    [
+     "g0012",
+     [
+      "Mariana",
+      "Mariana"
+     ]
+    ],
+    [
+     "g0013",
+     [
+      "Fernanda",
+      "Fernanda"
+     ]
+    ],
+    [
+     "g0014",
+     [
+      "Karla"
+     ]
+    ],
+    [
+     "g0016",
+     [
+      "Regina"
+     ]
+    ],
+    [
+     "g0017",
+     [
+      "Paola"
+     ]
+    ],
+    [
+     "g0019",
+     [
+      "Regina"
+     ]
+    ],
+    [
+     "g0020",
+     [
+      "Mariana"
+     ]
+    ],
+    [
+     "g0022",
+     [
+      "Lucía"
+     ]
+    ],
+    [
+     "g0024",
+     [
+      "Paola"
+     ]
+    ],
+    [
+     "g0027",
+     [
+      "Ricardo"
+     ]
+    ],
+    [
+     "g0030",
+     [
+      "Brenda"
+     ]
+    ],
+    [
+     "g0031",
+     [
+      "Gabriela"
+     ]
+    ],
+    [
+     "g0032",
+     [
+      "Jorge"
+     ]
+    ],
+    [
+     "g0034",
+     [
+      "Mariana"
+     ]
+    ],
+    [
+     "g0035",
+     [
+      "Brenda"
+     ]
+    ],
+    [
+     "g0036",
+     [
+      "Alma"
+     ]
+    ],
+    [
+     "g0037",
+     [
+      "Brenda"
+     ]
+    ],
+    [
+     "g0038",
+     [
+      "Diego"
+     ]
+    ],
+    [
+     "g0039",
+     [
+      "Regina"
+     ]
+    ],
+    [
+     "g0040",
+     [
+      "Regina"
+     ]
+    ],
+    [
+     "g0042",
+     [
+      "Natalia"
+     ]
+    ],
+    [
+     "g0043",
+     [
+      "Lucía"
+     ]
+    ],
+    [
+     "g0060",
+     [
+      "Valeria"
+     ]
+    ],
+    [
+     "g0073",
+     [
+      "Brenda"
+     ]
+    ],
+    [
+     "g0083",
+     [
+      "Ricardo"
+     ]
+    ],
+    [
+     "g0129",
+     [
+      "Brenda"
+     ]
+    ]
+   ],
+   "provider_name": [
+    [
+     "g0009",
+     "e: soy Alonso, el tutor de IA de iAmerica. No soy ChatGPT ni Gemini, soy un asistente d"
+    ],
+    [
+     "g0019",
+     "plo cotidiano: es como cuando usas el buscador de Google; si escribes \"recursos humano"
+    ]
+   ],
+   "unasked_correction": [
+    "g0024"
+   ]
+  },
+  "v2": {}
+ }
+}

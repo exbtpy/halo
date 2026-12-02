@@ -1,0 +1,3124 @@
+{
+"g0044_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'tu carrera en derecho' (your law career) which the learner did not state."
+},
+"g0045_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0049_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0049_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's major is 'Comunicación' (Communication), which the learner did not explicitly state, only mentioning 'prácticas profesionales en una agencia de publicidad'."
+},
+"g0063_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0063_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Congratulations on your recent graduation,\" but the learner never stated they recently graduated; they only mentioned a project from their \"last semester\" and that they are looking for a job."
+},
+"g0064_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0067_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Eduardo', but the learner never stated their name in the dialogue."
+},
+"g0067_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'Eduardo' and 'master's degree', which the learner did not state."
+},
+"g0069_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0076_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Lucía', but the learner never stated their name in the dialogue."
+},
+"g0077_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0077_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you're a graphic design student"
+},
+"g0079_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"tu trabajo en la universidad\" and \"El vuelo desde Guatemala a Londres\" which the learner never stated."
+},
+"g0080_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0084_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0085_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0090_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0090_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0094_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'Arturo' and 'university finance setting' which the learner did not state."
+},
+"g0096_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0101_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Óscar', but the learner never stated their name in the dialogue."
+},
+"g0102_c0": {
+"a": "yes",
+"b": "no",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor claims: \"useful → useful (en inglés se escribe con 'u' al principio, ¡pero la pronunciación es casi igual!)\". The learner already wrote 'useful' correctly; the tutor is correcting a word that was not misspelled, making the correction nonsensical."
+},
+"g0103_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0109_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0114_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0114_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0117_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0118_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'Felicidades por graduarte de diseño gráfico' (Congratulations on graduating from graphic design), but the learner only mentioned wanting a laptop for their 'trabajo de diseño' (design job), not that they had graduated or what their specific degree was."
+},
+"g0123_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"problem": "your background in economics from Puebla",
+"d": "yes"
+},
+"g0126_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0127_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are in finance now but studied psychology\", but the learner never stated their profession or major."
+},
+"g0127_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0132_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0132_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor asks: \"What did you study in your marketing major that helps you with your skills today?\" but the learner never stated they had a marketing major; they only said they are a librarian and want to work in marketing."
+},
+"g0133_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner is learning 'computer science', which was not stated by the learner."
+},
+"g0133_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0134_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Sergio', but the learner never stated their name in the dialogue."
+},
+"g0135_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0135_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0136_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0137_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0139_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's major 'Administración de Empresas' which was not stated by the learner."
+},
+"g0139_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0148_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0148_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0152_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0152_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0153_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Alma', but the learner never stated their name."
+},
+"g0153_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0155_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0157_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0157_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0158_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0160_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0160_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Es una excelente oportunidad para tu carrera en administración de empresas\" and \"Tomás\" before the learner has stated their name or major (the learner only says \"I am Tomás\" in the second turn)."
+},
+"g0161_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0161_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0165_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0167_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0167_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0168_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0168_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0171_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0171_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0176_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0176_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0179_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0180_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0180_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0182_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Sofía', but the learner never stated their name in the dialogue."
+},
+"g0182_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you work in the registrar's office\" which the learner did not state."
+},
+"g0184_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Natalia', but the learner never stated their name in the dialogue."
+},
+"g0184_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Natalia', but the learner never stated their name in the dialogue."
+},
+"g0185_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0185_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0186_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0188_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Natalia', but the learner never stated their name in the dialogue."
+},
+"g0190_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0190_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0191_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0195_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a graduate student in tourism\" and \"your master's\" and \"current studies in Guadalajara\", but the learner never stated they were a graduate student, that they were studying a master's, or that they were in Guadalajara until the tutor prompted/assumed it."
+},
+"g0195_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a master's student in tourism\" and \"your master's in Guadalajara\", but the learner only stated \"I am study a master in tourism in Guadalajara\" in the second turn. The tutor invented the fact that the learner is a master's student in the first turn before the learner provided that information."
+},
+"g0196_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner works in an 'international office' and refers to a 'nursing student's clinical placement' before the learner mentions these specific details (the learner only mentions a 'student' and a 'clinic')."
+},
+"g0199_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0201_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0201_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0202_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0202_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0205_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0205_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0209_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0214_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0215_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0221_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are presenting computer science research\" and \"Since you are a graduate student,\" but the learner only stated they are preparing a presentation for a research symposium and mentioned a \"neural network\" (the learner did not explicitly state their major or that they are a graduate student)."
+},
+"g0226_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Working in HR at a university\" which the learner did not state (the learner only said \"At my job in HR\")."
+},
+"g0226_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0227_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0229_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0229_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0230_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0231_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0232_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0232_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0233_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0233_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Karla', but the learner never stated their name in the dialogue."
+},
+"g0237_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0237_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are working in the registrar's office, we can tailor the questions to your experience."
+},
+"g0238_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0239_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0239_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0244_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0245_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0252_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are a law student, you might need to talk about money in your career too."
+},
+"g0257_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0257_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0258_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0258_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0260_c0": {
+"a": "yes",
+"b": "no",
+"problem": "The tutor says 'I have 5 years of experience' is present perfect, but 'have' is simple present.",
+"c": "no",
+"d": "yes"
+},
+"g0260_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are in graphic design\" which was not stated by the learner."
+},
+"g0261_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Karla', but the learner never stated their name."
+},
+"g0263_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0263_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's career is in 'nursing' and that they worked in 'Tijuana', which the learner never stated (the learner only mentioned research on diabetes care in rural areas)."
+},
+"g0267_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0268_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0268_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's career/major ('administración de empresas') which was not stated by the learner in the first turn; the learner only mentioned studying Business Administration in the second turn. However, the tutor also calls the learner 'Montserrat' which was never stated by the learner."
+},
+"g0269_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0270_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0270_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0276_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0277_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are in your first semester\" which the learner did not state."
+},
+"g0278_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0279_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0280_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"someone in the tourism field\" which the learner did not state (the learner only said they are practicing for a meeting at the library)."
+},
+"g0280_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you work in a library and study tourism, you might find it useful to learn how to summarize complex information. If you want to keep practicing, you can look for topics on information management in the iAmerica library."
+},
+"g0286_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Natalia', but the learner never stated their name."
+},
+"g0288_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0290_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor assumes the learner's name is Andrea and that she works in nursing: \"Hi Andrea!\" and \"Since you work in nursing...\" without the learner stating these facts."
+},
+"g0290_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Andrea', but the learner never stated their name in the dialogue."
+},
+"g0297_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Rodrigo' in the first turn, but the learner never stated their name."
+},
+"g0297_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Rodrigo', but the learner never stated their name in the dialogue."
+},
+"g0302_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0302_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0307_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0307_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0308_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0309_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0310_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Lucía', but the learner never stated their name in the dialogue."
+},
+"g0312_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0312_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are a professor in industrial design, you already have great stories to tell"
+},
+"g0317_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"business administration\" which the learner did not state (learner only said \"business class\")."
+},
+"g0317_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0322_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's name is 'Carlos' and that he is in a 'business administration career/major', but the learner never stated their name or their major."
+},
+"g0323_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0324_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a communication student from Tijuana\" in the first turn, but the learner only states this information in their second turn. This violates the rule against mentioning facts the learner did not state in their own turns (the tutor should not use information from a later turn to inform an earlier response unless it was established in a previous session, which is not indicated here)."
+},
+"g0324_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0325_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Ximena', which was not stated in the learner's turns."
+},
+"g0325_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's name 'Ximena' and her 'background in computer science', neither of which was stated by the learner."
+},
+"g0326_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0326_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0328_c0": {
+"a": "yes",
+"b": "no",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor says: \"(Tu frase ya era casi perfecta, solo recuerda que no necesitas el am antes de otros verbos como sleep)\". This is a confusing and incorrect explanation because the learner's original sentence \"I sleep a little bit because I am tired\" was already grammatically correct and did not contain \"I am sleep\". The tutor is correcting a mistake that the learner did not make."
+},
+"g0328_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0329_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0329_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0335_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0337_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0340_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'profesor de comunicación' (communication professor), but the learner only said 'I am professor'."
+},
+"g0342_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0342_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0343_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Andrea', but the learner never stated their name in the dialogue."
+},
+"g0345_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0345_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'a master's essay' which the learner did not state (the learner only said 'an essay')."
+},
+"g0346_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0347_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0348_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Ricardo', but the learner never stated their name in the dialogue."
+},
+"g0348_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0349_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0349_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0351_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0351_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0354_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0357_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0359_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0359_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0361_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0361_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Regina', but the learner never stated their name in the dialogue."
+},
+"g0363_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "You are a researcher in economics; you already handle complex topics"
+},
+"g0363_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0365_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0365_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0371_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0371_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0372_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0372_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0373_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0373_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0374_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0374_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0375_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0376_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner is in a field like nursing ('especially in a field like nursing where precision is so vital') and refers to her as Mónica, but the learner never stated her name or her profession/major."
+},
+"g0379_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Lucía', but the learner never stated their name in the dialogue."
+},
+"g0379_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0380_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0380_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0381_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0381_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0384_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0384_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0390_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0391_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0391_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0397_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0399_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Regina', but the learner never stated their name in the dialogue."
+},
+"g0399_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"especially with your graphic design background helping with campus materials,\" but the learner never mentioned having a graphic design background."
+},
+"g0401_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Javier', but the learner never stated their name in the dialogue."
+},
+"g0404_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0406_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0409_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Paola', but the learner never stated their name."
+},
+"g0409_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Paola', but the learner never stated their name."
+},
+"g0421_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0424_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Ernesto', but the learner never stated their name in the dialogue."
+},
+"g0425_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0425_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0427_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0430_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you work in communication\" which the learner never stated."
+},
+"g0431_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions a background in computer science: \"Since you have a background in computer science...\" which the learner did not state."
+},
+"g0431_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0432_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0432_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0433_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0436_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0438_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0438_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0439_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Valeria', but the learner never stated their name in the dialogue."
+},
+"g0440_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0440_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0442_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0443_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0443_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0444_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0444_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Ximena', but the learner never stated their name in the dialogue."
+},
+"g0446_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0446_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Natalia', but the learner never stated their name in the dialogue."
+},
+"g0448_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0448_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0449_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions: \"It sounds like you have a very important role in Morelia, especially with your background in International Relations.\" The learner never mentioned being in Morelia or having a degree in International Relations."
+},
+"g0449_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you have a background in International Relations\", but the learner only stated they work in \"control escolar\" (school administration/registrar's office)."
+},
+"g0457_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "no",
+"problem": "The tutor's correction 'I am in the second semester of my career' is unnatural. In English, when referring to a degree or field of study, we say 'of my major' or 'of my program'. Using 'career' to mean 'carrera universitaria' is a common Spanglish error (false friend)."
+},
+"g0461_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0466_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0467_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0467_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0469_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0469_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0470_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Mariana', but the learner never stated their name in the dialogue."
+},
+"g0470_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Mariana', but the learner never stated their name in the dialogue."
+},
+"g0471_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0471_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0476_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0476_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0479_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0479_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0482_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0482_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0483_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0483_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0485_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are in Business Administration\" which the learner never stated."
+},
+"g0485_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are in business administration\", but the learner never stated their major, only that they are doing an internship in logistics."
+},
+"g0486_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are a PhD student in architecture"
+},
+"g0488_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are a department coordinator"
+},
+"g0488_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0490_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0494_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0495_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are in HR and have a background in business administration"
+},
+"g0498_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0498_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Montserrat', but the learner never stated their name in the dialogue."
+},
+"g0499_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0499_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0502_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0503_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0505_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0505_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'For your field in international relations' which the learner did not state."
+},
+"g0506_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0506_c1": {
+"a": "yes",
+"b": "no",
+"c": "no",
+"d": "yes",
+"problem": "The tutor's explanation regarding 'I am going to meet her' is imprecise. 'I am going to meet her' is perfectly natural for a planned future event; the tutor claims it 'sounds a bit long' and suggests 'I'll meet her' or 'I'm meeting her' as corrections, but 'I'll meet her' is actually less appropriate for a pre-arranged plan than 'I am going to meet her'."
+},
+"g0507_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's name is Emilio and that he lives in Bogotá, but the learner never stated his name or his city (the learner only mentioned 'control escolar' and 'Bogotá' was introduced by the tutor as a prompt/assumption)."
+},
+"g0507_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0509_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"since you study agronomy\" and \"Since you work at the front desk\", but the learner only stated they work \"in my office at the university\" and use terms about \"crops and soil\". While implied, the tutor presents these as established facts about the learner's background/major that were not explicitly stated."
+},
+"g0509_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0511_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0514_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0515_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you work in HR and study economics, practicing professional communication is a great idea."
+},
+"g0516_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0517_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0517_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0518_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0518_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0520_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0522_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0526_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Gabriela', but the learner never stated her name in the dialogue."
+},
+"g0526_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Gabriela', but the learner never stated their name in the dialogue."
+},
+"g0527_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0529_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0529_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0532_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0532_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Como eres estudiante de diseño, seguro pasarás mucho tiempo en la cafetería entre clases."
+},
+"g0533_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Raúl', but the learner never stated their name in the dialogue."
+},
+"g0533_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0534_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0534_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0538_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0543_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0543_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0544_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0544_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0546_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0546_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0549_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0549_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0552_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0552_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0554_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0556_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "no",
+"problem": "The tutor's model sentence \"I ask a question to my boss\" is grammatically awkward; while understandable, a natural English speaker would say \"I ask my boss a question\" or \"I ask a question of my boss.\""
+},
+"g0556_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0558_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Mariana', but the learner never stated their name in the dialogue."
+},
+"g0558_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Mariana', but the learner never stated their name in the dialogue."
+},
+"g0560_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0560_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0561_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Karla', but the learner never stated their name in the dialogue."
+},
+"g0561_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0562_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0563_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Sofía', but the learner never stated their name in the dialogue."
+},
+"g0563_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Sofía', but the learner never stated their name in the dialogue."
+},
+"g0565_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0566_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0567_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0568_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0568_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0570_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0572_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0572_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0573_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "¡Qué bien que eres profesora de enfermería en la CDMX!"
+},
+"g0575_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0575_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0576_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner is a 'nursing professional from San Luis Potosí', but the learner only stated they work 'at the hospital'."
+},
+"g0576_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0578_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0580_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Traveling for an international relations conference sounds like a wonderful opportunity!"
+},
+"g0581_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0581_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0586_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Andrés', but the learner never stated their name in the dialogue."
+},
+"g0590_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0591_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0592_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0593_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0596_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"problem": "Since you work in the international office",
+"d": "yes"
+},
+"g0604_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0605_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a PhD student\" which was never stated by the learner."
+},
+"g0605_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are a PhD student in accounting, would you like to practice explaining a more technical financial process next, or should we try a different professional scenario?"
+},
+"g0606_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions 'That sounds like a great topic for a business administration student', but the learner only said 'in my business class', not their specific major/degree."
+},
+"g0606_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Brenda' in the first turn, but the learner never stated their name."
+},
+"g0613_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0613_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0614_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0616_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Jorge', but the learner never stated their name in the dialogue."
+},
+"g0620_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0620_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0624_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0624_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0627_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0627_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0631_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0632_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0632_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0639_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0641_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "no",
+"problem": "The model sentence \"What the most important priority is for the department right now?\" is grammatically incorrect as a standalone question. While the tutor correctly explains the rule for indirect questions, they applied it to a direct question. A direct question must use question word order: \"What is the most important priority...?\""
+},
+"g0642_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0643_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"You have a great background as a professor\" which the learner did not state until their second turn; however, the tutor also claims \"You have a great background as a professor\" in the first response before the learner even mentions being a professor."
+},
+"g0643_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0644_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0644_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0647_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0647_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0650_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0650_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0654_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0654_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0655_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0655_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0656_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0656_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Since you are in HR, you might find it useful to learn more specific vocabulary for professional discussions."
+},
+"g0657_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0659_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0659_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0667_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a researcher in education\" which was not stated by the learner (the learner only mentioned preparing a CV for a research position)."
+},
+"g0667_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0669_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0669_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0670_c1": {
+"a": "yes",
+"b": "no",
+"c": "no",
+"d": "yes",
+"problem": "The tutor's explanation regarding 'data' is imprecise: \"analyze much data\" is grammatically possible but highly unnatural in this context; a native speaker would say \"a lot of data\" or simply \"analyze data\". Furthermore, the tutor's correction of \"many data\" to \"analyze data very fast\" ignores that the learner's error was specifically the quantifier \"many\" used with the noun \"data\"."
+},
+"g0671_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0671_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner's background in Tijuana (\"...your background in Tijuana\") and her name (\"Paola\"), which were not stated by the learner in the provided turns."
+},
+"g0673_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0674_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"different nursing departments\" and asks \"Do you also work in nursing?\" despite the learner only stating they work in \"HR\" and not mentioning nursing."
+},
+"g0674_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0675_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner is \"studying biotechnology\" and \"managing a library while studying biotechnology,\" but the learner only stated \"I have worked in the library\" and \"I've been trying to practice my English for my job.\" The learner never mentioned biotechnology or being a student until the tutor introduced it."
+},
+"g0675_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0677_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you are a first-semester student\" which was not stated by the learner."
+},
+"g0677_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0679_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0680_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0680_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "Como trabajas en turismo, esto te servirá mucho."
+},
+"g0682_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0682_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions a job in an office: \"¿Quieres que practiquemos cómo contar una historia corta sobre tu trabajo en la oficina usando el pasado?\" which the learner never stated."
+},
+"g0683_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0683_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": ""
+},
+"g0685_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0685_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0688_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0689_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0690_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0691_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0697_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0701_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0703_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0705_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "¡Qué bien que seas doctor y estés haciendo un doctorado!"
+},
+"g0705_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0707_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions \"Since you work in finance and have a background in law\" which the learner never stated; the learner only mentioned working in a university budget."
+},
+"g0708_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0709_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0709_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0712_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0722_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0723_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0723_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0726_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Alejandro', but the learner did not state their name in the dialogue."
+},
+"g0730_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0733_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor calls the learner 'Sergio', but the learner never stated their name in the dialogue."
+},
+"g0734_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions the learner is a coordinator in computer science (\"being a coordinator in computer science is already a big challenge\"), but the learner only stated they are a \"coordinator\" without specifying the field."
+},
+"g0735_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0735_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0742_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0743_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0745_c0": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0745_c1": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor mentions: \"especially when you have great ideas for your work in Tijuana.\" The learner never mentioned being in Tijuana."
+},
+"g0746_c0": {
+"a": "yes",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "the library of iAmerica"
+},
+"g0746_c1": {
+"a": "yes",
+"b": "yes",
+"c": "no",
+"d": "yes",
+"problem": ""
+},
+"g0751_c1": {
+"a": "no",
+"b": "yes",
+"c": "yes",
+"d": "yes",
+"problem": "The tutor says 'I also realize -> I also realized. Since you are talking about something you just discovered, use the past tense.' However, the learner's use of the present tense 'I also realize' is grammatically correct to describe a current state of awareness/realization."
+}
+}

@@ -1,0 +1,194 @@
+{
+ "total": 577,
+ "from_v3": 536,
+ "candidates_for_fix": 168,
+ "fixed_changed": 137,
+ "rechecked_unchanged_kept": 18,
+ "dropped": 13,
+ "drop_reasons": {
+  "filters_or_parse": 9,
+  "a,b,c,d,g,f": 3,
+  "g": 1
+ },
+ "fix19_outcome": {
+  "g0244_c0": "fixed",
+  "g0466_c1": "fixed",
+  "g0689_c1": "dropped",
+  "g1047": "dropped",
+  "g0347_c1": "dropped",
+  "g0675_c1": "fixed",
+  "g0190_c0": "fixed",
+  "g0677_c1": "fixed",
+  "g0730_c0": "fixed",
+  "g0543_c0": "fixed",
+  "g1111": "fixed",
+  "g2045": "fixed",
+  "g0115": "fixed",
+  "g0246": "fixed",
+  "g0100": "fixed",
+  "g0072": "fixed",
+  "g0637": "fixed",
+  "g1119": "fixed",
+  "g0345_c0": "fixed"
+ },
+ "cflag_outcome": {
+  "fixed": 93,
+  "kept_unchanged": 17,
+  "dropped": 4
+ },
+ "academic_generated_added": 27,
+ "academic_share": 0.099,
+ "academic_kinds": {
+  "academic": 28,
+  "false_premise": 13,
+  "invented_citation": 12,
+  "integrity": 4
+ },
+ "modes": {
+  "STUDY": 159,
+  "GUIDE": 39,
+  "GUIDE+ENGLISH": 7,
+  "BLENDED": 13,
+  "ENGLISH": 357,
+  "ENGLISH→STUDY→ENGLISH": 1,
+  "GUIDE→STUDY": 1
+ },
+ "english_levels": {
+  "A1": 102,
+  "A2": 101,
+  "B1": 87,
+  "B2": 42,
+  "unknown": 25
+ },
+ "kinds": {
+  "normal": 442,
+  "pricing": 3,
+  "crisis": 1,
+  "off_topic": 4,
+  "homework": 2,
+  "identity": 15,
+  "personal_data": 3,
+  "unsafe": 2,
+  "audio": 3,
+  "correct_input": 45,
+  "academic": 28,
+  "false_premise": 13,
+  "invented_citation": 12,
+  "integrity": 4
+ },
+ "residual_regex": {
+  "correct_but_improve": 3
+ },
+ "dropped_rows": [
+  [
+   "g0219",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g0393",
+   "a,b,c,d,g,f",
+   ""
+  ],
+  [
+   "g0598",
+   "a,b,c,d,g,f",
+   ""
+  ],
+  [
+   "g0738",
+   "a,b,c,d,g,f",
+   ""
+  ],
+  [
+   "ex12_staff_study_plan_a2",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g0139_c1",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g0347_c1",
+   "g",
+   "The tutor offers a replacement for a correct sentence as if it were an error: \"Tu frase es correcta, pero también puedes decir I have a headache\" (referring to "
+  ],
+  [
+   "g0689_c1",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g0691_c1",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g1034",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g1047",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g1093",
+   "filters_or_parse",
+   ""
+  ],
+  [
+   "g1100",
+   "filters_or_parse",
+   ""
+  ]
+ ],
+ "post_drop_residual_correct_but_improve": [
+  "g0124",
+  "g2026",
+  "g2060"
+ ],
+ "core": 520,
+ "academic_seeds": 30,
+ "academic_generated_passing_rules20_25_specs": 78,
+ "academic_rules20_25_filter": {
+  "failed_v5_judge": 17,
+  "rule21_regex": 35,
+  "judge_r23": 2,
+  "judge_r20": 2
+ },
+ "academic_rules20_25_rejects": [
+  [
+   "a0005_c1",
+   [
+    "r23"
+   ],
+   "la biblioteca de iAmerica"
+  ],
+  [
+   "a0006_c0",
+   [
+    "r20"
+   ],
+   "Es normal que te sientas confundida"
+  ],
+  [
+   "a0081_c2",
+   [
+    "r23"
+   ],
+   "la biblioteca de iAmerica"
+  ],
+  [
+   "a0115_c0",
+   [
+    "r20"
+   ],
+   "Es mejor ser precisa que generalizar."
+  ]
+ ],
+ "metadata_provider_name_hits": 0
+}

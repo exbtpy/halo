@@ -1,0 +1,55 @@
+# Alonso FULL run (NOT STARTED) — Gemma 4 E4B-it LoRA SFT through Halo on 1x L40S. Launch with --env HALO_FLEX_SLIDING=0 (see README).
+# Based on examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml + Gemma-4 specifics from examples/sft/gemma4/.
+model_name_or_path: google/gemma-4-E4B-it
+attn_implementation: sdpa            # Gemma 4: no flash path (human-docs/models.md)
+# E4B ships an audio tower that transformers can't run under SDPA (ValueError: Gemma4AudioModel does not support SDPA).
+# Alonso is text-only, so drop the audio tower at load (its checkpoint weights are then unused).
+model_init_kwargs:
+  audio_config: null
+
+dataset:
+- /alonso/data/smoke.jsonl   # halo_modal.py writes the --data file here; pass ../data/train.jsonl
+conversation_field: messages
+test_size: 0.05
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 3.0
+
+max_length: 2048
+packing: true
+
+output_dir: /ckpt/alonso-gemma4-e4b-lora-v1
+eval_strategy: steps
+eval_steps: 20
+save_strategy: steps
+save_steps: 40
+save_total_limit: 2
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2

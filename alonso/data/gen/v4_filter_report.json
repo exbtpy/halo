@@ -1,0 +1,20 @@
+{
+ "raw": 300,
+ "pass_filters": 147,
+ "rejects": {
+  "es_band": 97,
+  "_dropped": 145,
+  "emoji_upset": 15,
+  "v1_qa": 6,
+  "emoji": 1,
+  "corr": 15,
+  "es_turn<25": 26,
+  "len": 7,
+  "json": 2,
+  "meta": 5,
+  "fake_memory": 2,
+  "study_lang_mismatch": 6,
+  "study_unasked_correction": 6,
+  "invented_name": 1
+ }
+}

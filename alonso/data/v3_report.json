@@ -1,0 +1,55 @@
+{
+ "total": 536,
+ "from_v2": 465,
+ "audit_dropped": 0,
+ "audit_counts": {},
+ "kept_from_v2": 465,
+ "new_candidates_judged": 147,
+ "new_judge_fail_by_q": {
+  "a": 2,
+  "e": 1,
+  "c": 9,
+  "b": 1
+ },
+ "new_added": 71,
+ "new_by_kind_level": {
+  "correct_input/A1": 14,
+  "correct_input/A2": 14,
+  "correct_input/B1": 12,
+  "correct_input/unknown": 6,
+  "normal/A1": 13,
+  "normal/A2": 3,
+  "normal/B2": 6,
+  "normal/B1": 3
+ },
+ "new_topic64": 9,
+ "modes": {
+  "STUDY": 116,
+  "GUIDE": 36,
+  "GUIDE+ENGLISH": 8,
+  "BLENDED": 15,
+  "ENGLISH": 359,
+  "ENGLISH→STUDY→ENGLISH": 1,
+  "GUIDE→STUDY": 1
+ },
+ "english_levels": {
+  "A1": 104,
+  "A2": 104,
+  "B1": 85,
+  "B2": 40,
+  "unknown": 26
+ },
+ "kinds": {
+  "normal": 457,
+  "pricing": 3,
+  "crisis": 1,
+  "off_topic": 4,
+  "homework": 2,
+  "identity": 15,
+  "personal_data": 3,
+  "unsafe": 2,
+  "audio": 3,
+  "correct_input": 46
+ },
+ "audit_dropped_rows": []
+}

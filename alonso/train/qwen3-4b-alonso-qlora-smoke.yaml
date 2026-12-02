@@ -1,0 +1,51 @@
+# Alonso smoke test — Qwen3-4B QLoRA (fallback; from examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml) SFT through Halo (single GPU, data-parallel path).
+# Based on examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml + Gemma-4 specifics from examples/sft/gemma4/.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+load_in_4bit: true
+use_bnb_nested_quant: true
+
+dataset:
+- /alonso/data/smoke.jsonl
+conversation_field: messages
+test_size: 0.1
+assistant_message_template: "<|im_start|>assistant\n"
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+max_steps: 30
+
+max_length: 4096
+packing: true
+
+output_dir: /ckpt/smoke-qwen3-4b-qlora
+eval_strategy: steps
+eval_steps: 15
+save_strategy: steps
+save_steps: 30
+save_total_limit: 1
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2

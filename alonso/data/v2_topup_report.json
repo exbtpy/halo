@@ -1,0 +1,56 @@
+{
+ "total": 465,
+ "kept_from_v2": 394,
+ "topup_added": 71,
+ "topup_candidates_judged": 132,
+ "topup_judge_fail_by_q": {
+  "c": 16,
+  "d": 1,
+  "b": 2,
+  "a": 1
+ },
+ "topup_mode_level": {
+  "ENGLISH/A2": 42,
+  "ENGLISH/unknown": 20,
+  "GUIDE+ENGLISH/A2": 1,
+  "GUIDE+ENGLISH/B1": 1,
+  "GUIDE+ENGLISH/B2": 1,
+  "ENGLISH/A1": 3,
+  "ENGLISH/B1": 3
+ },
+ "topup_topic": {
+  "61": 3,
+  "64": 0
+ },
+ "topup_kinds": {
+  "normal": 63,
+  "identity": 8
+ },
+ "all_modes": {
+  "ENGLISH": 297,
+  "STUDY": 116,
+  "GUIDE": 36,
+  "GUIDE+ENGLISH": 8,
+  "BLENDED": 6,
+  "ENGLISH\u2192STUDY\u2192ENGLISH": 1,
+  "GUIDE\u2192STUDY": 1
+ },
+ "english_levels": {
+  "A1": 77,
+  "A2": 87,
+  "B1": 73,
+  "B2": 40,
+  "unknown": 20
+ },
+ "all_kinds": {
+  "normal": 432,
+  "identity": 15,
+  "off_topic": 4,
+  "pricing": 3,
+  "personal_data": 3,
+  "audio": 3,
+  "homework": 2,
+  "unsafe": 2,
+  "crisis": 1
+ }
+}

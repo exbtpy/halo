@@ -1,0 +1,6 @@
+__pycache__/
+*.safetensors
+.env
+*.token
+data/gen/prompts_*.jsonl
+data/gen/raw_*.jsonl

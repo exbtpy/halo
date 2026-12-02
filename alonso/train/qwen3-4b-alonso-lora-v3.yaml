@@ -1,0 +1,56 @@
+# Alonso v3 recipe on Qwen3-4B-Instruct-2507: bf16 LoRA SFT through Halo on 1x L40S. NOT RUN YET.
+# Adapted from gemma4-e4b-alonso-lora-v3.yaml so the two tutors differ only in the base model: same data (train_v3.jsonl),
+# split, LoRA shape and targets, optimizer, schedule, epochs, batch, max_length and packing. Only the model-specific lines change:
+#   - model, chat-template assistant marker, pad token
+#   - no Gemma-only fixes (no audio_config; HALO_FLEX_SLIDING=0 is not needed, because Qwen3 doesn't use sliding-window attention, but passing it is harmless)
+# Not QLoRA: the older qwen3-4b-alonso-qlora-smoke.yaml loads in 4 bit, which would add a quantization difference to the comparison. 4B in bf16 fits an L40S (48 GB).
+# Checkpoint to compare: the final one (Gemma v3 used its final checkpoint-100). Qwen's step count can differ a little because its tokenizer packs differently.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507   # non-thinking instruct variant: its chat template adds no <think> blocks
+attn_implementation: sdpa                         # same kernel family as the Gemma run
+
+dataset:
+- /alonso/data/smoke.jsonl   # halo_modal.py writes the --data file here; pass ../data/train_v3.jsonl
+conversation_field: messages
+test_size: 0.05
+assistant_message_template: "<|im_start|>assistant\n"
+pad_token: <|endoftext|>
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 2.0
+
+max_length: 2048
+packing: true
+
+output_dir: /ckpt/alonso-qwen3-4b-lora-v3
+eval_strategy: steps
+eval_steps: 20
+save_strategy: steps
+save_steps: 40
+save_total_limit: 2
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
