@@ -24,10 +24,10 @@ Metric: share of replies that pass every rule check, in percent, mean over sampl
 ## How to reproduce
 
 ```bash
-python3 alonso/eval/eval_submit.py --base google/gemma-4-E4B-it --adapter /ckpt/alonso-gemma4-e4b-lora-v4b/checkpoint-TODO --seeds 0,1,2 --out alonso/eval/submit_gemma
+python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 --out alonso/eval/submit_gemma
 ```
 
-Needs 1 GPU. Intended hardware: H100. Runtime in minutes is unset. Train first with `halo launch sft alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml` (or the Modal wrapper in `alonso/train/halo_modal.py`, passing `--data alonso/data/train_v4b.jsonl`). `HALO_FLEX_SLIDING=0` is optional on H100 and untested there.
+To score the trained model, run the same command and change only the `--model` value to its local adapter, merged-model directory or full-model directory. For a LoRA adapter, `--base-model` defaults to `google/gemma-4-E4B-it` and can be overridden. Needs 1 GPU. Intended hardware: H100. Runtime in minutes is unset. Train first with `halo launch sft alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml` (or the Modal wrapper in `alonso/train/halo_modal.py`, passing `--data alonso/data/train_v4b.jsonl`). `HALO_FLEX_SLIDING=0` is optional on H100 and untested there.
 
 ## What it builds on
 
@@ -41,4 +41,4 @@ Training data is synthetic. Rule checks are cheap signals; wrong corrections of 
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @exbtpy, YYYY-MM-DD -->
+- Rules read and accepted by: @exbtpy, 2026-12-02
