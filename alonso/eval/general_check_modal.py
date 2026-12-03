@@ -106,7 +106,7 @@ def score_tool(outputs, items):
 
 @app.function(image=image, gpu=os.environ.get("HALO_GPU", "L40S"), timeout=75 * 60, volumes={"/cache": hf_cache, "/ckpt": ckpt},
               secrets=[modal.Secret.from_name("huggingface")])
-def run(family: str, variants: str, ifeval_n: int, mmlu_per_subject: int, gsm8k_n: int) -> str:
+def run(family: str, variants: str, ifeval_n: int, mmlu_per_subject: int, gsm8k_n: int, tasks: str = "ifeval,gsm8k,mmlu,tool", tag: str = "") -> str:
     import time, pathlib
     ckpt.reload(); f = FAM[family]
     from lm_eval import simple_evaluate
@@ -127,18 +127,27 @@ def run(family: str, variants: str, ifeval_n: int, mmlu_per_subject: int, gsm8k_
         r = {}
         for task, kw in (("ifeval", dict(limit=ifeval_n, num_fewshot=0)), ("gsm8k", dict(limit=gsm8k_n, num_fewshot=5, fewshot_as_multiturn=True)),
                          ("mmlu", dict(limit=mmlu_per_subject, num_fewshot=0))):
-            out = simple_evaluate(model=lm, tasks=[task], apply_chat_template=True, random_seed=0, numpy_random_seed=0, torch_random_seed=0, fewshot_random_seed=0, **kw)
+            if task not in tasks.split(","): continue
+            out = simple_evaluate(model=lm, tasks=[task], apply_chat_template=True, random_seed=0, numpy_random_seed=0, torch_random_seed=0, fewshot_random_seed=0,
+                                  log_samples=(task == "ifeval"), **kw)
             r[task] = {k: v2 for k, v2 in out["results"].get(task, {}).items() if isinstance(v2, (int, float))}
+            if task == "ifeval":  # keep the per-prompt replies for diagnosis
+                smp = [{"prompt": x["doc"]["prompt"], "ids": x["doc"]["instruction_id_list"], "resp": x["resps"][0][0] if x["resps"] else "",
+                        "strict": x.get("prompt_level_strict_acc")} for x in out["samples"]["ifeval"]]
+                pathlib.Path("/ckpt/general_check").mkdir(exist_ok=True)
+                pathlib.Path(f"/ckpt/general_check/{family}_{v}_ifeval_samples{tag}.json").write_text(json.dumps(smp, ensure_ascii=False)); ckpt.commit()
             print(v, task, r[task], flush=True)
+        if "tool" not in tasks.split(","):
+            r["secs"] = round(time.time() - tv); res["variants"][v] = r; continue
         msgs = [[{"role": "system", "content": sys_t}, {"role": "user", "content": q}] for q, _, _ in items]
         outs = lm.model.chat(msgs, SamplingParams(temperature=0, max_tokens=200), lora_request=lm.lora_request, use_tqdm=False)
         r["tool_use"] = score_tool([o.outputs[0].text for o in outs], items); print(v, "tool_use", r["tool_use"], flush=True)
         r["secs"] = round(time.time() - tv); res["variants"][v] = r
-        pathlib.Path("/ckpt/general_check").mkdir(exist_ok=True); pathlib.Path(f"/ckpt/general_check/{family}.json").write_text(json.dumps(res, indent=1)); ckpt.commit()
-    res["total_secs"] = round(time.time() - t0); pathlib.Path(f"/ckpt/general_check/{family}.json").write_text(json.dumps(res, indent=1)); ckpt.commit(); hf_cache.commit()
+        pathlib.Path("/ckpt/general_check").mkdir(exist_ok=True); pathlib.Path(f"/ckpt/general_check/{family}{tag}.json").write_text(json.dumps(res, indent=1)); ckpt.commit()
+    res["total_secs"] = round(time.time() - t0); pathlib.Path(f"/ckpt/general_check/{family}{tag}.json").write_text(json.dumps(res, indent=1)); ckpt.commit(); hf_cache.commit()
     return json.dumps(res)
 
 
 @app.local_entrypoint()
-def main(family: str, variants: str = "base,v5,v6b", ifeval_n: int = 200, mmlu_per_subject: int = 8, gsm8k_n: int = 200):
-    print(run.remote(family, variants, ifeval_n, mmlu_per_subject, gsm8k_n))
+def main(family: str, variants: str = "base,v5,v6b", ifeval_n: int = 200, mmlu_per_subject: int = 8, gsm8k_n: int = 200, tasks: str = "ifeval,gsm8k,mmlu,tool", tag: str = ""):
+    print(run.remote(family, variants, ifeval_n, mmlu_per_subject, gsm8k_n, tasks, tag))
