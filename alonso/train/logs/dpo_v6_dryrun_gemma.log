@@ -1,0 +1,4 @@
+472 valid pairs from alonso/data/dpo_v6.jsonl
+tokenization: {"pairs": 472, "prefix_mismatch": 0, "sequences_over_max_length": 0, "mean_prompt_tokens": 727.2, "mean_chosen_tokens": 145.8, "mean_rejected_tokens": 184.8, "max_seq_tokens": 1431, "total_sequence_tokens": 842603}
+config: {"beta": 0.1, "lr": 2e-05, "loss_type": ["sigmoid"], "epochs": 2.0, "effective_batch": 8, "max_length": 2048, "train_pairs": 448, "steps_per_epoch": 56, "total_steps": 112, "base_model": "/workspace/dpo-v6-work/tok_gemma-4-E4B-it", "adapter": "/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", "output_dir": "/ckpt/alonso-gemma4-e4b-lora-v6", "hf_repo": "exbtpy/alonso-gemma4-e4b-lora-v6", "push": false}
+DRY_RUN_OK
