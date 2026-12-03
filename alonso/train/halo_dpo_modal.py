@@ -49,13 +49,14 @@ def merge(family: str) -> str:
 
 
 @app.function(image=image, gpu=os.environ.get("HALO_GPU", "H200"), timeout=int(os.environ.get("HALO_TIMEOUT_MIN", "60")) * 60, volumes=VOLS, secrets=SECRETS)
-def train(family: str, extra: str, suffix: str, epochs: float, lr: float) -> str:
+def train(family: str, extra: str, suffix: str, epochs: float, lr: float, data_file: str = "dpo_v6.jsonl", sft_weight: float = 0.0, warmup: int = 6) -> str:
     import json, time, pathlib
     ckpt.reload(); f = FAM[family]; out = f["out"] + suffix
-    rows = [json.loads(l) for l in open("/alonso/data/dpo_v6.jsonl")]
+    rows = [json.loads(l) for l in open(f"/alonso/data/{data_file}")]
     os.makedirs("/tmp/d", exist_ok=True)
     with open("/tmp/d/dpo.jsonl", "w") as fh:  # only the three columns Halo's DPO reads
         for r in rows: fh.write(json.dumps({"prompt": r["prompt"], "chosen": r["chosen"], "rejected": r["rejected"]}, ensure_ascii=False) + "\n")
+    loss_yaml = "loss_type: sigmoid\n" if sft_weight <= 0 else f"loss_type: [sigmoid, sft]\nloss_weights: [1.0, {sft_weight}]\n"
     cfg = f"""# Alonso v6 DPO via Halo 1.3.0: fresh LoRA on the merged v5 model (reference = merged v5, adapter off)
 model_name_or_path: {f['merged']}
 attn_implementation: sdpa
@@ -63,8 +64,7 @@ attn_implementation: sdpa
 dataset: /tmp/d/dpo.jsonl
 test_size: 0.05
 beta: 0.1
-loss_type: sigmoid
-use_peft: true
+{loss_yaml}use_peft: true
 lora_r: 32
 lora_alpha: 64
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
@@ -75,7 +75,7 @@ gradient_checkpointing: true
 gradient_checkpointing_kwargs: {{use_reentrant: false}}
 learning_rate: {lr}
 lr_scheduler_type: cosine
-warmup_steps: 6
+warmup_steps: {warmup}
 num_train_epochs: {epochs}
 max_length: 2048
 output_dir: {out}
@@ -110,9 +110,9 @@ def combine(family: str, dpo_dir: str, final_suffix: str = "") -> str:
 
 
 @app.local_entrypoint()
-def main(stage: str, family: str, extra: str = "", suffix: str = "", epochs: float = 2.0, lr: float = 2e-5, dpo_dir: str = "", final_suffix: str = ""):
+def main(stage: str, family: str, extra: str = "", suffix: str = "", epochs: float = 2.0, lr: float = 2e-5, dpo_dir: str = "", final_suffix: str = "", data_file: str = "dpo_v6.jsonl", sft_weight: float = 0.0, warmup: int = 6):
     assert family in FAM
     if stage == "merge": print(merge.remote(family))
-    elif stage == "train": print(train.remote(family, extra, suffix, epochs, lr))
+    elif stage == "train": print(train.remote(family, extra, suffix, epochs, lr, data_file, sft_weight, warmup))
     elif stage == "combine": print(combine.remote(family, dpo_dir or FAM[family]["out"], final_suffix))
     else: raise SystemExit("stage must be merge|train|combine")
