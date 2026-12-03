@@ -71,3 +71,14 @@ python3 alonso/demo/smoke_test.py      # 3 prompts x 2 models -> alonso/demo/smo
 - Gemma 4 LoRA on vLLM: the vLLM `k_eq_v` LoRA bug (vllm#66902) affects layers without `v_proj`, mainly larger Gemma 4 sizes; it was reported fixed in vLLM #61267. Compare the first replies against `alonso/eval/results_v5_h100` to confirm the adapter behaves as in the evals.
 - `--max-lora-rank 32` must be at least the adapter's `r`.
 - `--limit-mm-per-prompt.image 0` and `.audio 0` and the L4 memory fit are untested; if vLLM fails to start, raise `accelerator` to `A100` or `H100` in `truss_gemma/config.yaml`, or drop `--max-model-len` pressure.
+
+## Modal hosting (current)
+
+The demo is also deployed as a Modal web app (`modal_app.py`): one L4, max 1 container, scale to zero after 180 s idle, behind a shared-password login (user `alonso`, password in the Modal secret `alonso-demo-gate`; the HF read token comes from the Modal secret `huggingface`).
+
+```bash
+modal deploy alonso/demo/modal_app.py
+DEMO_URL=... DEMO_PASSWORD=... python3 alonso/demo/modal_smoke_test.py   # writes smoke_test.md
+```
+
+The Gradio app lives in `hf_space/` and is unchanged between Modal and a Hugging Face Space; the adapter version is set in `hf_space/config.json`.

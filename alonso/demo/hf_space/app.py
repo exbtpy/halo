@@ -21,6 +21,7 @@ LABEL = CONFIG["label"]
 TOKEN = os.environ.get("HF_TOKEN")
 HAS_GPU = torch.cuda.is_available()  # True on ZeroGPU (patched by `spaces`) and on dedicated GPUs
 
+STOP_MARKER = "\nmodel\n"
 FOOTER = "Built for the White Circle Halo Competition; trained with Halo."
 LEVELS = ["unknown", "A1", "A2", "B1", "B2"]
 MODES = ["auto", "ENGLISH", "STUDY", "GUIDE"]
@@ -66,6 +67,8 @@ def generate(messages, use_adapter, seed):
     kwargs = dict(
         max_new_tokens=SAMPLING["max_new_tokens"], do_sample=True, temperature=SAMPLING["temperature"],
         top_p=SAMPLING["top_p"], top_k=SAMPLING["top_k"], pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id,
+        # The v5 adapter occasionally (1 of 240 eval generations) runs on into a fake "model" turn after its reply; stop there.
+        stop_strings=[STOP_MARKER], tokenizer=tokenizer,
     )
     started = time.time()
     with torch.no_grad():
@@ -74,7 +77,8 @@ def generate(messages, use_adapter, seed):
         else:
             with model.disable_adapter():
                 out = model.generate(**encoded, **kwargs)
-    reply = tokenizer.decode(out[0, encoded["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+    reply = tokenizer.decode(out[0, encoded["input_ids"].shape[1]:], skip_special_tokens=True)
+    reply = reply.split(STOP_MARKER)[0].strip()
     return reply, time.time() - started
 
 
@@ -123,5 +127,11 @@ with gr.Blocks(title="Alonso demo") as demo:
     clear.click(lambda: ("", [], [], [], [], ""), None, outputs)
     gr.Markdown(f"<sub>{FOOTER}</sub>")
 
+def auth_pair():
+    """Optional shared-password gate: set DEMO_PASSWORD (a Space/Modal secret) to require a login. User name: alonso."""
+    password = os.environ.get("DEMO_PASSWORD")
+    return ("alonso", password) if password else None
+
+
 if __name__ == "__main__":
-    demo.queue().launch()
+    demo.queue().launch(auth=auth_pair())
