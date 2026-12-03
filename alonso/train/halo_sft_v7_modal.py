@@ -34,13 +34,13 @@ def merge(family: str) -> str:
     ckpt.commit(); hf_cache.commit(); return f"merge {family} exit={rc}"
 
 @app.function(image=image, gpu=os.environ.get("HALO_GPU", "H200"), timeout=60 * 60, volumes=VOLS, secrets=SECRETS)
-def train(family: str, lr: float, epochs: float, extra: str) -> str:
+def train(family: str, lr: float, epochs: float, extra: str, data: str = "train_v7.jsonl", suffix: str = "") -> str:
     import time, pathlib
     ckpt.reload(); f = FAM[family]
     y = open(f["yaml"]).read()
     y = re.sub(r"(?m)^model_name_or_path:.*$", f"model_name_or_path: {f['merged']}", y)
-    y = re.sub(r"alonso/data/train_[\w.-]+\.jsonl", "/alonso/data/train_v7.jsonl", y)
-    y = re.sub(r"(?m)^output_dir:.*$", f"output_dir: {f['out']}", y)
+    y = re.sub(r"alonso/data/train_[\w.-]+\.jsonl", f"/alonso/data/{data}", y)
+    y = re.sub(r"(?m)^output_dir:.*$", f"output_dir: {f['out']}{suffix}", y)
     y = re.sub(r"(?m)^learning_rate:.*$", f"learning_rate: {lr}", y)
     y = re.sub(r"(?m)^num_train_epochs:.*$", f"num_train_epochs: {epochs}", y)
     y = re.sub(r"(?m)^warmup_steps:.*$", "warmup_steps: 5", y)
@@ -51,17 +51,17 @@ def train(family: str, lr: float, epochs: float, extra: str) -> str:
     _sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
     t0 = time.time(); rc = _sh(f"halo launch sft /tmp/sft_v7.yaml {extra}"); wall = time.time() - t0
     print(f"WALL_SECONDS={wall:.1f} EXIT={rc}", flush=True)
-    _sh(f"ls {f['out']}"); ckpt.commit(); hf_cache.commit()
+    _sh(f"ls {f['out']}{suffix}"); ckpt.commit(); hf_cache.commit()
     return f"train {family} exit={rc} wall={wall:.1f}s"
 
 @app.function(image=image, cpu=4, memory=32768, timeout=20 * 60, volumes=VOLS, secrets=SECRETS)
-def combine(family: str, new_dir: str) -> str:
+def combine(family: str, new_dir: str, suffix: str = "") -> str:
     ckpt.reload(); f = FAM[family]
-    rc = _sh(f"python3 /alonso/train/combine_adapters.py --v5 {f['start']} --dpo {new_dir} --out {f['final']}/final", cwd="/alonso")
+    rc = _sh(f"python3 /alonso/train/combine_adapters.py --v5 {f['start']} --dpo {new_dir} --out {f['final']}{suffix}/final", cwd="/alonso")
     ckpt.commit(); return f"combine {family} exit={rc}"
 
 @app.local_entrypoint()
-def main(stage: str, family: str, lr: float = 1e-4, epochs: float = 1.0, extra: str = "", new_dir: str = ""):
+def main(stage: str, family: str, lr: float = 1e-4, epochs: float = 1.0, extra: str = "", new_dir: str = "", data: str = "train_v7.jsonl", suffix: str = ""):
     if stage == "merge": print(merge.remote(family))
-    elif stage == "train": print(train.remote(family, lr, epochs, extra))
-    elif stage == "combine": print(combine.remote(family, new_dir))
+    elif stage == "train": print(train.remote(family, lr, epochs, extra, data, suffix))
+    elif stage == "combine": print(combine.remote(family, new_dir, suffix))
