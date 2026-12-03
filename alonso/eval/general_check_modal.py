@@ -130,15 +130,18 @@ def run(family: str, variants: str, ifeval_n: int, mmlu_per_subject: int, gsm8k_
             if task not in tasks.split(","): continue
             out = simple_evaluate(model=lm, tasks=[task], apply_chat_template=True, random_seed=0, numpy_random_seed=0, torch_random_seed=0, fewshot_random_seed=0,
                                   log_samples=(task == "ifeval"), **kw)
-            r[task] = {k: v2 for k, v2 in out["results"].get(task, {}).items() if isinstance(v2, (int, float))}
+            r[task] = {k: float(v2) for k, v2 in out["results"].get(task, {}).items() if isinstance(v2, (int, float))}
             if task == "ifeval":  # keep the per-prompt replies for diagnosis
                 smp = [{"prompt": x["doc"]["prompt"], "ids": x["doc"]["instruction_id_list"], "resp": x["resps"][0][0] if x["resps"] else "",
                         "strict": x.get("prompt_level_strict_acc")} for x in out["samples"]["ifeval"]]
                 pathlib.Path("/ckpt/general_check").mkdir(exist_ok=True)
                 pathlib.Path(f"/ckpt/general_check/{family}_{v}_ifeval_samples{tag}.json").write_text(json.dumps(smp, ensure_ascii=False)); ckpt.commit()
             print(v, task, r[task], flush=True)
+            pathlib.Path("/ckpt/general_check").mkdir(exist_ok=True)
+            pathlib.Path(f"/ckpt/general_check/{family}{tag}.json").write_text(json.dumps({"family": family, "variants": {v: r}, "partial": True}, indent=1)); ckpt.commit()
         if "tool" not in tasks.split(","):
-            r["secs"] = round(time.time() - tv); res["variants"][v] = r; continue
+            r["secs"] = round(time.time() - tv); res["variants"][v] = r
+            pathlib.Path(f"/ckpt/general_check/{family}{tag}.json").write_text(json.dumps(res, indent=1)); ckpt.commit(); continue
         msgs = [[{"role": "system", "content": sys_t}, {"role": "user", "content": q}] for q, _, _ in items]
         outs = lm.model.chat(msgs, SamplingParams(temperature=0, max_tokens=200), lora_request=lm.lora_request, use_tqdm=False)
         r["tool_use"] = score_tool([o.outputs[0].text for o in outs], items); print(v, "tool_use", r["tool_use"], flush=True)
