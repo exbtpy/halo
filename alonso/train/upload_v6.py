@@ -13,7 +13,7 @@ print("HF user:", api.whoami().get("name"))
 api.create_repo(repo_id=repo, repo_type="model", private=True, exist_ok=True)
 assert api.repo_info(repo).private is True, "repo is not private; aborting"
 c = api.upload_folder(repo_id=repo, folder_path=str(src), repo_type="model",
-                      commit_message="Add Alonso v6 LoRA adapter (private, v5 SFT adapter + DPO on dpo_v6.jsonl)",
+                      commit_message="Add Alonso v6 LoRA adapter (private; v5 SFT adapter + DPO via Halo 1.3.0 on dpo_v6.jsonl, folded into one rank-64 LoRA on the original base)",
                       allow_patterns=["adapter_config.json", "adapter_model.safetensors", "tokenizer*", "chat_template.jinja",
                                       "special_tokens_map.json", "trainer_state.json", "README.md", "*.json"],
                       ignore_patterns=["optimizer.pt", "scheduler.pt", "rng_state*", "training_args.bin"])

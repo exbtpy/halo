@@ -1,3 +1,5 @@
+> **UPDATE 2026-12-03: the run that counts went through Halo, not through `dpo_v6_train.py`.** `halo_dpo_modal.py` runs `halo launch dpo` (Halo 1.3.0, image hopper-1.3.0) on 1x H200, see `results_v6/RESULTS_v6.md`. The standalone TRL script below was only smoke-tested on an A100 (3 steps) and then abandoned; keep it as a fallback, not as the submission path.
+
 # Alonso v6: DPO on top of the v5 adapters (runbook)
 
 v6 = the v5 SFT LoRA adapter + one DPO step (TRL `DPOTrainer`), for Gemma (`google/gemma-4-E4B-it`) and Qwen (`Qwen/Qwen3-4B-Instruct-2507`).
