@@ -1,6 +1,6 @@
 """Small, cheap version of the judges' general-ability check: IFEval subset, MMLU subset, GSM8K subset (all via lm-evaluation-harness 0.4.x on vLLM)
 plus a 48-item function-calling check written here. One vLLM engine per model family; the base model and each LoRA adapter are scored by switching the
-LoRARequest, so the adapters are also exercised through vLLM's LoRA serving path (max_lora_rank=64, as the rank-64 v6 adapters need).
+LoRARequest, so the adapters are also exercised through vLLM's LoRA serving path (max_lora_rank=128: v6/v6b are rank 64, Gemma v7 is rank 96; the cap does not change outputs).
 No system prompt: this tests the model, not the Alonso persona.
 
 Run (repo root):  HALO_GPU=L40S modal run --detach alonso/eval/general_check_modal.py --family gemma [--variants base,v5,v6b,v6]
@@ -16,8 +16,8 @@ image = (modal.Image.from_registry(IMAGE, setup_dockerfile_commands=["RUN ln -sf
 hf_cache = modal.Volume.from_name("alonso-hf-cache", create_if_missing=True)
 ckpt = modal.Volume.from_name("alonso-ckpt", create_if_missing=True)
 FAM = {
-    "gemma": dict(base="google/gemma-4-E4B-it", v5="/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", v6="/ckpt/alonso-gemma4-e4b-lora-v6/final", v6b="/ckpt/alonso-gemma4-e4b-lora-v6b/final"),
-    "qwen": dict(base="Qwen/Qwen3-4B-Instruct-2507", v5="/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", v6="/ckpt/alonso-qwen3-4b-lora-v6/final", v6b="/ckpt/alonso-qwen3-4b-lora-v6b/final"),
+    "gemma": dict(base="google/gemma-4-E4B-it", v5="/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", v6="/ckpt/alonso-gemma4-e4b-lora-v6/final", v6b="/ckpt/alonso-gemma4-e4b-lora-v6b/final", v7="/ckpt/alonso-gemma4-e4b-lora-v7/final"),
+    "qwen": dict(base="Qwen/Qwen3-4B-Instruct-2507", v5="/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", v6="/ckpt/alonso-qwen3-4b-lora-v6/final", v6b="/ckpt/alonso-qwen3-4b-lora-v6b/final", v7="/ckpt/alonso-qwen3-4b-lora-v7/final"),
 }
 
 TOOLS = [
@@ -116,7 +116,7 @@ def run(family: str, variants: str, ifeval_n: int, mmlu_per_subject: int, gsm8k_
     first = [v for v in variants.split(",") if v != "base"]
     t0 = time.time()
     lm = VLLM(pretrained=f["base"], dtype="bfloat16", max_model_len=4096, gpu_memory_utilization=0.85, batch_size="auto",
-              lora_local_path=f[first[0]] if first else None, max_lora_rank=64)
+              lora_local_path=f[first[0]] if first else None, max_lora_rank=128)
     print("engine up in", round(time.time() - t0), "s", flush=True)
     res = {"family": family, "base": f["base"], "limits": {"ifeval": ifeval_n, "mmlu_per_subject": mmlu_per_subject, "gsm8k": gsm8k_n}, "variants": {}}
     items = tool_items()
