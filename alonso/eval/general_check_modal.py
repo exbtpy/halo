@@ -16,8 +16,8 @@ image = (modal.Image.from_registry(IMAGE, setup_dockerfile_commands=["RUN ln -sf
 hf_cache = modal.Volume.from_name("alonso-hf-cache", create_if_missing=True)
 ckpt = modal.Volume.from_name("alonso-ckpt", create_if_missing=True)
 FAM = {
-    "gemma": dict(base="google/gemma-4-E4B-it", v5="/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", v6="/ckpt/alonso-gemma4-e4b-lora-v6/final", v6b="/ckpt/alonso-gemma4-e4b-lora-v6b/final", v7="/ckpt/alonso-gemma4-e4b-lora-v7/final"),
-    "qwen": dict(base="Qwen/Qwen3-4B-Instruct-2507", v5="/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", v6="/ckpt/alonso-qwen3-4b-lora-v6/final", v6b="/ckpt/alonso-qwen3-4b-lora-v6b/final", v7="/ckpt/alonso-qwen3-4b-lora-v7/final"),
+    "gemma": dict(base="google/gemma-4-E4B-it", v5="/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", v6="/ckpt/alonso-gemma4-e4b-lora-v6/final", v6b="/ckpt/alonso-gemma4-e4b-lora-v6b/final", v7="/ckpt/alonso-gemma4-e4b-lora-v7/final", v7b="/ckpt/alonso-gemma4-e4b-lora-v7b/final"),
+    "qwen": dict(base="Qwen/Qwen3-4B-Instruct-2507", v5="/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", v6="/ckpt/alonso-qwen3-4b-lora-v6/final", v6b="/ckpt/alonso-qwen3-4b-lora-v6b/final", v7="/ckpt/alonso-qwen3-4b-lora-v7/final", v7b="/ckpt/alonso-qwen3-4b-lora-v7b/final"),
 }
 
 TOOLS = [
