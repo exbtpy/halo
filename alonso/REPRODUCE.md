@@ -4,6 +4,8 @@ Run commands from the Halo repository root. The v6b training files live on `orig
 
 The adapter and training-data repositories are private while the owner reviews these drafts. The scoring commands below need the model repositories to be public before a clean rerun without credentials. Keep outputs outside the checkout.
 
+In both manifests, `run.command` is a base-safe Halo and CUDA smoke: `python3 -c "import halo, torch; print(torch.cuda.get_device_name(0))"`. It does not train or score a model. Its exact runtime was not recorded, so `run.minutes` stays unset. The full model scoring command is in `finetune.eval_command`.
+
 ## Score Gemma v6b
 
 The v6b adapter is `exbtpy/alonso-gemma4-e4b-lora-v6b`, based on `google/gemma-4-E4B-it`. Score its rule checks with:
@@ -24,7 +26,7 @@ The Qwen v7b adapter is `exbtpy/alonso-qwen3-4b-lora-v7b`, based on `Qwen/Qwen3-
 python3 alonso/eval/eval_submit.py --model exbtpy/alonso-qwen3-4b-lora-v7b --base-model Qwen/Qwen3-4B-Instruct-2507 --seeds 0,1,2 --out /tmp/alonso-qwen-v7b
 ```
 
-The clean one-H200 run took 164 seconds for the 80 prompts and three seeds. The general-ability check for the earlier Qwen v6b run took 12 minutes on an L40S with vLLM 0.32.0. Both times are within the two-hour evaluation window. The run command is reported as 3 minutes, rounded up from 164 seconds.
+The clean one-H200 run took 164 seconds for the 80 prompts and three seeds. The general-ability check for the earlier Qwen v6b run took 12 minutes on an L40S with vLLM 0.32.0. Both times are within the two-hour evaluation window.
 
 The LoRA adapters have rank 64. `eval_submit.py` uses Transformers and PEFT, so it does not need a vLLM rank setting. If you serve either adapter directly with vLLM 0.32.0, start the server with `--enable-lora --max-lora-rank 64` or a higher value. Do not commit adapter or merged checkpoint files.
 
@@ -60,4 +62,4 @@ From the repository root, run `bash alonso/scripts/check_repo_size.sh`. The scri
 
 ## Evaluation time record
 
-The clean H200 rule-check evaluations took 215 seconds for Gemma v7b and 164 seconds for Qwen v7b. The exact Gemma v6b cold runtime was not recorded, so its `run.minutes` stays unset. These model evaluations fit within both the 30-minute rerun budget and the two-hour post-training evaluation window. Gemma v6b's broader vLLM general check took 22 minutes on an L40S, including engine startup. No training or evaluation run was launched for this documentation update.
+The clean H200 rule-check evaluations took 215 seconds for Gemma v7b and 164 seconds for Qwen v7b. The exact Gemma v6b cold runtime was not recorded. These model evaluations fit within the two-hour post-training evaluation window. Gemma v6b's broader vLLM general check took 22 minutes on an L40S, including engine startup. The separate Halo and CUDA smoke is the 30-minute `run.command`; its exact runtime is unset. No training or evaluation run was launched for this documentation update.
