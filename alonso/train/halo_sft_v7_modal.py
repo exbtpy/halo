@@ -16,6 +16,9 @@ ckpt = modal.Volume.from_name("alonso-ckpt", create_if_missing=True)
 FAM = {
     "gemma": dict(base="google/gemma-4-E4B-it", start="/ckpt/alonso-gemma4-e4b-lora-v6b/final", merged="/ckpt/alonso-gemma4-e4b-v6b-merged",
                   yaml="/alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml", out="/ckpt/alonso-gemma4-e4b-lora-v7-halo", final="/ckpt/alonso-gemma4-e4b-lora-v7"),
+    # same build as Qwen v7b: start from the SFT-only v5 adapter (no DPO)
+    "gemma_v5": dict(base="google/gemma-4-E4B-it", start="/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", merged="/ckpt/alonso-gemma4-e4b-v5-merged",
+                     yaml="/alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml", out="/ckpt/alonso-gemma4-e4b-lora-v7-halo", final="/ckpt/alonso-gemma4-e4b-lora-v7"),
     "qwen": dict(base="Qwen/Qwen3-4B-Instruct-2507", start="/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", merged="/ckpt/alonso-qwen3-4b-v5-merged",
                  yaml="/alonso/train/qwen3-4b-alonso-lora-v5-h100.yaml", out="/ckpt/alonso-qwen3-4b-lora-v7-halo", final="/ckpt/alonso-qwen3-4b-lora-v7"),
 }
