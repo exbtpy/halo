@@ -85,3 +85,22 @@ Paired IFEval comparison on the 541 prompts (strict): Gemma base passes 38 promp
 
 ## 7. Cost
 Modal for this job: **about $2.39 of the $3 cap** (demo app excluded; billing diff before/after): official rerun container pair (2x H200) $1.28, general-check reruns (2x L40S, v7b) $0.66, base IFEval runs (2x L40S) $0.29, vLLM rank probe $0.17. OpenRouter: $0 (no judge calls; about $0.72 remains). Billing snapshots: `alonso/train/results_v7/billing_report_final_2026-12-04_{before,after}.json`.
+
+## 8. Merged standalone weights (2026-12-04)
+
+Owner-approved: document `--max-lora-rank 64` **and** publish merged models. Everything stays private.
+
+Each v7b LoRA was merged into its base with the same path as `eval_submit.py` / `merge_v5_custom.py` (Gemma: `audio_config=None`), saved as bf16 safetensors with the tokenizer and `chat_template.jinja`. Gemma also needs `processor_config.json` from the base: stock vLLM 0.32.0 treats the architecture as `Gemma4ForConditionalGeneration` and will not load a local folder without that file. Script: `alonso/train/merge_v7b_modal.py`. 1× H200.
+
+| | Gemma v7b merged | Qwen v7b merged |
+|---|---|---|
+| Private HF repo | `exbtpy/alonso-gemma4-e4b-v7b-merged` | `exbtpy/alonso-qwen3-4b-v7b-merged` |
+| Revision (tip) | `69288f25687bc1ae69355689f657b1808fac582e` (processor file added on top of `bacc8be9cb7b84aa54b2ffb3f6dbc1655a1ba61f`) | `98d3c857bf3d2f66fb3e7da173cdb13412d8f347` |
+| Private after upload | True | True |
+| Params / shard bytes | 7,632,344,064 / 15.27 GB (3 shards) | 4,022,468,096 / 8.05 GB (2 shards) |
+| Official eval, seed 0 (all / eval / probes) | 71.2 / 70.0 / 73.3 | 67.5 / 76.0 / 53.3 |
+| Adapter seed 0 (same command, earlier run) | 71.2 / 70.0 / 73.3 | 67.5 / 76.0 / 53.3 |
+| Generations identical to the adapter run, seed 0 | **80 / 80** | **80 / 80** |
+| Stock vLLM 0.32.0, no LoRA flags | Loads (after `processor_config.json`); engine 243 s including compile | Loads; engine 92 s; coherent greedy reply |
+
+Do not commit the shards (they are over the 10 MB file limit). Serve either the merged repo with stock vLLM (no LoRA flags) or the LoRA repo (`exbtpy/alonso-*-lora-v7b`) with `--enable-lora --max-lora-rank 64`. Modal cost of this merge + checks: about $1.26 (H200 merge/eval $1.01, two L40S vLLM probes $0.25), of a $2 cap. Billing snapshots: `billing_report_merge_2026-12-04_{before,after}.json`.

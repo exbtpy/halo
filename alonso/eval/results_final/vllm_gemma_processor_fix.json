@@ -1,0 +1,36 @@
+{
+ "attempts": [
+  {
+   "label": "with_processor_config",
+   "engine_secs": 243.3,
+   "text": "\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**\n\n---\n\n**Final**",
+   "ok": true
+  }
+ ],
+ "files": {
+  "README.md": 782,
+  "chat_template.jinja": 18569,
+  "config.json": 4096,
+  "generation_config.json": 204,
+  "model.safetensors.index.json": 135942,
+  "processor_config.json": 1689,
+  "tokenizer.json": 32156428,
+  "tokenizer_config.json": 3729
+ },
+ "hf_commit": "69288f25687bc1ae69355689f657b1808fac582e",
+ "private_after_upload": true,
+ "hf_files": [
+  ".gitattributes",
+  "README.md",
+  "chat_template.jinja",
+  "config.json",
+  "generation_config.json",
+  "model-00001-of-00003.safetensors",
+  "model-00002-of-00003.safetensors",
+  "model-00003-of-00003.safetensors",
+  "model.safetensors.index.json",
+  "processor_config.json",
+  "tokenizer.json",
+  "tokenizer_config.json"
+ ]
+}

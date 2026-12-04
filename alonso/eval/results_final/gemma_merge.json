@@ -1,0 +1,57 @@
+{
+ "family": "gemma",
+ "base": "google/gemma-4-E4B-it",
+ "adapter": "/ckpt/alonso-gemma4-e4b-lora-v7b/final",
+ "out": "/ckpt/alonso-gemma4-e4b-v7b-merged",
+ "repo": "exbtpy/alonso-gemma4-e4b-v7b-merged",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "n_params": 7632344064,
+ "merge_secs": 34.3,
+ "files": {
+  "chat_template.jinja": 18569,
+  "config.json": 4096,
+  "generation_config.json": 204,
+  "model-00001-of-00003.safetensors": 5637144744,
+  "model-00002-of-00003.safetensors": 4961632120,
+  "model-00003-of-00003.safetensors": 4666087740,
+  "model.safetensors.index.json": 135942,
+  "tokenizer.json": 32156428,
+  "tokenizer_config.json": 3729
+ },
+ "has_chat_template_jinja": true,
+ "dtype": "bfloat16",
+ "safe_serialization": true,
+ "hf_user": "exbtpy",
+ "upload_secs": 33.2,
+ "hf_commit": "bacc8be9cb7b84aa54b2ffb3f6dbc1655a1ba61f",
+ "private_after_upload": true,
+ "hf_files": [
+  ".gitattributes",
+  "README.md",
+  "chat_template.jinja",
+  "config.json",
+  "generation_config.json",
+  "model-00001-of-00003.safetensors",
+  "model-00002-of-00003.safetensors",
+  "model-00003-of-00003.safetensors",
+  "model.safetensors.index.json",
+  "tokenizer.json",
+  "tokenizer_config.json"
+ ],
+ "eval_secs": 70.6,
+ "eval_exit": 0,
+ "merged_seed0": {
+  "eval": 70.0,
+  "probes": 73.3,
+  "all": 71.2
+ },
+ "adapter_seed0": {
+  "eval": 70.0,
+  "probes": 73.3,
+  "all": 71.2
+ },
+ "n_prompts": 80,
+ "generations_identical": 80,
+ "prompt_ids_match": true,
+ "total_secs": 169.7
+}

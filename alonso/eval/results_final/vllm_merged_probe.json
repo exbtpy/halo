@@ -1,0 +1,42 @@
+{
+ "gemma": {
+  "path": "/ckpt/alonso-gemma4-e4b-v7b-merged",
+  "exists": true,
+  "files": [
+   "README.md",
+   "chat_template.jinja",
+   "config.json",
+   "generation_config.json",
+   "model-00001-of-00003.safetensors",
+   "model-00002-of-00003.safetensors",
+   "model-00003-of-00003.safetensors",
+   "model.safetensors.index.json",
+   "tokenizer.json",
+   "tokenizer_config.json"
+  ],
+  "has_adapter_config": false,
+  "ok": false,
+  "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/vllm_merged_probe_modal.py\", line 33, in probe\n    llm = LLM(model=path, dtype=\"bfloat16\", max_model_len=2048, gpu_memory_utilization=0.7,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/llm.py\", line 342, in __init__\n    self.llm_engine = LLMEngine.from_engine_args(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/llm_engine.py\", line 191, in from_engine_args\n    return cls(\n           ^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/llm_engine.py\", line 116, in __init__\n    self.engine_core = EngineCoreClient.make_client(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py\", line 126, in make_client\n    return SyncMPClient(\n           ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py\", line 925, in __init__\n    super().__init__(\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py\", line 682, in __init__\n    with launch_core_engines(\n  File \"/usr/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py\", line 1351, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py\", line 1431, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n",
+  "engine_secs": 45.1
+ },
+ "qwen": {
+  "path": "/ckpt/alonso-qwen3-4b-v7b-merged",
+  "exists": true,
+  "files": [
+   "README.md",
+   "chat_template.jinja",
+   "config.json",
+   "generation_config.json",
+   "model-00001-of-00002.safetensors",
+   "model-00002-of-00002.safetensors",
+   "model.safetensors.index.json",
+   "tokenizer.json",
+   "tokenizer_config.json"
+  ],
+  "has_adapter_config": false,
+  "engine_secs": 91.9,
+  "text": " \n\n*Make* is used for creating something new or tangible, while *do* is used for performing an action or carrying out a task. \n\nFor example: \n- *Make* a cake (creating something new)\n- *Do* the dishes (performing a task)\n\nDoes that help",
+  "ok": true
+ }
+}
