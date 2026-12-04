@@ -19,7 +19,7 @@ Project files live under `alonso/`. The competition manifest and one-page descri
 | `work` (integration) | `d6b2d1c6` (`d6b2d1c6a55f9401e3145f5a04b4c87b2b8bad2f`) | Merged through v5 training, data v5 (919 rows), and the LLM-judge eval of base vs v4b vs v5. This is the branch to cut from. |
 | `ftl/dpo-v6` | `dec6385d` (`dec6385d2e95363b879b56ab276f0766c3107369`) | v6 and milder v6b Halo DPO, rule + judge results, general-ability check, private HF upload. **Not yet merged into `work`.** |
 | `ftl/hf-space-demo` | `295da9bf` (`295da9bf491d983df36d822c054eed14f0fe1c6f`) | Modal demo (L4, scale to zero, password gate) plus an undeployed HF Space app. **Not yet merged into `work`.** |
-| `ftl/v7` | `52ced26a` (`52ced26abaa39ea4a03e5156a2a49da9c24cb989`) | IFEval-fix SFT: data, Halo SFT runner, v7 / v7b (Qwen and Gemma) rule scores, general check and judge results, `alonso/train/results_v7/RESULTS_v7.md` (verdict). **Not yet merged into `work`.** |
+| `ftl/v7` | `159781da` (`159781da171dd1757306c79e484179d0289348da`) | IFEval-fix SFT: data, Halo SFT runner, v7 / v7b (Qwen and Gemma) rule scores, general check and judge results, `alonso/train/results_v7/RESULTS_v7.md` (verdict) and `RESULTS_final.md` (judge-style rerun, fresh items, contamination check, risks). **Not yet merged into `work`.** |
 | `comms/agents` | `ee36ed4b` | Agent coordination protocol (`alonso/COMMS.md`) and its PR. **Do not merge that PR.** |
 
 `base_commit` in `competition/submission.yaml` is `db5cca3f2f529557a50dc9c76d116469dfbbdb32`. **Do not change it. Do not run `competition/setup.sh`.** That commit is the required Halo `competition` tip from 2026-12-02.
@@ -96,6 +96,24 @@ Clear drop: IFEval strict is 7–10 points below base for every tuned model (Gem
 | Qwen v7 | 70.0 ± 4.5 [75.0, 68.8, 66.2] | 65.5 | 69.5 | 86.0 | 72.6 | 100 |
 
 IFEval is **worse** than v6b (74.0 / 74.0). Gemma's rule score is slightly below v6b. **Do not recommend v7 over v6b/v5 on these numbers.**
+
+#### Final judge-style rerun (2026-12-04; source `alonso/train/results_v7/RESULTS_final.md` on `ftl/v7`, `159781da`)
+
+Clean container (public Halo image, 1× H200, cold model cache, adapters pulled from the private HF repos at the pinned revisions), manifest eval command `alonso/eval/eval_submit.py`, 3 seeds, 80 prompts:
+
+| | rule all (80) | eval time (cold) | fresh held-out items (30; `alonso/eval/fresh/`) | base on fresh | IFEval 541 strict / loose (base) | GSM8K | MMLU | tool |
+|---|---|---|---|---|---|---|---|---|
+| Gemma v7b | 68.8 ± 2.5 (identical to the earlier run) | 215 s | 77.8 ± 1.9 | 43.3 | 81.7 / 83.0 (85.8 / 87.8) | 83.0 | 65.6 | 100 |
+| Qwen v7b | 72.5 ± 4.3 (identical) | 164 s | 75.6 ± 1.9 | 3.3 | 81.9 / 86.0 (82.8 / 85.8) | 91.5 | 71.9 | 100 |
+
+Contamination (`alonso/eval/contamination_report_final.md`): zero exact / normalized / Jaccard ≥ 0.5 hits of the final training files against eval, probes, fresh items, IFEval, GSM8K and MMLU; only templated phrase overlap (22 of 50 eval prompts share an 8+ word phrase with train_v5, nothing duplicated). **Gemma v7b still trails its base on full IFEval by 4.1 strict / 4.8 loose (significant); Qwen v7b does not.** Modal cost of the rerun about $2.39; no OpenRouter calls.
+
+**Risks to fix before the cutoff (details in `RESULTS_final.md` §6):**
+1. Stock vLLM 0.32.0 defaults to `max_lora_rank=16`; both adapters are rank 64 and fail with `LoRA rank 64 is greater than max_lora_rank 16` unless served with `--max-lora-rank 64` or higher (verified). The PEFT-based `eval_submit.py` has no such limit. Decide: document the flag in the manifest and `SUBMISSION.md`, and/or publish merged full weights.
+2. `competition/submission.yaml` on `work` is still the v4b draft: `run.command` uses `--base` / `--adapter` (the script has no `--adapter`, it fails), a `checkpoint-TODO` path, v4b recipe, null results, empty checkpoint and dataset; `eval_command` needs `--base-model` for Qwen. The `ft-hf` manifest and second branch are not written yet.
+3. Adapters and dataset must be public (with cards) before the cutoff; the judges' rerun has no tokens.
+4. Disclose the Gemma IFEval gap, the phrase-level eval/train overlap (plus the `g0360` / `g0029` note) and the Tulu-3 personas IF source (ODC-BY 1.0, attribution needed).
+5. Adapter files are 279 MB (Gemma) and 264 MB (Qwen): link them, do not commit. Files changed on `ftl/v7` total about 62 MB (largest 4.7 MB), under the limits.
 
 #### v7b results (source: `alonso/train/results_v7/RESULTS_v7.md` on `ftl/v7`, `52ced26a`; raw files `alonso/eval/results_v7/`, `alonso/eval/results_judge_v7b*.md`, `alonso/eval/results_judge_v7b_gemma.md`)
 
