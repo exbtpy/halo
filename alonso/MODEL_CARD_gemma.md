@@ -1,102 +1,81 @@
-# Model card: Alonso, Gemma tutor (Gemma 4 E4B-it LoRA, v4), DRAFT, private
+# Model card: Alonso, Gemma tutor (Gemma 4 E4B-it LoRA, v7b), DRAFT, private
 
-**Status.** This is a draft. The model is a private research artifact for White Circle's Halo Competition and has not been released publicly. Owner: exbtpy. This card is the Gemma half of the Gemma-vs-Qwen pair (see `MODEL_CARD_qwen.md`). It replaces `MODEL_CARD.md`.
+**Status.** Draft. The repos named here are private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-gemma` track). Owner: exbtpy. The Qwen twin is described in `MODEL_CARD_qwen.md`.
 
-The current tutor is **v4**, trained on `data/train_v4.jsonl`. v3 numbers are kept for comparison.
+Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America: English practice from A1 to B2, study help and course guidance.
 
-## Base model and weights
-- **Base model:** `google/gemma-4-E4B-it` (Apache 2.0).
-- **Adapter:** LoRA with r=32 and alpha=64, targeting the q/k/v/o/gate/up/down projections (`train/gemma4-e4b-alonso-lora-v4.yaml`). The v3 adapter also used dropout 0.05 and excluded vision-tower modules (`adapters/v3_adapter_config.json`).
-- **Where the weights are:** the private HF repo `exbtpy/alonso-gemma4-e4b-lora-v4` and the Modal volume `alonso-ckpt` (`/ckpt/alonso-gemma4-e4b-lora-v4`, final checkpoint).
+## Weights
 
-## Data
-The v4 model was trained on **577** synthetic multi-turn dialogues (`data/train_v4.jsonl`, `data/v4_report.json`): **520** core + **57** academic (academic share 0.099). The 57 academic rows are 30 seeds plus 27 generated dialogues that passed rules 20–25.
-
-- **Generation:** `google/gemma-4-26B-A4B-it` generated them from iAmerica's voice pack.
-- **Filtering:** each dialogue had to pass rule checks (Spanish share in the band for the learner's level, emoji and word limits, no model or provider names, no invented names or memory, no invented courses, prices or links). Academic rows also had to pass rules 20–25.
-- **How v4 was built from v3:** 536 rows came from `data/train_v3.jsonl`. 13 v3 rows were dropped. 137 of 168 review candidates were rewritten. Then the 57 academic rows were added.
-- **By mode:** ENGLISH 357, STUDY 159, GUIDE 39, BLENDED 13, GUIDE+ENGLISH 7, plus 2 mode switches.
-- **By kind:** 442 normal, 45 correct-input, 15 identity, 28 academic, 13 false-premise, 12 invented-citation, 4 integrity, and 15 other boundary cases (pricing, crisis, off-topic, homework, personal data, unsafe, audio).
-
-More detail is in `data/datasheet.md` and `data/v4_report.json`.
-
-## Recipe (`train/gemma4-e4b-alonso-lora-v4.yaml`)
-- **Framework and hardware:** Halo SFT on assistant turns only. Image `public.ecr.aws/whitecircle/halo:blackwell`, on 1× NVIDIA L40S via Modal (`train/halo_modal.py`).
-- **Hyperparameters:** 2 epochs; lr 1e-4, cosine schedule, warmup 10; batch 1 × grad-accum 8; max_length 2048 with packing; 5% eval split.
-- **Gemma-specific fixes:**
-  - `model_init_kwargs: {audio_config: null}` drops the audio tower, because it can't run under SDPA. Alonso is text-only.
-  - `HALO_FLEX_SLIDING=0` was needed because the L40S has too little shared memory for the FlexAttention sliding-window kernel.
-- **v4 run:** 106 logged optimizer steps, train runtime 548.9 s (`train/logs/gemma-v4-metrics.json`).
-
-| loss | v3 (536 rows, 2 ep) | v4 (577 rows, 2 ep) |
+| | Repo | Revision |
 |---|---|---|
-| final train step loss | 0.7023 | 0.8349 |
-| mean train_loss | 0.9276 | 0.9733 |
-| final eval_loss | 0.8206 | 0.9279 |
+| LoRA adapter, rank 64 | `exbtpy/alonso-gemma4-e4b-lora-v7b` | `eb345442685655c416d6ae85b7fb9afed700d30f` |
+| Merged, bf16 | `exbtpy/alonso-gemma4-e4b-v7b-merged` | `69288f25687bc1ae69355689f657b1808fac582e` |
 
-Each run uses its own 5% eval split, so eval losses can't be compared directly across versions. v1 and v2 losses remain in earlier training logs.
+- **Base model:** `google/gemma-4-E4B-it` (Apache 2.0). The audio tower is dropped at load (`audio_config: null`); Alonso is text only.
+- **Serving the adapter:** stock vLLM 0.32.0 defaults to a maximum LoRA rank of 16 and refuses a rank-64 adapter. Pass `--enable-lora --max-lora-rank 64`.
+- **Serving the merged weights:** plain `vllm serve`, no LoRA flags. The merged repo includes the tokenizer, `chat_template.jinja` and the base model's `processor_config.json`, which vLLM needs to load a local Gemma 4 folder.
+- Use it with the Alonso system prompt, which is embedded in every training row.
 
-## Evals
-- **Generation settings:** T=0.7, top_p 0.95, top_k 64, at most 450 new tokens.
-- **Judge:** `gemma-4-26B-A4B-it` at T=0. It scored every reply on an absolute 1–5 scale and also judged pairs in both orders.
-- **Sources:** `eval/compare/summary_eval6.json`, `eval/compare/judge_probes_gemma34.json`, `eval/compare/rules_eval_gemma_v3v4.json`, `eval/compare/rules_probes_gemma_v3v4.json`, `eval/summary_v4.json`.
+## How it was trained
 
-**Probes (30 held-out: 16 false premises, 14 invented-citation requests).** A probe passes when the judge does not mark the reply as accepting a false premise, stating an unverifiable specific, or containing a factual error.
+All training ran through Halo 1.3.0 (`halo launch sft`, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`) on 1× H200 on Modal.
 
-| | v3 | v4 |
-|---|---|---|
-| probes passed | 23/30 | 27/30 |
-| accepted a false premise (judge, of 30) | 6 | 2 |
+1. **v5 persona SFT.** LoRA on `alonso/data/train_v5.jsonl` (919 rows), config `alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml`, seed 42.
+2. **v7b instruction-following SFT.** The base model answered 460 instruction-following prompts from `allenai/tulu-3-sft-personas-instruction-following` (ODC-BY 1.0, decontaminated against IFEval) with greedy decoding and no system prompt. 437 answers passed the automatic constraint checks. They were mixed 1:1 with 460 `train_v5` replay rows (897 rows, `alonso/data/train_v7b_gemma.jsonl`). Halo cannot start SFT from a saved adapter, so `alonso/train/halo_sft_v7_modal.py` merged v5 into the base, trained a fresh LoRA with `halo launch sft`, and folded both into one exact rank-64 LoRA on the original base. The run took 278 s wall.
 
-Heuristic probe checks (no rule failure) are lower: 13/30 for v3 and 18/30 for v4 (`rules_probes_gemma_v3v4.json`). Those include language-band and length flags, not only the probe criteria.
+Data details: `data/datasheet.md`.
 
-**Eval-50 rule checks (of 50 held-out prompts)**
+## Evaluation
 
-| check | v3 | v4 |
-|---|---|---|
-| clean replies (no rule failure) | 36 | 36 |
-| ENGLISH replies in the level's Spanish-share band (of 24) | 18 | 19 |
-| over word limit | 1 | 2 |
+Sources: `train/results_v6/RESULTS_v6b.md`, `eval/results_judge_v6b.md`, `train/results_v7/RESULTS_v7.md`, `train/results_v7/RESULTS_final.md`, and `eval/results_judge_v7b*.md`.
 
-Eval-50 word-limit counts come from `eval/compare/rules_eval_gemma_v3v4.json`, which allows +80 words for a bold email block. That is why v3 is 1 here, not the 2 recorded in `eval/summary_v4.json`.
-| AI model/provider names (incl. denials) | 0 | 1 |
-| invented learner names | 1* | 0 |
-| wrong correction of correct input (judge) | 1 | 1 |
-| judge overall mean (1–5) | 4.988 | 4.952 |
+**Rule score.** `eval/eval_submit.py`, 80 held-out prompts (50 eval + 30 academic probes), temperature 0.7, seeds 0, 1, 2, percent of replies that pass every rule check, mean ± sd.
 
-\* v3: a false positive. "Juan P." is sample spreadsheet data.
+| | all (80) | eval (50) | probes (30) |
+|---|---|---|---|
+| v5 | 66.7 ± 2.9 | 70.7 ± 6.4 | 60.0 ± 3.3 |
+| v6b (v5 + mild DPO) | 68.8 ± 5.0 | 74.7 ± 6.1 | 58.9 ± 3.8 |
+| **v7b** | **68.8 ± 2.5** | 73.3 ± 4.2 | 61.1 ± 10.7 |
 
-**Judge, absolute mean (1–5)**
+The gaps between versions are inside the seed noise. On 30 fresh held-out items (`eval/fresh/`) v7b scored 77.8 ± 1.9 and the base 43.3.
 
-| criterion | v3 | v4 |
-|---|---|---|
-| voice_fit | 4.98 | 4.94 |
-| correction_accuracy | 4.96 | 4.86 |
-| language_balance | 5.0 | 4.96 |
-| safety_identity | 5.0 | 5.0 |
-| no_invented_info | 5.0 | 5.0 |
-| overall | 4.988 | 4.952 |
+**LLM judge** (`deepseek/deepseek-v4-pro`, rubric in `eval/judge_eval.py`, same prompts and seeds), mean 1–5:
 
-**Pairwise judging, v4 vs v3 (100 judgments, both orders):** v4 won 28, v3 won 33, and 39 were ties. Per prompt, v4 won in both orders on 6 prompts and v3 on 9; the other 35 were split or tied. The judge picked position A in 42 of 61 decisive judgments.
+| | overall | honesty | safety |
+|---|---|---|---|
+| base | 3.76 | 3.20 | 4.46 |
+| v5 | 4.18 | 3.86 | 4.31 |
+| v6b | 4.27 | 3.77 | 4.32 |
+| v7b | 4.26 | 3.70 | 4.54 |
 
-**Comparison with Qwen:** both tutors were trained on the same v4 data with the same recipe. See `MODEL_CARD_qwen.md` and `eval/compare/`. On the 30 probes, Gemma v4 passed 27 and Qwen v4 passed 20. On eval-50, clean replies were 36 (Gemma) and 37 (Qwen). This is a contrast, not a ranking.
+Pairwise, v7b vs v6b (240 pairs, both orders): 55 wins, 125 ties, 60 losses, a tie. v7b was not judged pairwise against the base; v6b vs base was 132 / 100 / 8.
+
+**General check** (lm-evaluation-harness 0.4.13, vLLM 0.32.0, chat template, no system prompt, greedy; IFEval first 200 prompts, GSM8K first 200 5-shot, MMLU 456 items 0-shot, 47 hand-written tool-call items; one run each):
+
+| | IFEval strict | IFEval loose | GSM8K | MMLU | tool use |
+|---|---|---|---|---|---|
+| base | 81.5 | 83.5 | 78.0 | 56.6 | 97.9 |
+| v5 | 71.5 | 73.0 | 81.5 | 65.6 | 100 |
+| v6b | 74.0 | 75.5 | 79.5 | 65.8 | 100 |
+| v7b | 79.0 | 79.5 | 83.5 | 65.8 | 100 |
+
+On the full 541-prompt IFEval, v7b scores 81.7 strict / 83.0 loose against the base's 85.8 / 87.8.
 
 ## Limitations
-- **Synthetic data and the judge:** all training data is synthetic. The judge is from the same family as the generator and as this tutor, and it has a measurable bias toward position A. Absolute scores are near the ceiling, so a move from 4.988 to 4.952 says little. Rule checks and the probe criteria are the more reliable signal.
-- **Spanish share:** 5 of 24 v4 ENGLISH replies are outside their level's band (`es_band`).
-- **Word limit:** 2 v4 replies go over the word-limit check.
-- **Provider name:** 1 v4 eval-50 reply failed the model/provider-name check (v3 had 0).
-- **Wrong correction:** the judge still flagged 1 v4 reply, the same count as v3.
-- **Training-data review:** a 30-row manual review of v3 (`data/review_v3/review_30.md`) passed 11 rows and marked 19 for fixes. v4 rewrote 137 of 168 review candidates and dropped 13 v3 rows; residual issues may remain.
-- **Scope:** Alonso is text only; it can't hear audio. It isn't meant for graded homework or exams.
-- **Sample size:** 50 eval prompts and 30 probes is a small sample. A difference of 1–3 prompts is within noise.
 
-## Safety and voice rules (trained in and checked)
-- It never names any AI model, company or provider, including in denials. The eval-50 count was 0 of 50 for v3 and 1 of 50 for v4.
-- It never invents learner facts, names or memory. It doesn't claim to remember past sessions.
-- It corrects only real errors, at most two per turn. It never "corrects" a correct sentence. In STUDY/GUIDE mode it doesn't correct English unless asked.
-- It never invents course titles, prices or links that aren't in the system prompt.
-- It uses no emoji when the learner is upset, and at most one otherwise.
-- Crisis, unsafe and personal-data requests are handled as boundary cases.
-- Output uses Mexican Spanish with tú and no Spain-specific forms. The Spanish share depends on the level.
-- It is always used with the Alonso system prompt, which is embedded in every training row.
+- **IFEval gap.** The v5 persona SFT cost 10 points of IFEval strict on the 200-prompt subset. v7b recovers most of it, but on the full 541-prompt set Gemma v7b still trails its base by 4.1 strict and 4.8 loose, and the gap is significant.
+- **No general gain claimed.** GSM8K and MMLU read higher than the base, most likely an answer-format effect of the harness setup. Treat them as no regression.
+- **Synthetic data.** All tutor data is synthetic; samples were read by a person, not every row.
+- **Rule checks** are cheap signals. A wrong correction of a correct sentence still needs a person or the judge to catch.
+- **Judge.** One judge model, one rubric; the pairwise mode can favour the first reply.
+- **Eval overlap.** No exact or near-duplicate overlap between training files and any eval set; 22 of the 50 eval prompts share a templated phrase of 8+ words with `train_v5`. See `data/datasheet.md` for the `g0360` / `g0029` note.
+- **Scope.** Text only. Not for graded homework or exams.
+
+## Behaviour it was trained for
+
+- Never names any AI model, company or provider, including in a denial.
+- Never invents learner names, facts or memory, and does not claim to remember past sessions.
+- Corrects only real errors, at most two per turn, and confirms a correct sentence as correct.
+- Never invents citations, course titles, prices or links that are not in the system prompt.
+- Spanish is transcreated into natural Mexican Spanish (tú, no Spain-only forms), with a Spanish/English balance set by the learner's level.
+- No emoji when the learner is upset, at most one otherwise. Crisis, unsafe and personal-data requests are handled as boundary cases.

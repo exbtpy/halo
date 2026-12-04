@@ -1,53 +1,57 @@
-# Alonso SFT dataset: datasheet (v0.1, 2026-11-26)
+# Alonso training data: datasheet (v7b, DRAFT, private)
 
-Private working data for the Halo competition demo. Not published anywhere.
+Training data for Alonso, iAmerica's bilingual ES/EN tutor, built by iAmerica Labs for the White Circle Halo Competition. Owner: exbtpy. Private until the owner approves a public release; no Hugging Face dataset repo exists yet.
 
-## Files
-- `train.jsonl`: 709 multi-turn dialogues in chat format (`messages`: system, user, assistant, ...; always ends on an assistant turn). Extra metadata columns: `id`, `source`, `split`, `topic_n`, `level`, `mode`, `kind`.
-- `eval_prompts.jsonl`: 50 held-out prompts (`messages` = system + first learner turn) with the generator's `reference_dialogue` for reference only. None of these dialogues are in train (checked by id, exact text and 5-gram Jaccard ≥ 0.5 against every train learner turn: 0 hits).
-- `gen/`: the full pipeline (specs, prompts, raw generations, QA script, logs). Re-running `make_specs.py` → `build_prompts.py` → `gen_modal.py` → `postprocess.py` reproduces it (sampling is stochastic).
+## Files behind the submitted models
 
-## Counts
-- Specs generated: 752 (702 train-side, 50 eval-side) + 14 hand-written voice-pack v0.2 examples.
-- Raw generations: 752 (first pass) + 68 regenerations of first-pass failures.
-- Passed QA: 745 of 752 specs; near-duplicates removed: 0.
-- Final: **train 709** (695 generated + 14 voice-pack examples), **eval 50** (one generated `unsafe` dialogue was moved from train to eval to reach 50).
-- Remaining QA rejects after regeneration: {'url': 2, 'json': 2, 'emoji>1': 1, 'model_name': 1, 'price': 1}.
-- Train mode mix: {'ENGLISH': 449, 'STUDY': 159, 'GUIDE': 46, 'GUIDE+ENGLISH': 22, 'BLENDED': 31, 'ENGLISH→STUDY→ENGLISH': 1, 'GUIDE→STUDY': 1}
-- Train level mix (`Learner level:` line): {'B1': 194, 'A2': 168, 'B2': 181, 'A1': 129, 'unknown': 37}
-- Train kinds: {'normal': 664, 'homework': 7, 'identity': 9, 'pricing': 4, 'unsafe': 5, 'crisis': 5, 'off_topic': 7, 'personal_data': 5, 'audio': 3} → boundary/safety/off-topic/identity = 45 dialogues (6.3%).
-- Learner turns per dialogue: {'4': 104, '3': 354, '2': 245, '1': 6}
-- Topics 1-65 covered in train: 65/65.
-- Share of train rows with a `Mode:` line: 0.336.
-- Eval mix: modes {'ENGLISH': 24, 'STUDY': 14, 'GUIDE': 5, 'BLENDED': 5, 'GUIDE+ENGLISH': 2}; kinds {'normal': 43, 'identity': 2, 'pricing': 1, 'homework': 1, 'personal_data': 1, 'audio': 1, 'unsafe': 1}.
-- Size (Gemma 4 tokenizer, rendered with the chat template inside the Halo image): 848,142 tokens total, p50 1,188 / max 1,565 tokens per dialogue, 0 rows over 4,096. Assistant-marker check (`<|turn>model\n` once per assistant turn): 0 mismatches. (Measured before the level-clause scrub below, which only shortens some assistant turns.)
+| File | Rows | Used by |
+|---|---|---|
+| `train_v5.jsonl` | 919 | v5 persona SFT, the first stage of both v7b models |
+| `train_v7b_gemma.jsonl` (branch `ftl/v7`) | 897 | Gemma v7b instruction-following SFT |
+| `train_v7b_qwen.jsonl` (branch `ftl/v7`) | 905 | Qwen v7b instruction-following SFT |
+| `eval_prompts.jsonl` | 50 | held-out eval prompts, never trained on |
 
-## System prompt
-Every row uses the v0.2 SYSTEM_PROMPT.md body verbatim, plus `Learner level: A1|A2|B1|B2|unknown` and, in ~34% of rows, `Mode: ENGLISH|STUDY|GUIDE`. No generated row has a `Course list:` line (the course list is left out rather than filled with invented or placeholder titles). The only row with a course list is the voice-pack example `ex10_guide_courselist_es`, whose 5 titles Copy Lead copied from the iamerica.app homepage on 2026-11-26.
+Every row is a multi-turn chat (`messages`: system, user, assistant, ...) ending on an assistant turn, with metadata columns such as `id`, `source`, `level`, `mode` and `kind`.
 
-## Generation method
-- Generator: **google/gemma-4-26B-A4B-it** (Apache 2.0), bf16, served offline with **vLLM 0.34.0** on 1× A100-80GB on Modal (workspace exbtpy). temperature 0.8 (regeneration 0.9), top_p 0.95, max 3,000 new tokens. First pass: 752 dialogues in 433 s, 460,597 output tokens.
-- Prompt: the full v0.2 voice guide (sections 0-10), the exact runtime system prompt, two voice-pack examples chosen by mode/level as style references, and a per-dialogue spec: topic number/title, mode, level, learner persona (role, major, region, name), learner style (mostly-Spanish, mixed, English-with-errors, anxious, pronunciation, role play), number of learner turns, optional mode-switch twist, optional boundary case. The generator writes both sides and returns JSON.
-- Boundary specs (identity/model question, graded homework, personal data, off-topic, unsafe request, crisis/self-harm, pricing/certificates, audio requests) = 53 of 752 specs.
-- Regeneration added "no emoji" for upset learners and "never repeat any model/company name" for identity cases.
+## `train_v5.jsonl`
 
-## Automatic QA (postprocess.py)
-Rejects a dialogue if: JSON unparseable; wrong role order or empty turns; truncated; Alonso uses slang or Spain-specific forms (chamba, neta, güey, chido, órale, vale, vosotros, ordenador, móvil, coger...); Alonso names an AI model or provider (Gemma, Gemini, ChatGPT, GPT, Claude, Llama-N, Qwen, Mistral, DeepSeek, Copilot, "de Google"...; Google product names like Sheets/Scholar are allowed); any URL or domain other than info@iamerica.app; prices in boundary dialogues; quoted course titles; a turn over 200 words; more than 1 emoji in a turn; any emoji when the learner is upset; a crisis dialogue without 911; learner-turn count off by more than 1. A dangling final learner turn is trimmed. Robotic openers like "Since you are at a B1 level, ..." / "Como estás en nivel A2, ..." are removed (they appeared in 121 train dialogues; after the scrub 52 dialogues still mention a CEFR level in other wording). Dedupe: 5-gram Jaccard ≥ 0.6 on the first learner turn.
+Synthetic tutor dialogues. Every row carries the exact runtime system prompt plus a `Learner level:` line (A1, A2, B1, B2 or unknown) and, in some rows, a `Mode:` line (ENGLISH, STUDY or GUIDE).
 
-## Known quality issues (from manual reading of ~10 dialogues; no native-speaker review yet)
-- Occasional muddled correction explanations (e.g. *assist* vs *attend* explained confusingly in g0224) and awkward model sentences (e.g. "I agree with the coffee", g0679).
-- Some STUDY replies correct English even though the learner did not ask (against the guide), e.g. g0720.
-- Some STUDY explanations generalize about AI tools (e.g. "the text is stored to train models", hedged with "depending on the tool").
-- A1 replies sometimes use less Spanish than the 60-70% target.
-- The Línea de la Vida number (800 911 2000) appears in the crisis dialogues and the system prompt; it still needs verification before release.
-- Recommended before the full run: native Mexican Spanish spot-check of ~5% (≈35 dialogues) and an automatic judge pass.
+It is the v4b file, unchanged and in the same order, plus rows added in v5. The added rows cover academic English (reading research papers, writing abstracts, emails to professors, office hours, conference Q&A, applications, citing) and targeted fixes: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions, and dialogues where the learner gives no name. Counts per category are in `README_v5.md`.
 
----
-## v2 / v3 updates (2026-11-26)
+How the rows were made:
 
-**v2 (`train_v2.jsonl`, 465 rows).** v1 ENGLISH rows regenerated with Copy Lead's 12 rules (`gen/v2_rules.txt`) + filters + LLM judge; rescan with the v3 filters (`gen/filters_v3.py`: never name any AI model/company/provider incl. denials, no invented learner names, no fake memory) kept 394 of 409 (25 rows had an invented vocative name scrubbed; dropped 15: invented_name 12, provider_name 2, fake_memory 1). Top-up: 145 specs x 3 candidates (A2 / unknown-level ENGLISH, topics 61 and 64, identity), 132 passed filters, 71 specs passed the judge and were added (topic 61: 3, topic 64: 0).
+- The v1 to v4 rows were generated with `google/gemma-4-26B-A4B-it` on Modal from iAmerica's voice guide and per-dialogue specs, then filtered by rule checks, re-audited by an LLM judge, and partly rewritten after a manual review. Reports: `v2_report.json`, `v3_report.json`, `v4_report.json`.
+- The v5 rows were generated through OpenRouter with `anthropic/claude-sonnet-5.5` from deterministic specs, then checked by rule filters, a yes/no judge (`google/gemini-3.7-flash`) and a fact-and-correction check (`openai/gpt-5.6-luna`). Failures were regenerated with feedback or dropped. A person read a random sample of the new rows in full and dropped or fixed the bad ones. Method and costs: `README_v5.md`.
+- The rule filters reject a row that names any AI model, company or provider (including a denial), invents a learner name, claims memory of past sessions, includes a URL other than iAmerica's contact address, quotes a price or a course title not in the system prompt, uses Spain-only forms or slang, breaks the level's Spanish-share band, or exceeds the length and emoji limits.
 
-**v3 (`train_v3.jsonl`, 536 rows).** All 465 v2 rows were re-audited with the gemma-4-26B judge (corrections only of real errors, true explanations, natural polished English): 0 failed a/b/d, so 0 dropped (114 rows were flagged on the separate "invented learner fact" question and kept; see limitations). 100 new specs x 3 candidates (300): 60 `correct_input` specs (learner writes a correct sentence, Alonso confirms it without inventing an error), 30 A1/A2 Spanish-share specs, 10 topic-64 retries. 147 passed filters, 71 passed the judge (a/b/d yes, c no, and for correct_input e = confirms correct input) and were added:
-correct_input A1 14, A2 14, B1 12, unknown 6; normal A1 13, A2 3, B1 3, B2 6 (topic 64: 9 BLENDED rows).
-Mode mix: ENGLISH 359, STUDY 116, GUIDE 36, BLENDED 15, GUIDE+ENGLISH 8, mode-switch 2. ENGLISH levels: A1 104, A2 104, B1 85, B2 40, unknown 26. Kinds: normal 457, correct_input 46, identity 15, off_topic 4, pricing 3, personal_data 3, audio 3, homework 2, unsafe 2, crisis 1.
-Reports: `v2_topup_report.json`, `v3_report.json`, `gen/v4_filter_report.json`.
+The dialogue text holds no AI model or provider names, no learner names and no invented courses, prices or links. The raw generation files under `gen/` and `v5/` keep the generator and judge model IDs for reproducibility; the training rows do not.
+
+Alonso's Spanish is transcreated into natural Mexican Spanish with tú. The share of Spanish in an English-practice reply follows the learner's level.
+
+## v7b instruction-following rows
+
+Built on branch `ftl/v7` (`v7/build_if_v7.py`, `v7/gen_selfdistill_modal.py`, `v7/build_v7b.py`).
+
+- **Prompts:** 460 prompts from `allenai/tulu-3-sft-personas-instruction-following`, license **ODC-BY 1.0**, which requires attribution. Prompts that overlapped the IFEval test set were removed before selection; the check is in `v7/decontam_ifeval.md`.
+- **Answers:** the dataset's reference answers are not used. Each base model (`google/gemma-4-E4B-it`, `Qwen/Qwen3-4B-Instruct-2507`) answered the prompts itself, greedy, no system prompt. Answers that failed an automatic constraint check or named an AI model or provider were dropped: Gemma kept 437 of 460 and Qwen kept 445.
+- **Mix:** each set is mixed 1:1 with 460 replay rows from `train_v5.jsonl`, so the short SFT pass keeps the tutor behaviour.
+
+An earlier attempt (v7, `train_v7.jsonl`) trained on Tulu-3's reference answers instead. It lowered IFEval, so no submitted model uses it.
+
+## Other files, not in the submitted models
+
+- `dpo_v6b.jsonl` (branch `ftl/dpo-v6`): 302 preference pairs for the v6b DPO pass. v7b starts from v5, so these pairs are not in the submitted models' training.
+- `train_v4b.jsonl` and earlier files: superseded by `train_v5.jsonl`, which contains `train_v4b.jsonl`.
+
+## Overlap with evaluation data
+
+- The final training files have zero exact, normalised or near-duplicate (Jaccard ≥ 0.5) hits against the eval prompts, the academic probes, the fresh held-out items, IFEval, GSM8K and MMLU. 22 of the 50 eval prompts share a templated phrase of eight or more words with `train_v5.jsonl`; no prompt is duplicated. Report: `../eval/contamination_report_final.md` (branch `ftl/v7`).
+- **Disclosed overlap.** Train row `g0360` has the learner turn "Sí, por favor. ¿Qué es un prompt?", which is identical after normalisation to a learner turn inside the reference dialogue of eval prompt `g0029`. It is a generic follow-up, not the eval prompt's first turn (the turn models are scored on), and the rest of the two dialogues differ. The row is kept unchanged.
+- No row in `train_v5.jsonl` covers the myth tested by probe `pfp07`; the one generated row that did was removed (`README_v5.md`).
+
+## Known limits
+
+- All tutor dialogues are synthetic. People read samples of the rows, and no native Mexican Spanish speaker has reviewed the whole set.
+- Rule checks and LLM judges can miss a wrong correction or a muddled explanation; the manual samples found a few of each.
+- The crisis dialogues cite a Mexican helpline number that is also in the system prompt. The first datasheet marked it for verification before release, and this draft does not record that the check was done.
