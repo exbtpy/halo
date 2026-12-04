@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import time
+import urllib.request
 
 import gradio as gr
 import spaces
@@ -20,6 +21,9 @@ SAMPLING = CONFIG["sampling"]
 LABEL = CONFIG["label"]
 TOKEN = os.environ.get("HF_TOKEN")
 HAS_GPU = torch.cuda.is_available()  # True on ZeroGPU (patched by `spaces`) and on dedicated GPUs
+# Modal sets DEMO_BACKEND=transformers. The vLLM path stays available if VLLM_BASE_URL is set; the transformers path also runs on an HF Space.
+BACKEND = os.environ.get("DEMO_BACKEND", "transformers")
+READY = BACKEND == "vllm" or HAS_GPU
 
 STOP_MARKER = "\nmodel\n"
 FOOTER = "Built for the White Circle Halo Competition; trained with Halo."
@@ -38,7 +42,7 @@ EXAMPLES = [
 ]
 
 tokenizer = model = None
-if HAS_GPU:
+if HAS_GPU and BACKEND != "vllm":
     from peft import PeftModel
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -58,7 +62,32 @@ def system_message(level, mode):
     return f"{text}\nMode: {mode}" if mode and mode != "auto" else text
 
 
+def generate_vllm(messages, use_adapter, seed):
+    payload = {
+        "model": "alonso" if use_adapter else "base",
+        "messages": messages,
+        "temperature": SAMPLING["temperature"],
+        "top_p": SAMPLING["top_p"],
+        "top_k": SAMPLING["top_k"],
+        "max_tokens": SAMPLING["max_new_tokens"],
+        "seed": int(seed),
+        "stop": [STOP_MARKER],
+    }
+    request = urllib.request.Request(
+        os.environ.get("VLLM_BASE_URL", "http://127.0.0.1:8000").rstrip("/") + "/v1/chat/completions",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    started = time.time()
+    with urllib.request.urlopen(request, timeout=300) as response:
+        body = json.load(response)
+    reply = (body["choices"][0]["message"].get("content") or "")
+    return reply.split(STOP_MARKER)[0].strip(), time.time() - started
+
+
 def generate(messages, use_adapter, seed):
+    if BACKEND == "vllm":
+        return generate_vllm(messages, use_adapter, seed)
     from transformers import set_seed
 
     set_seed(seed)
@@ -73,7 +102,12 @@ def generate(messages, use_adapter, seed):
     started = time.time()
     with torch.no_grad():
         if use_adapter:
-            out = model.generate(**encoded, **kwargs)
+            # Merge LoRA into the base weights for a dense forward (faster than unmerged PEFT), then undo.
+            model.merge_adapter()
+            try:
+                out = model.generate(**encoded, **kwargs)
+            finally:
+                model.unmerge_adapter()
         else:
             with model.disable_adapter():
                 out = model.generate(**encoded, **kwargs)
@@ -84,15 +118,19 @@ def generate(messages, use_adapter, seed):
 
 @spaces.GPU(duration=90)
 def respond(message, level, mode, base_hist, alonso_hist, seed):
-    if not HAS_GPU:
+    if not READY:
         raise gr.Error("No GPU attached to this Space, so the models are not loaded.")
     if not message or not message.strip():
         raise gr.Error("Type a message first.")
     seed = int(seed)
-    histories, stats = [], []
+    jobs = []
     for hist, use_adapter in ((base_hist, False), (alonso_hist, True)):
         messages = [{"role": "system", "content": system_message(level, mode)}, *hist, {"role": "user", "content": message}]
-        reply, seconds = generate(messages, use_adapter, seed)
+        jobs.append((hist, use_adapter, messages))
+    # Sequential on purpose: vLLM can mis-batch a LoRA request with a base request.
+    results = [generate(messages, use_adapter, seed) for _, use_adapter, messages in jobs]
+    histories, stats = [], []
+    for (hist, _, _), (reply, seconds) in zip(jobs, results):
         histories.append([*hist, {"role": "user", "content": message}, {"role": "assistant", "content": reply}])
         stats.append(f"{seconds:.1f}s")
     return histories[0], histories[1], f"Base: {stats[0]} · {LABEL}: {stats[1]} (seed {seed})"
@@ -105,7 +143,7 @@ def submit(message, level, mode, base_hist, alonso_hist, seed):
 
 with gr.Blocks(title="Alonso demo") as demo:
     gr.Markdown("# Alonso: English tutor demo\nSame prompt, two models: **base Gemma** vs **" + LABEL + "** (base + LoRA).")
-    if not HAS_GPU:
+    if not READY:
         gr.Markdown("⚠️ **No GPU is attached to this Space**, so the models are not loaded and chat is disabled.")
     with gr.Row():
         level = gr.Dropdown(LEVELS, value="unknown", label="Learner level")

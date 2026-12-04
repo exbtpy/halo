@@ -74,7 +74,9 @@ python3 alonso/demo/smoke_test.py      # 3 prompts x 2 models -> alonso/demo/smo
 
 ## Modal hosting (current)
 
-The demo is also deployed as a Modal web app (`modal_app.py`): one L4, max 1 container, scale to zero after 180 s idle, behind a shared-password login (user `alonso`, password in the Modal secret `alonso-demo-gate`; the HF read token comes from the Modal secret `huggingface`).
+The demo is deployed as a Modal web app (`modal_app.py`): one L4, max 1 container, scale to zero after 180 s idle, behind a shared-password login (user `alonso`, password in the Modal secret `alonso-demo-gate`; the HF read token comes from the Modal secret `huggingface`).
+
+It serves Gemma 4 E4B plus Alonso v7b (`hf_space/config.json`) with transformers + PEFT (same load path as the evals). The Alonso side uses `merge_adapter()` so generation is dense. vLLM LoRA was tried and not used: the adapter loaded but the outputs matched base. Qwen v7b is listed in `config.json` but is not served: a second 4B base would not reliably fit on the same L4.
 
 ```bash
 modal deploy alonso/demo/modal_app.py

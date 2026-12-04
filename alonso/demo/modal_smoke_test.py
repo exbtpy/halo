@@ -39,5 +39,5 @@ for index, (title, level, mode, prompt) in enumerate(CASES):
     print(title, f"{total:.1f}s", info, flush=True)
     lines += [f"## {title}", "", f"Level `{level}`, mode `{mode}`. Request total {total:.1f}s ({'first request after connect' if index == 0 else 'warm'}). Server-side generation: {info}", "",
               f"> {prompt}", "", "### Base (google/gemma-4-E4B-it)", "", text_of(base_chat), "",
-              "### Alonso v5 (base + LoRA)", "", text_of(alonso_chat), ""]
+              "### Alonso v7b (base + LoRA)", "", text_of(alonso_chat), ""]
 Path(__file__).with_name("smoke_test.md").write_text("\n".join(lines), encoding="utf-8")

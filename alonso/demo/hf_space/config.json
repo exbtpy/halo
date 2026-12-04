@@ -1,6 +1,12 @@
 {
   "base": {"repo": "google/gemma-4-E4B-it", "revision": "ee0ef6023621cff504d758262d4e04895a5af4a2"},
-  "adapter": {"repo": "exbtpy/alonso-gemma4-e4b-lora-v5", "revision": "5f4a87a3fa795b5815fe15e0412fa1b528e4ca73"},
-  "label": "Alonso v5",
-  "sampling": {"temperature": 0.7, "top_p": 0.95, "top_k": 64, "max_new_tokens": 450}
+  "adapter": {"repo": "exbtpy/alonso-gemma4-e4b-lora-v7b", "revision": "eb345442685655c416d6ae85b7fb9afed700d30f"},
+  "label": "Alonso v7b",
+  "sampling": {"temperature": 0.7, "top_p": 0.95, "top_k": 64, "max_new_tokens": 450},
+  "qwen": {
+    "base": {"repo": "Qwen/Qwen3-4B-Instruct-2507"},
+    "adapter": {"repo": "exbtpy/alonso-qwen3-4b-lora-v7b", "revision": "1ca3d36375b00ea2405e7c93d7c39ed8b2c337af"},
+    "served": false,
+    "note": "Not served on the 1x L4 demo: a second 4B base would not reliably fit beside Gemma E4B."
+  }
 }
