@@ -81,7 +81,7 @@ result:
   value: 68.8       # Gemma v6b, mean over sampling seeds 0, 1, 2
   repeats: 3        # sampling seeds measured on each side
   seed: 42
-  conditions: "eval_submit.py rule checks only (no LLM judge) on alonso/data/eval_prompts.jsonl (50) plus alonso/eval/compare/probes_academic.jsonl (30); mean over sampling seeds 0,1,2; temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450. Baseline is the base model and value is base plus the v6b adapter. result.seed 42 is the training seed."
+  conditions: "eval_submit.py rule checks only (no LLM judge) on alonso/data/eval_prompts.jsonl (50) plus alonso/eval/compare/probes_academic.jsonl (30); sampling seeds 0,1,2; base scores 26.2, 26.2, 26.2 and v6b scores 68.8, 63.8, 73.8; temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450. Baseline is the base model and value is base plus the v6b adapter. result.seed 42 is the training seed."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
