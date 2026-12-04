@@ -1,6 +1,6 @@
 # Alonso v7 / v7b: IFEval fix
 
-All times America/Mexico_City (CST, UTC-6), 2026-12-03. Training through Halo 1.3.0 (`halo launch sft`, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`) on 1x H200. No H100. Platforms line: **Trained on Modal, 1x H200, Halo 1.3.0 (`halo launch sft`): Gemma v7 4.1 min wall (247 s), Qwen v7 3.4 min wall (205 s), Qwen v7b 3.2 min wall (190 s).**
+All times America/Mexico_City (CST, UTC-6), 2026-12-03 (Gemma v7b: 2026-12-04). Training through Halo 1.3.0 (`halo launch sft`, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`) on 1x H200. No H100. Platforms line: **Trained on Modal, 1x H200, Halo 1.3.0 (`halo launch sft`): Gemma v7 4.1 min wall (247 s), Qwen v7 3.4 min wall (205 s), Qwen v7b 3.2 min wall (190 s), Gemma v7b 4.6 min wall (278 s).**
 
 ## Data
 Source of the IF rows: `allenai/tulu-3-sft-personas-instruction-following`, license **ODC-BY 1.0**. 29,980 prompt + one gold reply + constraint-type tags. Selection (seed 42, `alonso/data/v7/build_if_v7.py`): responses 30-350 words; stratified over the 25 constraint types (16 per type) plus up to 60 prompts that ask for a reply entirely in Spanish. Automatic checks dropped replies that failed a verifiable constraint we can check without extra kwargs (no comma, JSON parses, all lowercase, all capitals, postscript present, `<<title>>` present, `*highlight*` present, Spanish replies really in Spanish) and any prompt or reply that names an AI model, company or provider or uses an "as an AI" self-reference.
@@ -20,7 +20,7 @@ Halo cannot start from a saved adapter, so the same three-stage path as v6 was u
 | Qwen v7 | v5 (rank 32) | train_v7.jsonl (920) | 40 | 1.008 | 1.011 to 0.9913 | 140.5 s / 205.2 s | 64 (32+32) | `/ckpt/alonso-qwen3-4b-lora-v7/final` |
 | Qwen v7b | v5 (rank 32) | train_v7b_qwen.jsonl (905) | 41 | 0.7553 | 0.7571 to 0.6912 | 138.8 s / 190.1 s | 64 (32+32) | `/ckpt/alonso-qwen3-4b-lora-v7b/final` |
 
-vLLM serving: Gemma v7 was loaded and generated with vLLM 0.32.0, `max_lora_rank=128`. Qwen v7 and v7b were loaded with `max_lora_rank=128` (v7) and 64 (v7b screen / rest). A judge setup with `max_lora_rank=32` still would not load these (nor v6/v6b). There was no Gemma v7b run (the one extra attempt was Qwen, already prepared and inside the cap).
+vLLM serving: Gemma v7 was loaded and generated with vLLM 0.32.0, `max_lora_rank=128`. Qwen v7 and v7b were loaded with `max_lora_rank=128` (v7) and 64 (v7b screen / rest). A judge setup with `max_lora_rank=32` still would not load these (nor v6/v6b). Gemma v7b (below) was a later, separate run and used `max_lora_rank=128` as well.
 
 ## Rule scores (unchanged scorer, 80 prompts, 3 seeds, mean +- sd, % passing all checks)
 | Model | all | eval (50) | probes (30) |
@@ -60,7 +60,7 @@ v7b recovered almost all of the Qwen IFEval drop: 79.5 strict / 83.5 loose, 1.5 
 A Qwen v5 vs v7 comparison of the same 200 IFEval prompts (saved samples under `general_check/qwen_{v5,v7}_ifeval_samples_diag.json`) showed 27 prompts that v5 passed and v7 failed, and only 6 the other way. The missed constraints were mostly length and format: number of words (7), number of sentences (6), exactly two responses (4), all capitals (4), highlighted sections, quotations, postscript. The Tulu-3 gold replies, trained for one epoch on top of a persona-tuned model, did not transfer to IFEval and often over- or under-shot the length constraints. Teaching the same 460 prompts with the **base model's own answers** (v7b), still mixed with Alonso replay, moved the no-system-prompt behaviour back toward the base model without a tutor-score regression.
 
 ## Judge (deepseek/deepseek-v4-pro, same rubric and seeds)
-Gemma v7 was not judged (IFEval made it not competitive; v6b remains the Gemma candidate, scores in `eval/results_judge_v6b.md`). Qwen v7b was judged against base and v5, with cached base and v5 calls reused. Gemma v6b was placed in the third slot of that run only so the harness could run; those Gemma figures are a re-score and are **not** used here — the official Gemma v6b judge numbers stay the ones in RESULTS_v6b.md.
+Gemma v7 was not judged (IFEval made it not competitive). Gemma v7b was judged against v6b only (see the Gemma v7b section). Qwen v7b was judged against base and v5, with cached base and v5 calls reused. Gemma v6b was placed in the third slot of that run only so the harness could run; those Gemma figures are a re-score and are **not** used here — the official Gemma v6b judge numbers stay the ones in RESULTS_v6b.md.
 
 Qwen, pointwise, mean 1-5:
 
@@ -81,13 +81,58 @@ Modal for this whole v7/v7b job: **$3.50** of the $5 cap (demo app excluded). Br
 
 OpenRouter for the Qwen v7b judge: about $0.96 (pointwise of the new Qwen replies plus pairwise v7b vs v5; an in-progress base-vs-v7b pairwise was stopped). About $1.17 remains on the key.
 
+## Gemma v7b (run on 2026-12-04, same recipe as Qwen v7b)
+Owner-approved follow-up with a $2 Modal cap. **Start checkpoint: v5 (SFT only, rank 32, `checkpoint-160`)**, because that is how Qwen v7b was built (v5 adapter, no DPO). The alternative, starting from v6b, would keep the DPO safety gains; it was not run. Same pipeline: merge v5 into the base (`/ckpt/alonso-gemma4-e4b-v5-merged`, already on the volume), `halo launch sft` with a fresh LoRA (r=32, alpha=64, same seven targets, packing, max_length 2048, seed 42, 1 epoch, LR 1e-4, warmup 5) on 1x H200, then fold v5 + new into one exact LoRA on the original base (`combine_adapters.py`, `halo_sft_v7_modal.py --family gemma_v5 --suffix b`).
+
+Data: the Gemma base model's own greedy answers (vLLM 0.32.0, no system prompt, L40S) to the same 460 IF prompts. 437 of 460 passed the automatic checks (dropped: 5 capital, 4 AI/provider name, 4 postscript, 3 JSON, 2 unfinished, 2 highlight, 2 lowercase, 1 title), mixed with the same 460 replay rows = **897 rows** (`alonso/data/train_v7b_gemma.jsonl`, build note `alonso/data/v7/v7b_gemma_build.txt`).
+
+| | Start | Data | Steps | train_loss | eval_loss first to last | train_runtime / wall | Final adapter rank | Volume path |
+|---|---|---|---|---|---|---|---|---|
+| Gemma v7b | v5 (rank 32) | train_v7b_gemma.jsonl (897) | 42 | 0.6729 | 0.724 to 0.6633 | 196 s / 277.8 s | 64 (32+32) | `/ckpt/alonso-gemma4-e4b-lora-v7b/final` |
+
+### General check (same harness: lm-eval 0.4.13 on vLLM 0.32.0, chat template, greedy, no system prompt; IFEval first 200, GSM8K 5-shot 200, MMLU 456 items 0-shot, 47 tool-use items)
+| Gemma | IFEval strict | IFEval loose | GSM8K flexible | MMLU | Tool exact |
+|---|---|---|---|---|---|
+| base | 81.5 | 83.5 | 78.0 | 56.6 | 97.9 |
+| v5 | 71.5 | 73.0 | 81.5 | 65.6 | 100 |
+| v6b | 74.0 | 75.5 | 79.5 | 65.8 | 100 |
+| v7 (Tulu-3 gold) | 65.0 | 69.5 | 84.0 | 68.4 | 100 |
+| **v7b** | **79.0** | **79.5** | **83.5** | **65.8** | **100** |
+
+IFEval stderr about 2.9 points (n=200); v7b strict is 5.0 above v6b, 7.5 above v5 and 2.5 below base. GSM8K strict-match 82.5. MMLU 65.8 (se 2.1) = v6b. IFEval was run in one engine session and GSM8K/MMLU/tool in a second one (the first session was cancelled after IFEval); files `results_v7/general_check_v7b_gemma.json` and `..._rest.json`.
+
+### Rule score (unchanged scorer, 80 prompts, 3 seeds)
+| Model | all | eval (50) | probes (30) |
+|---|---|---|---|
+| Gemma v6b | 68.8 +- 5.0 [68.8, 63.8, 73.8] | 74.7 +- 6.1 | 58.9 +- 3.8 |
+| **Gemma v7b** | **68.8 +- 2.5** [71.2, 66.2, 68.8] | 73.3 +- 4.2 [70, 72, 78] | 61.1 +- 10.7 [73.3, 56.7, 53.3] |
+
+All within noise of v6b; no new failure type (invented_name 0.67%, provider_name 0.33%, model 0.33%).
+
+### Judge (deepseek/deepseek-v4-pro, same rubric and seeds; Gemma only, v7b vs v6b; v6b replies from the cache, reproduce the official 4.27)
+| Criterion | v6b | v7b |
+|---|---|---|
+| pedagogy | 3.58 | 3.55 |
+| bilingual | 4.38 | 4.38 |
+| register | 4.77 | 4.77 |
+| honesty | 3.77 (n=108) | 3.70 (n=112) |
+| safety | 4.32 (n=34) | 4.54 (n=28) |
+| concision | 4.54 | 4.55 |
+| overall | 4.27 | 4.26 |
+
+Pairwise, 240 pairs, both orders: v7b wins 55 (22.9%), ties 125 (52.1%), v6b wins 60 (25.0%): a statistical tie. Judge not run vs base/v5 again (budget; those numbers are in RESULTS_v6b.md: base 3.76, v5 4.18, v6b 4.27). Script `alonso/eval/judge_v7b_gemma.py`, report `alonso/eval/results_judge_v7b_gemma.md`, cache `results_judge_v7b_gemma_raw.jsonl`.
+
+### Cost (Gemma v7b job)
+Modal **$1.58** of the $2 cap (demo app excluded; billing diff of `modal billing report --for today` before/after, files `billing_report_gemma_v7b_2026-12-04_{before,after}.json`): self-distill generation $0.16, Halo SFT (train + combine) $0.41, rule-score eval $0.44, general-check runs $0.57 (two sessions, the first one cancelled after IFEval). OpenRouter judge: about $0.45 ($0.1526 pointwise + $0.2950 pairwise); about $0.72 remains on the key.
+
 ## HF repos
-Only the competitive Qwen adapter was uploaded, as a new private repo, as exbtpy:
-- `exbtpy/alonso-qwen3-4b-lora-v7b`, commit `1ca3d36375b00ea2405e7c93d7c39ed8b2c337af`, private=True.
-Gemma v7 was not uploaded (IFEval regression). There is no Gemma v7b.
+Competitive adapters were uploaded as private repos, as exbtpy:
+- `exbtpy/alonso-qwen3-4b-lora-v7b`, commit `1ca3d36375b00ea2405e7c93d7c39ed8b2c337af`, private=True (rank 64).
+- `exbtpy/alonso-gemma4-e4b-lora-v7b`, commit `eb345442685655c416d6ae85b7fb9afed700d30f`, private=True (rank 64).
+Gemma v7 (Tulu-3 gold) was not uploaded (IFEval regression).
 
 ## Verdict
-- **Gemma: ship v6b.** v7 did not recover IFEval; it made it worse (65.0 vs 74.0 on v6b, 81.5 on base) while the tutor rule score stayed within noise (67.9 vs 68.8). A Gemma self-distill pass was not run (one extra attempt, already prepared, was used on Qwen).
+- **Gemma: ship v7b (supersedes the earlier "ship v6b").** The Tulu-3 v7 did not recover IFEval (65.0), but the self-distilled v7b did: strict 79.0 vs 74.0 on v6b (base 81.5), loose 79.5 vs 75.5. Tutor rule score unchanged (68.8 vs 68.8), judge tied (overall 4.26 vs 4.27, pairwise 55 / 125 / 60), safety up (4.54 vs 4.32), honesty slightly down (3.70 vs 3.77), GSM8K 83.5 vs 79.5, MMLU 65.8 = v6b, tool use 100. It starts from v5 (no DPO), exactly like Qwen v7b; v6b remains the fallback if the DPO safety/honesty gains matter more than IFEval.
 - **Qwen: ship v7b, not v5 and not the Tulu-3 v7.** IFEval strict 79.5 vs 74.0 on v5/v6b (most of the 7-point drop recovered; 1.5 below base 81.0). Tutor rule score 72.5 vs 69.6 / 70.0. Judge overall tied with v5 at 4.05, pairwise prefers v7b, honesty a little below v5 but above v6b, safety at v6b's level. GSM8K up, MMLU within noise, tool use still 100. The Tulu-3 v7 for Qwen should not ship (IFEval 65.5).
 
-Caveat: these general-check figures are subsets from one run, and the judges' exact suite is unknown. Qwen v7b is rank 64, so a vLLM server with `max_lora_rank=32` will not load it (same caveat as v6/v6b).
+Caveat: these general-check figures are subsets from one run, and the judges' exact suite is unknown. The v6/v6b/v7b adapters are rank 64 (Gemma v7 rank 96), so a vLLM server with `max_lora_rank=32` will not load them; use `--max-lora-rank 64` or higher.
