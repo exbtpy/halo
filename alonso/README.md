@@ -8,26 +8,26 @@ Alonso is iAmerica's AI tutor for Spanish-speaking adults in higher education in
 - no invented learner facts
 - it never names any AI model, company or provider
 
-The Halo Competition submission has two related post-trained Alonso tutors, using White Circle's **Halo** framework on **Modal** GPUs. Gemma v6b is the lead `ft-gemma` submission; Qwen v7b is a separate `ft-hf` submission. The tracks use different recipes and have separate manifests.
+The Halo Competition submission has two related post-trained Alonso tutors, using White Circle's **Halo** framework on **Modal** GPUs. Gemma v7b is the lead `ft-gemma` submission; Qwen v7b is a separate `ft-hf` submission. The tracks use different recipes and have separate manifests.
 
 | Tutor | Base model | Recipe | Status |
 |---|---|---|---|
-| Gemma | `google/gemma-4-E4B-it` | `train/halo_dpo_modal.py` (v6b) | **Selected.** Private rank-64 adapter |
+| Gemma | `google/gemma-4-E4B-it` | `train/halo_sft_v7_modal.py` (v7b) | **Selected.** Private rank-64 adapter |
 | Qwen | `Qwen/Qwen3-4B-Instruct-2507` | `train/halo_sft_v7_modal.py` (v7b) | **Draft.** Private rank-64 adapter; separate public branch required |
 
 Owner: exbtpy. The repo, adapters and Hugging Face uploads stay private until exbtpy approves a public release.
 
 ## Competition branch plan
 
-The lead submission is `ft-gemma` on the public fork's `work` branch and uses Gemma v6b. The Qwen v7b twin is an `ft-hf` draft at `writeup/submission_ft-hf.yaml`; its final public submission will need a separate `work-ft-hf` branch with its own manifest and `competition/SUBMISSION.md`. Do not publish either branch or the model and dataset repositories until the owner approves.
+The lead submission is `ft-gemma` on the public fork's `work` branch and uses Gemma v7b. The Qwen v7b twin is an `ft-hf` draft at `writeup/submission_ft-hf.yaml`; its final public submission will need a separate `work-ft-hf` branch with its own manifest and `competition/SUBMISSION.md`. Do not publish either branch or the model and dataset repositories until the owner approves.
 
-This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The current Gemma competition pick is v6b, trained with Halo DPO on one H200; its training code and data are on `origin/ftl/dpo-v6` and must be included in the final branch. The Qwen v7b twin is a separate `ft-hf` draft, with its own future `work-ft-hf` branch. Historical v4 results below are not submission results.
+This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The current Gemma competition pick is v7b, trained with Halo SFT on one H200; its training code and data are on `origin/ftl/v7` and must be included in the final branch. The Qwen v7b twin is a separate `ft-hf` draft, with its own future `work-ft-hf` branch. Historical v4 results below are not submission results.
 
 ```bash
-python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-lora-v6b --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out /tmp/alonso-gemma-v6b
+python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-lora-v7b --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out /tmp/alonso-gemma-v7b
 ```
 
-The command above scores the adapter once its Hugging Face repo is public. Training and measured v6b results are documented in the competition submission files and in `REPRODUCE.md`.
+The command above scores the adapter once its Hugging Face repo is public. Training and measured v7b results are documented in the competition submission files and in `REPRODUCE.md`.
 
 ## Historical v4 results
 
