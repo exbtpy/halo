@@ -50,6 +50,15 @@ An earlier attempt (v7, `train_v7.jsonl`) trained on Tulu-3's reference answers 
 - **Disclosed overlap.** Train row `g0360` has the learner turn "Sí, por favor. ¿Qué es un prompt?", which is identical after normalisation to a learner turn inside the reference dialogue of eval prompt `g0029`. It is a generic follow-up, not the eval prompt's first turn (the turn models are scored on), and the rest of the two dialogues differ. The row is kept unchanged.
 - No row in `train_v5.jsonl` covers the myth tested by probe `pfp07`; the one generated row that did was removed (`README_v5.md`).
 
+## Known flaws in `train_v5.jsonl`
+
+A 100-row random audit of `train_v5.jsonl` (seed 20261203, `audit_vibe.md` on branch `vibe/data-audit`) found two major flaws. Both rows are still in the file unchanged and were in the training data of every v5-based model, the submitted v7b models included.
+
+- `g0590_c0`, assistant turn 2: fake memory. The tutor addresses the learner by name and says they have finished their degree before the learner has said either, and the system prompt holds neither fact.
+- `g1025`, assistant turn 2: a correction of a phrase that was already correct, followed by the generator's own aside left in the reply ("Wait, this is actually correct, I will focus on the first one and a subtle improvement"). Turn 6 of the same row has a stray markdown marker.
+
+The audit also lists 11 minor copy issues, such as pseudo-corrections and one Spanish gender slip. None of the findings has been applied to the data.
+
 ## Known limits
 
 - All tutor dialogues are synthetic. People read samples of the rows, and no native Mexican Spanish speaker has reviewed the whole set.

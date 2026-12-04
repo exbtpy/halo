@@ -29,10 +29,11 @@ Data details: `data/datasheet.md`.
 
 Sources: `train/results_v6/RESULTS_v6b.md`, `eval/results_judge_v6b.md`, `train/results_v7/RESULTS_v7.md`, `train/results_v7/RESULTS_final.md`, and `eval/results_judge_v7b*.md`.
 
-**Rule score.** `eval/eval_submit.py`, 80 held-out prompts (50 eval + 30 academic probes), temperature 0.7, seeds 0, 1, 2, percent of replies that pass every rule check, mean ± sd.
+**Rule score.** `eval/eval_submit.py`, 80 held-out prompts (50 eval + 30 academic probes), temperature 0.7, seeds 0, 1, 2, percent of replies that pass every rule check, mean ± sd. Base scores come from `eval/results_v5_h100.md` (same scorer and seeds, scored on one H100).
 
 | | all (80) | eval (50) | probes (30) |
 |---|---|---|---|
+| base | 26.2 ± 0.0 | 28.7 ± 2.3 | 22.2 ± 3.8 |
 | v5 | 66.7 ± 2.9 | 70.7 ± 6.4 | 60.0 ± 3.3 |
 | v6b (v5 + mild DPO) | 68.8 ± 5.0 | 74.7 ± 6.1 | 58.9 ± 3.8 |
 | **v7b** | **68.8 ± 2.5** | 73.3 ± 4.2 | 61.1 ± 10.7 |

@@ -22,7 +22,7 @@ The submitted model is Qwen v7b, a rank-64 LoRA (`exbtpy/alonso-qwen3-4b-lora-v7
 
 ## Result
 
-Metric: share of replies that pass every rule check, in percent, mean over sampling seeds 0, 1 and 2. Value (base + Qwen v7b adapter): 72.5. Baseline (base model): unset in this draft. Repeats: 3. Training seed: 42. Hardware: 1x H200. Conditions: `alonso/eval/eval_submit.py` rule checks only (no judge) on `alonso/data/eval_prompts.jsonl` (50) plus `alonso/eval/compare/probes_academic.jsonl` (30); sampling temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450. The writeup adds an LLM judge, fresh held-out items and a general check for regressions (IFEval, GSM8K, MMLU, tool use).
+Metric: share of replies that pass every rule check, in percent, mean over sampling seeds 0, 1 and 2. Value (base + Qwen v7b adapter): 72.5. Baseline (base model `Qwen/Qwen3-4B-Instruct-2507`): 1.7, from `alonso/eval/results_v5_h100.md` (same scorer, prompts and seeds 0, 1, 2, measured on 1x H100). Repeats: 3. Training seed: 42. Hardware: 1x H200. Conditions: `alonso/eval/eval_submit.py` rule checks only (no judge) on `alonso/data/eval_prompts.jsonl` (50) plus `alonso/eval/compare/probes_academic.jsonl` (30); sampling temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450. The writeup adds an LLM judge, fresh held-out items and a general check for regressions (IFEval, GSM8K, MMLU, tool use).
 
 ## How to reproduce
 

@@ -54,18 +54,20 @@ We also scored 30 fresh held-out items (`alonso/eval/fresh/`) to check that the 
 
 ### Tutor behaviour
 
-Rule score, percent of replies passing every rule check, 80 prompts, mean ± sd over seeds 0, 1, 2 (sources: `alonso/train/results_v6/RESULTS_v6b.md`; v7b from `alonso/train/results_v7/RESULTS_v7.md`):
+Rule score, percent of replies passing every rule check, 80 prompts, mean ± sd over seeds 0, 1, 2 (sources: base models from `alonso/eval/results_v5_h100.md`, scored on one H100; v5 and v6b from `alonso/train/results_v6/RESULTS_v6b.md`; v7b from `alonso/train/results_v7/RESULTS_v7.md`):
 
 | Model | all (80) | eval (50) | probes (30) |
 |---|---|---|---|
+| Gemma base | 26.2 ± 0.0 | 28.7 ± 2.3 | 22.2 ± 3.8 |
 | Gemma v5 | 66.7 ± 2.9 | 70.7 ± 6.4 | 60.0 ± 3.3 |
 | Gemma v6b | 68.8 ± 5.0 | 74.7 ± 6.1 | 58.9 ± 3.8 |
 | Gemma v7b | 68.8 ± 2.5 | 73.3 ± 4.2 | 61.1 ± 10.7 |
+| Qwen base | 1.7 ± 1.4 | 2.0 ± 2.0 | 1.1 ± 1.9 |
 | Qwen v5 | 69.6 ± 6.9 | 75.3 ± 7.6 | 60.0 ± 5.8 |
 | Qwen v6b | 70.0 ± 2.5 | 76.0 ± 4.0 | 60.0 ± 6.7 |
 | Qwen v7b | 72.5 ± 4.3 | 78.7 ± 3.1 | 62.2 ± 8.4 |
 
-The differences between v5, v6b and v7b sit inside the seed noise. What this table shows is that the instruction-following fix in v7b did not cost tutor behaviour.
+Training lifts Gemma from 26.2 to 68.8 and Qwen from 1.7 to 72.5. The differences between v5, v6b and v7b sit inside the seed noise, so the instruction-following fix in v7b did not cost tutor behaviour.
 
 On the 30 fresh items, Gemma v7b scored 77.8 ± 1.9 against 43.3 for its base, and Qwen v7b scored 75.6 ± 1.9 against 3.3 for its base (source: `alonso/train/results_v7/RESULTS_final.md`). The fresh score is at or above the in-distribution score, so we see no sign that the adapters memorised the 80 eval prompts. The fresh items were written by the same team in the same style as the training data, and 30 items is a small sample. The Qwen base scores so low mostly because it ends most replies with emoji and uses more than one per reply, which the rule checks count against it.
 
@@ -173,6 +175,7 @@ Serving: the adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA 
 ## Limits
 
 - All training data is synthetic. A person read samples, but not every row, and no native-speaker review covered the whole set.
+- A 100-row audit of `train_v5.jsonl` found two flawed rows that are still in the training data: one where the tutor states learner facts before the learner gives them (`g0590_c0`), and one that "corrects" a correct phrase and leaves the generator's own aside in the reply (`g1025`). `alonso/data/datasheet.md` describes both.
 - The rule checks are cheap signals. A wrong correction of a correct sentence still needs a person or a judge to catch.
 - Gemma v7b trails its base by 4.1 points on full IFEval strict.
 - The judge is one model with one rubric, and the pairwise mode has a position bias.
