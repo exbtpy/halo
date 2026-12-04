@@ -1,0 +1,42 @@
+{
+ "family": "qwen",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "limits": {
+  "ifeval": 541,
+  "mmlu_per_subject": 8,
+  "gsm8k": 200
+ },
+ "variants": {
+  "v7b": {
+   "ifeval": {
+    "sample_len": 541.0,
+    "prompt_level_strict_acc,none": 0.8188539741219963,
+    "prompt_level_strict_acc_stderr,none": 0.01657374894371447,
+    "inst_level_strict_acc,none": 0.8776978417266187,
+    "prompt_level_loose_acc,none": 0.8595194085027726,
+    "prompt_level_loose_acc_stderr,none": 0.014953371656822667,
+    "inst_level_loose_acc,none": 0.9040767386091128
+   },
+   "gsm8k": {
+    "sample_len": 200.0,
+    "exact_match,strict-match": 0.915,
+    "exact_match_stderr,strict-match": 0.01976939922528359,
+    "exact_match,flexible-extract": 0.915,
+    "exact_match_stderr,flexible-extract": 0.01976939922528359
+   },
+   "mmlu": {
+    "sample_len": 456.0,
+    "acc,none": 0.7192982456140351,
+    "acc_stderr,none": 0.019261185650299995
+   },
+   "tool_use": {
+    "n": 47,
+    "valid_json_pct": 100.0,
+    "name_correct_pct": 100.0,
+    "exact_call_pct": 100.0
+   },
+   "secs": 243
+  }
+ },
+ "total_secs": 382
+}

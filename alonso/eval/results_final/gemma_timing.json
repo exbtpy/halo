@@ -1,0 +1,23 @@
+{
+ "family": "gemma",
+ "adapter_repo": "exbtpy/alonso-gemma4-e4b-lora-v7b",
+ "adapter_rev": "eb345442685655c416d6ae85b7fb9afed700d30f",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "adapter_download_secs": 5.1,
+ "adapter_files_bytes": {
+  ".gitattributes": 1570,
+  "chat_template.jinja": 18569,
+  "processor_config.json": 1689,
+  "adapter_config.json": 7825,
+  "tokenizer_config.json": 3730,
+  "tokenizer.json": 32156428,
+  "adapter_model.safetensors": 279129864
+ },
+ "official_eval_secs": 215.0,
+ "official_eval_exit": 0,
+ "fresh_adapter_secs": 77.9,
+ "fresh_adapter_exit": 0,
+ "fresh_base_secs": 73.8,
+ "fresh_base_exit": 0,
+ "total_secs": 371.8
+}

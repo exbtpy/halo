@@ -1,0 +1,24 @@
+{
+ "family": "qwen",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "limits": {
+  "ifeval": 541,
+  "mmlu_per_subject": 8,
+  "gsm8k": 200
+ },
+ "variants": {
+  "base": {
+   "ifeval": {
+    "sample_len": 541.0,
+    "prompt_level_strict_acc,none": 0.8280961182994455,
+    "prompt_level_strict_acc_stderr,none": 0.016236272672335777,
+    "inst_level_strict_acc,none": 0.8812949640287769,
+    "prompt_level_loose_acc,none": 0.8576709796672828,
+    "prompt_level_loose_acc_stderr,none": 0.015035234562202742,
+    "inst_level_loose_acc,none": 0.9004796163069544
+   },
+   "secs": 69
+  }
+ },
+ "total_secs": 166
+}
