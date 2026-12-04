@@ -78,7 +78,7 @@ run:
 result:
   metric: "share of replies that pass every rule check, mean over sampling seeds"
   unit: "percent"
-  baseline: 26.2    # base Gemma, mean over sampling seeds 0, 1, 2
+  baseline: 26.2    # base Gemma, mean [26.2, 26.2, 26.2]; source: alonso/eval/results_v5_h100.md
   value: 68.8       # Gemma v7b, mean over sampling seeds 0, 1, 2
   repeats: 3        # sampling seeds measured on each side
   seed: 42
