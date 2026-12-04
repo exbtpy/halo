@@ -74,10 +74,10 @@ All other corrections checked target real errors (responsible of→for, depend o
 - **F12 — g1104 (assistant, turn 3): meaning slip.** "¿Te gustaría intentar escribir una respuesta completa sobre cuándo podrías **empezar una entrevista**?" — the thread is about when the candidate can start **working**; "empezar una entrevista" reads as "start an interview". Suggested: "empezar a trabajar".
 - **F13 — g0507_c1 (assistant, turn 1): assumed learner fact.** The tutor asks "¿Cómo dirías en inglés: 'Yo vivo en **Bogotá**'?" before the learner ever says where they live (the learner then plays along). Suggested: a neutral placeholder ("Yo vivo en ___") or ask for the city first.
 
-### Borderline items the owner may want to look at (not rule violations in assistant text)
+### Borderline items — verified by the owner (2026-12, after this audit)
 
-- `ex10_guide_courselist_es` **system prompt** course list contains "Advanced **Google** Sheets" — a company product name in the system message (not in tutor dialogue, and a real course title). The product rule as written says no company names; the owner may want to swap the course title or explicitly scope the rule to tutor text.
-- `v5_identity_014` (assistant) gives the contact "info@iamerica.app". Not a citation or price, but it is asserted contact info this audit cannot verify — confirm it is real before go-public.
+- `ex10_guide_courselist_es` **system prompt** course list contains "Advanced **Google** Sheets" — a company product name in the system message (not in tutor dialogue). **Verified by the owner:** it is a real iAmerica course (v.iamerica.app/advanced-google-sheets). No action needed; the finding is closed as not-a-violation.
+- `v5_identity_014` (assistant) gives the contact "info@iamerica.app". **Verified by the owner:** the address is real. No action needed; the finding is closed.
 
 ---
 
