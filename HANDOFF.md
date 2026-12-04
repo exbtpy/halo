@@ -1,8 +1,8 @@
 # HANDOFF: Alonso Halo Competition submission
 
-Written 2026-12-03 (America/Mexico_City). This file is the weekend brief for coding tools working in `exbtpy/halo-private`. Do not invent facts or metrics. Copy numbers only from the files named below.
+Written 2026-12-03, updated 2026-12-04 (America/Mexico_City). This file is the weekend brief for coding tools working in `exbtpy/halo-private`. Do not invent facts or metrics. Copy numbers only from the files named below.
 
-**Cutoff:** 2026-12-10, 11:59pm CET = **4:59pm America/Mexico_City**. Judging 11–17 Dec, winners 18 Dec. The last commit on the named public-fork branch at cutoff is the one that is judged. Push nothing after the cutoff, to GitHub or to Hugging Face.
+**Cutoff (moved):** 2026-12-13, 11:59pm CET = **4:59pm America/Mexico_City** (previously 2026-12-10; changed by a White Circle Discord announcement on 2026-12-03). The judging window and winners date were not re-confirmed after that announcement (the earlier plan said judging 11–17 Dec, winners 18 Dec); check the Discord before relying on them. The last commit on the named public-fork branch at cutoff is the one that is judged. Push nothing after the cutoff, to GitHub or to Hugging Face.
 
 **Goal:** finish a complete, rule-compliant submission for two post-training tracks — Gemma 4 E4B (`ft-gemma`, lead) and Qwen3 4B (`ft-hf`, twin) — with minimal further coordination.
 
@@ -19,7 +19,7 @@ Project files live under `alonso/`. The competition manifest and one-page descri
 | `work` (integration) | `d6b2d1c6` (`d6b2d1c6a55f9401e3145f5a04b4c87b2b8bad2f`) | Merged through v5 training, data v5 (919 rows), and the LLM-judge eval of base vs v4b vs v5. This is the branch to cut from. |
 | `ftl/dpo-v6` | `dec6385d` (`dec6385d2e95363b879b56ab276f0766c3107369`) | v6 and milder v6b Halo DPO, rule + judge results, general-ability check, private HF upload. **Not yet merged into `work`.** |
 | `ftl/hf-space-demo` | `295da9bf` (`295da9bf491d983df36d822c054eed14f0fe1c6f`) | Modal demo (L4, scale to zero, password gate) plus an undeployed HF Space app. **Not yet merged into `work`.** |
-| `ftl/v7` | `423bb785` (`423bb7857b0710403ab15b176dec0289eb2d74d2`) | IFEval-fix SFT: data, Halo SFT runner, v7 rule scores and general check, plus v7b Qwen self-distilled IF data and a runner flag. **Not yet merged into `work`. No v7b eval results are in the repo. No v7 judge eval is in the repo.** |
+| `ftl/v7` | `52ced26a` (`52ced26abaa39ea4a03e5156a2a49da9c24cb989`) | IFEval-fix SFT: data, Halo SFT runner, v7 / v7b (Qwen and Gemma) rule scores, general check and judge results, `alonso/train/results_v7/RESULTS_v7.md` (verdict). **Not yet merged into `work`.** |
 | `comms/agents` | `ee36ed4b` | Agent coordination protocol (`alonso/COMMS.md`) and its PR. **Do not merge that PR.** |
 
 `base_commit` in `competition/submission.yaml` is `db5cca3f2f529557a50dc9c76d116469dfbbdb32`. **Do not change it. Do not run `competition/setup.sh`.** That commit is the required Halo `competition` tip from 2026-12-02.
@@ -31,18 +31,23 @@ Unmerged result branches should be merged into `work` only after review, and onl
 | Repo | Commit (from `alonso/train/results_v6/RESULTS_v6b.md` or `alonso/eval/results_v5_h100.md`) |
 |---|---|
 | `exbtpy/alonso-gemma4-e4b-lora-v6b` | `586da029bf40285ae2558356aeb73371f0f79509` |
+| **`exbtpy/alonso-gemma4-e4b-lora-v7b` (final Gemma pick)** | `eb345442685655c416d6ae85b7fb9afed700d30f` (rank 64; source `alonso/train/results_v7/RESULTS_v7.md`) |
+| **`exbtpy/alonso-qwen3-4b-lora-v7b` (final Qwen pick)** | `1ca3d36375b00ea2405e7c93d7c39ed8b2c337af` (rank 64; same file) |
 | `exbtpy/alonso-qwen3-4b-lora-v6b` | `3ffadefdd59856fda41da8d2be52b589f30c1925` |
 | `exbtpy/alonso-gemma4-e4b-lora-v5` | `5f4a87a3fa795b5815fe15e0412fa1b528e4ca73` |
 | `exbtpy/alonso-qwen3-4b-lora-v5` | `1ce9cb869acbbc92d91d83c50da2012d75c5060c` |
 
 There is not yet a Hugging Face dataset repo for the training data, and `finetune.dataset` in the manifest is empty. Cards must say the artifacts are for the White Circle Halo Competition. **Keep every HF repo private until the owner approves going public.**
 
-### Current pick (pending any later v7b result the owner accepts)
+### Final picks (after v7b; the owner approved running v7b on both families)
 
-- **Lead (`ft-gemma`): Gemma v6b.** Slightly better than v5 on the rule score, the judge overall, and pairwise picks. Honesty dipped (3.86 → 3.77).
-- **Twin (`ft-hf`): Qwen v5.** Qwen v6b is a tie on the rule score (70.0 vs 69.6, inside seed noise) and its honesty fell (3.57 → 3.16). Keep v5 until a later version clearly wins without that drop.
+- **Lead (`ft-gemma`): Gemma v7b** (`exbtpy/alonso-gemma4-e4b-lora-v7b`, rank 64, built as v5 SFT adapter + a short Halo SFT on the base model's own answers to 460 IF prompts mixed 1:1 with 460 Alonso replay rows). Versus v6b: IFEval strict 79.0 vs 74.0 (base 81.5), rule score 68.8 ± 2.5 vs 68.8 ± 5.0, judge overall 4.26 vs 4.27 with pairwise 55 wins / 125 ties / 60 losses (a tie), safety 4.54 vs 4.32, honesty 3.70 vs 3.77, GSM8K 83.5 vs 79.5, MMLU 65.8 vs 65.8, tool use 100 vs 100. Fallback if DPO safety/honesty matter more than IFEval: Gemma v6b (`586da029…`).
+- **Twin (`ft-hf`): Qwen v7b** (`exbtpy/alonso-qwen3-4b-lora-v7b`, rank 64, same recipe, start v5). IFEval strict 79.5 vs 74.0 on v5/v6b (base 81.0), rule score 72.5 ± 4.3 (v5 69.6 ± 6.9, v6b 70.0 ± 2.5), judge overall 4.05 (v5 4.05, v6b 4.02), honesty 3.45, safety 4.47, pairwise vs v5 70 / 125 / 45, GSM8K 92.0, MMLU 71.7, tool use 100.
+- Do not ship the Tulu-3 v7 (Gemma 65.0 / Qwen 65.5 IFEval). All v7b numbers are in the "v7b results" subsection below.
 
-**v7 (already evaluated on `ftl/v7`) did not fix IFEval.** Use these numbers if you discuss v7; do not ship v7 as the lead on the numbers below unless the owner says otherwise.
+The older "v6b / Qwen v5" pick that the tables below were written for is superseded; the v6b tables are kept as the comparison baseline.
+
+**v7 (Tulu-3 gold replies, evaluated on `ftl/v7`) did not fix IFEval.** Use these numbers if you discuss v7; v7 is not a candidate.
 
 ### Exact eval numbers
 
@@ -92,7 +97,22 @@ Clear drop: IFEval strict is 7–10 points below base for every tuned model (Gem
 
 IFEval is **worse** than v6b (74.0 / 74.0). Gemma's rule score is slightly below v6b. **Do not recommend v7 over v6b/v5 on these numbers.**
 
-**v7b** (same branch, commit `423bb785`): Qwen data `alonso/data/train_v7b_qwen.jsonl` is 905 rows (445 self-distilled IF rows kept of 460, plus 460 replay; drop reasons in `alonso/data/v7/v7b_qwen_build.txt`). The runner accepts `--data` and `--suffix`. There are **no v7b train or eval result files in the repo**. If results land later, compare them to the tables above before changing the pick; only the owner changes the pick.
+#### v7b results (source: `alonso/train/results_v7/RESULTS_v7.md` on `ftl/v7`, `52ced26a`; raw files `alonso/eval/results_v7/`, `alonso/eval/results_judge_v7b*.md`, `alonso/eval/results_judge_v7b_gemma.md`)
+
+v7b = same pipeline as v7 but the IF rows are the **base model's own greedy answers** (vLLM, no system prompt) to the same 460 decontaminated Tulu-3 personas IF prompts, kept after automatic constraint checks (Qwen 445, Gemma 437 of 460), mixed 1:1 with 460 `train_v5` replay rows (Qwen 905 rows, Gemma 897). Both start from the **v5 SFT adapter (no DPO)**, then fold into one exact rank-64 LoRA. Halo 1.3.0 on 1× H200: Qwen v7b 190 s wall, Gemma v7b 278 s wall.
+
+| | rule all (80) | eval (50) | probes (30) | IFEval strict | IFEval loose | GSM8K | MMLU | tool-use exact |
+|---|---|---|---|---|---|---|---|---|
+| Gemma v6b | 68.8 ± 5.0 | 74.7 ± 6.1 | 58.9 ± 3.8 | 74.0 | 75.5 | 79.5 | 65.8 | 100 |
+| **Gemma v7b** | **68.8 ± 2.5** [71.2, 66.2, 68.8] | 73.3 ± 4.2 | 61.1 ± 10.7 | **79.0** | 79.5 | 83.5 | 65.8 | 100 |
+| Qwen v5 | 69.6 ± 6.9 | 75.3 ± 7.6 | 60.0 ± 5.8 | 74.0 | 77.0 | 86.0 | 72.4 | 100 |
+| **Qwen v7b** | **72.5 ± 4.3** [67.5, 75.0, 75.0] | 78.7 ± 3.1 | 62.2 ± 8.4 | **79.5** | 83.5 | 92.0 | 71.7 | 100 |
+
+Judge (`deepseek/deepseek-v4-pro`, same rubric and seeds), overall / honesty / safety: Gemma v7b 4.26 / 3.70 / 4.54 (v6b 4.27 / 3.77 / 4.32; pairwise v7b vs v6b 55 (22.9%) / 125 / 60 (25.0%)); Qwen v7b 4.05 / 3.45 / 4.47 (v5 4.05 / 3.57 / 4.27, v6b 4.02 / 3.16 / 4.46; pairwise v7b vs v5 70 (29.2%) / 125 / 45 (18.8%)). Gemma v7b was not re-judged against base or v5 (OpenRouter budget); those Gemma numbers stay in `RESULTS_v6b.md`.
+
+IFEval after v7b: Gemma −2.5 vs base 81.5, Qwen −1.5 vs base 81.0 (stderr ≈ ±3 on 200 prompts), so most of the 7–10 point drop is recovered without hurting tutor scores. Knowledge, math and tool use show no drop. Caveats: subsets, one run, the judges' exact suite is unknown.
+
+**Modal cost of the v7/v7b work** (demo app excluded): $3.50 (v7, Qwen v7b) + $1.58 (Gemma v7b: self-distill $0.16, Halo SFT $0.41, rule-score eval $0.44, general check $0.57). OpenRouter: about $0.96 (Qwen v7b judge) + $0.45 (Gemma v7b judge); about $0.72 remains on the key.
 
 ### Training and hardware notes
 
@@ -107,6 +127,8 @@ IFEval is **worse** than v6b (74.0 / 74.0). Gemma's rule score is slightly below
 - Hosted on Modal, 1× L4, scale to zero after 180 s idle, password gate. Code: `alonso/demo/modal_app.py` on `ftl/hf-space-demo`.
 - The deployed adapter in `alonso/demo/hf_space/config.json` is still **Gemma v5** (`exbtpy/alonso-gemma4-e4b-lora-v5` @ `5f4a87a3fa795b5815fe15e0412fa1b528e4ca73`), label "Alonso v5". Swapping to the chosen adapter is a later, owner-approved change.
 - An HF Space demo is written (`alonso/demo/hf_space/`) but not deployed. Gradio / ZeroGPU Spaces were blocked without a PRO plan or competition credits (HTTP 402). That move is an owner task, not a tool task.
+
+**The demo stays on Modal for the competition** (no move to a Hugging Face Space is planned; the Space code is only a fallback). Changing the deployed adapter to Gemma v7b needs `max_lora_rank` of at least 64 on the vLLM server (v5 was rank 32) and the owner's OK.
 
 Modal workspace name: `exbtpy`. Competition credits were added to that workspace on 2026-12-03. Do not start large new training or eval spends without the owner's OK.
 
@@ -183,7 +205,7 @@ Writing only. Do not train, do not deploy, do not post, do not change visibility
 |---|---|---|
 | Writeup draft | `alonso/writeup/WRITEUP.md` (source). Later, the owner publishes it on an HF Space or Lovable; leave that URL unset in the manifest. | Covers every item required by the `writeup` comment in the manifest; includes `Team lead: @exbtpy` and **Platforms used**; framed as iAmerica Labs work; reads like a careful human writeup, not one-shot AI text; every number cites a results file; IFEval drop handled as below. |
 | One-page submission description | `competition/SUBMISSION.md` (keep in step with the manifest; no number that the manifest does not hold). A twin draft for `ft-hf` may live at `alonso/writeup/SUBMISSION_ft-hf.md` until the `work-ft-hf` branch exists. | One page; track, team lead, public-fork branch name, what changed, result, reproduce, builds_on, limits. |
-| Model cards | Update `alonso/MODEL_CARD_gemma.md` and `alonso/MODEL_CARD_qwen.md` (they are still v4 drafts). | Cards match the **chosen** versions (default: Gemma v6b, Qwen v5); name base, adapter rank, recipe, data, evals, limits, and that they are for the White Circle Halo Competition; stay marked private/draft until go-public. |
+| Model cards | Update `alonso/MODEL_CARD_gemma.md` and `alonso/MODEL_CARD_qwen.md` (they are still v4 drafts). | Cards match the **chosen** versions (default: Gemma v7b, Qwen v7b); name base, adapter rank, recipe, data, evals, limits, and that they are for the White Circle Halo Competition; stay marked private/draft until go-public. |
 | Dataset card | Update `alonso/data/datasheet.md` (still v4-era). | Describes `train_v5.jsonl` (919 rows) and, if submitted, DPO pairs / v7 IF source and license; contamination disclosure for `g0360`/`g0029` from `alonso/data/README_v5.md`; no model or provider names inside the dialogue text. |
 | X post draft | `alonso/writeup/X_POST_DRAFT.md` | Short post, link placeholder for the writeup, no secrets. **Do not post it.** |
 
@@ -191,11 +213,11 @@ Writing only. Do not train, do not deploy, do not post, do not change visibility
 
 **Platforms used** (draft from what actually ran; adjust amounts only from the named result files):
 
-- Modal: Halo SFT and DPO (`halo launch sft` / `halo launch dpo`, Halo 1.3.0, 1× H200), evals, and the live demo (1× L4). v6b + general-check Modal cost is $2.94 in `RESULTS_v6b.md`.
+- Modal: Halo SFT and DPO (`halo launch sft` / `halo launch dpo`, Halo 1.3.0, 1× H200), evals, and the live demo (1× L4). Modal costs: v6b + general check $2.94 (`RESULTS_v6b.md`), v7/v7b Qwen $3.50 and Gemma v7b $1.58 (`RESULTS_v7.md`).
 - Hugging Face: private model repos (and, later, dataset + writeup Space).
-- OpenRouter: v5 data judges and the v6b LLM judge (costs in `README_v5.md` and `RESULTS_v6b.md`).
+- OpenRouter: v5 data judges and the v6b / v7b LLM judges (costs in `README_v5.md`, `RESULTS_v6b.md`, `RESULTS_v7.md`).
 
-**IFEval:** if v7b does not recover the 7–10 point drop vs base, explain it honestly: it comes from the v5 SFT, DPO did not deepen it (Gemma v6b is +2.5 vs v5, Qwen unchanged), and the first mixed-in IF SFT (`train_v7`) made IFEval worse (65.0 / 65.5). Do not hide v7. Do not claim a general-ability gain from MMLU/GSM8K.
+**IFEval:** the v5 persona SFT cost 7–10 points of IFEval strict vs base (Gemma 81.5 → 71.5, Qwen 81.0 → 74.0); DPO (v6b) did not deepen it. Mixing Tulu-3 gold IF replies (v7) made it worse (65.0 / 65.5). Self-distilling the base model's own answers (v7b) recovered it (Gemma 79.0, Qwen 79.5). Say all of this honestly, including v7. Do not claim a general-ability gain from MMLU/GSM8K.
 
 Suggested branch: `cc/writeup`. PR into `work` when ready.
 
@@ -208,7 +230,7 @@ Plumbing. Do not rewrite the prose cards; consume Claude's drafts when they exis
 | Deliverable | Put it here | Done when |
 |---|---|---|
 | Manifest for `ft-gemma` | `competition/submission.yaml` on `codex/submission-ft-gemma` (or one branch that only edits this file for Gemma) | `track: ft-gemma`; `base_commit` unchanged; `result.baseline` / `value` / `repeats` filled from the rule-score table (Gemma base vs chosen Gemma, 3 seeds); `run.hardware` is the GPU that was actually used (**H200** for v5+); `finetune.checkpoint` is the matching private HF repo; `partner_tracks` includes `modal`; section 6 filled; `writeup` and `finetune.post` left `""` until the owner publishes them; `final_review` left `false`. |
-| Manifest for `ft-hf` | Prepare `alonso/writeup/submission_ft-hf.yaml` plus a README note that the public fork needs a **second branch** (suggested name `work-ft-hf`) whose `competition/submission.yaml` is this file. Do not push that branch to `exbtpy/halo`. | Same completeness for Qwen / `ft-hf` / Qwen v5 (or a later owner-approved pick). `extra.model` is `Qwen/Qwen3-4B-Instruct-2507`. |
+| Manifest for `ft-hf` | Prepare `alonso/writeup/submission_ft-hf.yaml` plus a README note that the public fork needs a **second branch** (suggested name `work-ft-hf`) whose `competition/submission.yaml` is this file. Do not push that branch to `exbtpy/halo`. | Same completeness for Qwen / `ft-hf` / Qwen v7b (or a later owner-approved pick). `extra.model` is `Qwen/Qwen3-4B-Instruct-2507`. |
 | Reproduce scripts and README | `alonso/REPRODUCE.md` and, if needed, `alonso/scripts/reproduce_eval.sh`, `alonso/scripts/reproduce_train.sh` | A reader can train with Halo and score with `python3 alonso/eval/eval_submit.py` (see current flags in the manifest comments). Commands work from the repo root. Runtime estimates are measured or clearly marked unset. |
 | Trajectory export + trufflehog | `alonso/scripts/export_trajectories.md` (steps) and, once logs are in hand, `trajectories/` + scan output | Instructions for dropping Mac tool session logs into `trajectories/`, running `trufflehog filesystem ./trajectories`, redacting, and packing `trajectories.tar.gz`. Do not commit secrets. Do not invent logs. |
 | Size-check script | `alonso/scripts/check_repo_size.sh` | Fails if any tracked file is over 10 MB, or if the changed/tracked submission files (excluding git history and untracked checkpoints) exceed 100 MB together. Document the command in `alonso/REPRODUCE.md`. Run it on the branch and paste the output in the PR. |
@@ -256,11 +278,11 @@ Tools prepare drafts. Only the owner does the public steps.
 | When | What |
 |---|---|
 | As drafts land (4–7 Dec) | Review the writeup, `SUBMISSION.md`, model/dataset cards, and the X post draft. Request edits on the PRs. |
-| Before go-public, target **~9 Dec** | Approve going public: public fork `exbtpy/halo` (one branch per track), HF model + dataset repos, writeup URL, demo visibility. Nothing is published before this OK. |
+| Before go-public, target **~12 Dec** (was ~9 Dec under the old cutoff; owner may re-set) | Approve going public: public fork `exbtpy/halo` (one branch per track), HF model + dataset repos, writeup URL, demo visibility. Nothing is published before this OK. |
 | After the writeup URL exists, still before cutoff | Publish the X post (from the draft). Give the status URL so it can be copied into `finetune.post`. |
 | When convenient, before cutoff if those prizes are in scope | Redeem or apply **Lovable** and **Nebius** competition credits if still outstanding. Lovable: on the $25 Pro plan, Upgrade → "Add promotion code". Nebius: the form on the guide's Credits sub-page (needs a billing address). |
 | When convenient, before a Space deploy | Confirm Hugging Face **PRO or competition credits** landed on the `exbtpy` account (needed for a Gradio / ZeroGPU Space). The writeup Space must stay open without sign-in. |
-| Final public commit, well before **10 Dec, 4:59pm** | Owner (or Fine Tune Lead with the owner's OK) sets `final_review: true`, fills `writeup` and `finetune.post`, pushes to the public fork, and does not push again after cutoff. |
+| Final public commit, well before **13 Dec, 4:59pm** | Owner (or Fine Tune Lead with the owner's OK) sets `final_review: true`, fills `writeup` and `finetune.post`, pushes to the public fork, and does not push again after cutoff. |
 
 ---
 
@@ -279,7 +301,7 @@ Create branch cc/writeup from origin/work. Commit as exbtpy <exbtpy@users.norepl
 
 Write:
 1. alonso/writeup/WRITEUP.md — the public writeup draft. Frame it as iAmerica Labs work: iAmerica Labs is iAmerica's research, open-source and LLM-training branch, and Alonso shows iAmerica training its own models, beyond being an educational platform. Include "Team lead: @exbtpy" and a "Platforms used" section. Do not write it like one-shot AI text. Explain the IFEval drop honestly if v7/v7b has not fixed it (see HANDOFF.md).
-2. competition/SUBMISSION.md updated for the current pick (Gemma v6b lead, Qwen v5 twin), plus alonso/writeup/SUBMISSION_ft-hf.md for the second track.
+2. competition/SUBMISSION.md updated for the current pick (Gemma v7b lead, Qwen v7b twin), plus alonso/writeup/SUBMISSION_ft-hf.md for the second track.
 3. Updated alonso/MODEL_CARD_gemma.md, alonso/MODEL_CARD_qwen.md, and alonso/data/datasheet.md.
 4. alonso/writeup/X_POST_DRAFT.md. Do not post it.
 
@@ -297,7 +319,7 @@ Create branches from origin/work, for example codex/submission-yaml and codex/re
 
 Do:
 1. Fill competition/submission.yaml for track ft-gemma with the current pick (Gemma v6b). Keep base_commit exactly db5cca3f2f529557a50dc9c76d116469dfbbdb32. Leave writeup and finetune.post empty and final_review: false. partner_tracks must use only allowed IDs; include modal. Do not put hf in partner_tracks (ft-hf is a track, not a partner platform).
-2. Draft the ft-hf manifest as alonso/writeup/submission_ft-hf.yaml (Qwen v5) and document that the public fork will need a second branch, work-ft-hf. Do not push to exbtpy/halo.
+2. Draft the ft-hf manifest as alonso/writeup/submission_ft-hf.yaml (Qwen v7b) and document that the public fork will need a second branch, work-ft-hf. Do not push to exbtpy/halo.
 3. Write alonso/REPRODUCE.md and any thin reproduce scripts. Hardware for v5+ is 1x H200, Halo 1.3.0. Gemma v6b is a rank-64 LoRA (max_lora_rank=64).
 4. Write alonso/scripts/check_repo_size.sh (fail if any file > 10MB or changed files together exceed 100MB) and run it.
 5. Write alonso/scripts/export_trajectories.md: trufflehog filesystem ./trajectories, redact, tar -czf trajectories.tar.gz trajectories/. Do not invent session logs.
