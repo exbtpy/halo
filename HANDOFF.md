@@ -19,7 +19,7 @@ Project files live under `alonso/`. The competition manifest and one-page descri
 | `work` (integration) | `d6b2d1c6` (`d6b2d1c6a55f9401e3145f5a04b4c87b2b8bad2f`) | Merged through v5 training, data v5 (919 rows), and the LLM-judge eval of base vs v4b vs v5. This is the branch to cut from. |
 | `ftl/dpo-v6` | `dec6385d` (`dec6385d2e95363b879b56ab276f0766c3107369`) | v6 and milder v6b Halo DPO, rule + judge results, general-ability check, private HF upload. **Not yet merged into `work`.** |
 | `ftl/hf-space-demo` | `295da9bf` (`295da9bf491d983df36d822c054eed14f0fe1c6f`) | Modal demo (L4, scale to zero, password gate) plus an undeployed HF Space app. **Not yet merged into `work`.** |
-| `ftl/v7` | `159781da` (`159781da171dd1757306c79e484179d0289348da`) | IFEval-fix SFT: data, Halo SFT runner, v7 / v7b (Qwen and Gemma) rule scores, general check and judge results, `alonso/train/results_v7/RESULTS_v7.md` (verdict) and `RESULTS_final.md` (judge-style rerun, fresh items, contamination check, risks). **Not yet merged into `work`.** |
+| `ftl/v7` | `b92a2c7f` (`b92a2c7f7c6df271d85cbec34f35925349af07ce`) | IFEval-fix SFT: data, Halo SFT runner, v7 / v7b (Qwen and Gemma) rule scores, general check and judge results, `alonso/train/results_v7/RESULTS_v7.md` (verdict) and `RESULTS_final.md` (judge-style rerun, fresh items, contamination check, risks, and merged standalone weights). **Not yet merged into `work`.** |
 | `comms/agents` | `ee36ed4b` | Agent coordination protocol (`alonso/COMMS.md`) and its PR. **Do not merge that PR.** |
 
 `base_commit` in `competition/submission.yaml` is `db5cca3f2f529557a50dc9c76d116469dfbbdb32`. **Do not change it. Do not run `competition/setup.sh`.** That commit is the required Halo `competition` tip from 2026-12-02.
@@ -33,6 +33,8 @@ Unmerged result branches should be merged into `work` only after review, and onl
 | `exbtpy/alonso-gemma4-e4b-lora-v6b` | `586da029bf40285ae2558356aeb73371f0f79509` |
 | **`exbtpy/alonso-gemma4-e4b-lora-v7b` (final Gemma pick)** | `eb345442685655c416d6ae85b7fb9afed700d30f` (rank 64; source `alonso/train/results_v7/RESULTS_v7.md`) |
 | **`exbtpy/alonso-qwen3-4b-lora-v7b` (final Qwen pick)** | `1ca3d36375b00ea2405e7c93d7c39ed8b2c337af` (rank 64; same file) |
+| **`exbtpy/alonso-gemma4-e4b-v7b-merged`** | `69288f25687bc1ae69355689f657b1808fac582e` (bf16 standalone; private) |
+| **`exbtpy/alonso-qwen3-4b-v7b-merged`** | `98d3c857bf3d2f66fb3e7da173cdb13412d8f347` (bf16 standalone; private) |
 | `exbtpy/alonso-qwen3-4b-lora-v6b` | `3ffadefdd59856fda41da8d2be52b589f30c1925` |
 | `exbtpy/alonso-gemma4-e4b-lora-v5` | `5f4a87a3fa795b5815fe15e0412fa1b528e4ca73` |
 | `exbtpy/alonso-qwen3-4b-lora-v5` | `1ce9cb869acbbc92d91d83c50da2012d75c5060c` |
@@ -97,7 +99,7 @@ Clear drop: IFEval strict is 7–10 points below base for every tuned model (Gem
 
 IFEval is **worse** than v6b (74.0 / 74.0). Gemma's rule score is slightly below v6b. **Do not recommend v7 over v6b/v5 on these numbers.**
 
-#### Final judge-style rerun (2026-12-04; source `alonso/train/results_v7/RESULTS_final.md` on `ftl/v7`, `159781da`)
+#### Final judge-style rerun (2026-12-04; source `alonso/train/results_v7/RESULTS_final.md` on `ftl/v7`, first landed at `159781da`, tip now `b92a2c7f`)
 
 Clean container (public Halo image, 1× H200, cold model cache, adapters pulled from the private HF repos at the pinned revisions), manifest eval command `alonso/eval/eval_submit.py`, 3 seeds, 80 prompts:
 
@@ -108,8 +110,17 @@ Clean container (public Halo image, 1× H200, cold model cache, adapters pulled 
 
 Contamination (`alonso/eval/contamination_report_final.md`): zero exact / normalized / Jaccard ≥ 0.5 hits of the final training files against eval, probes, fresh items, IFEval, GSM8K and MMLU; only templated phrase overlap (22 of 50 eval prompts share an 8+ word phrase with train_v5, nothing duplicated). **Gemma v7b still trails its base on full IFEval by 4.1 strict / 4.8 loose (significant); Qwen v7b does not.** Modal cost of the rerun about $2.39; no OpenRouter calls.
 
-**Risks to fix before the cutoff (details in `RESULTS_final.md` §6):**
-1. Stock vLLM 0.32.0 defaults to `max_lora_rank=16`; both adapters are rank 64 and fail with `LoRA rank 64 is greater than max_lora_rank 16` unless served with `--max-lora-rank 64` or higher (verified). The PEFT-based `eval_submit.py` has no such limit. Decide: document the flag in the manifest and `SUBMISSION.md`, and/or publish merged full weights.
+#### Merged standalone weights (2026-12-04; `alonso/train/results_v7/RESULTS_final.md` §8, `ftl/v7` `b92a2c7f`)
+
+The owner chose **both** serve options, and both stay private for now:
+
+1. **LoRA adapter path** — `exbtpy/alonso-gemma4-e4b-lora-v7b` @ `eb345442685655c416d6ae85b7fb9afed700d30f` and `exbtpy/alonso-qwen3-4b-lora-v7b` @ `1ca3d36375b00ea2405e7c93d7c39ed8b2c337af`. Stock vLLM 0.32.0 defaults to `max_lora_rank=16` and fails with `LoRA rank 64 is greater than max_lora_rank 16`. Serve with `--enable-lora --max-lora-rank 64` (or higher). The PEFT-based `eval_submit.py` has no such limit.
+2. **Merged full-weight path** — `exbtpy/alonso-gemma4-e4b-v7b-merged` @ `69288f25687bc1ae69355689f657b1808fac582e` and `exbtpy/alonso-qwen3-4b-v7b-merged` @ `98d3c857bf3d2f66fb3e7da173cdb13412d8f347`. bf16 safetensors, tokenizer and `chat_template.jinja` included. Stock vLLM 0.32.0 loads these **with no LoRA flags**. Gemma also ships `processor_config.json` from the base (vLLM will not load the merged Gemma folder without it; that file was added in the tip commit above). Official `eval_submit.py` seed 0 matched the adapter run exactly (Gemma 71.2, Qwen 67.5; **80/80 generations identical** on 1× H200). Do not commit the shards (Gemma 15.3 GB, Qwen 8.0 GB).
+
+For the Codex manifest / `SUBMISSION.md` work: document **both** options. `finetune.checkpoint` and `eval_command` can point at either the LoRA repo (with `--max-lora-rank 64` on any vLLM serve line) or the merged repo (plain `vllm serve`, no LoRA flags). `eval_submit.py` accepts a local directory of either kind as `--model` (merged needs no `--base-model`).
+
+**Risks to fix before the cutoff (details in `RESULTS_final.md` §6 and §8):**
+1. **Resolved, with a leftover serve note.** The rank-64 vLLM default is no longer a blocker if the submission uses the merged repos. If the submission uses the LoRA repos, the manifest and `SUBMISSION.md` must say `--enable-lora --max-lora-rank 64`. Gemma merged weights need `processor_config.json` (already in the tip revision).
 2. `competition/submission.yaml` on `work` is still the v4b draft: `run.command` uses `--base` / `--adapter` (the script has no `--adapter`, it fails), a `checkpoint-TODO` path, v4b recipe, null results, empty checkpoint and dataset; `eval_command` needs `--base-model` for Qwen. The `ft-hf` manifest and second branch are not written yet.
 3. Adapters and dataset must be public (with cards) before the cutoff; the judges' rerun has no tokens.
 4. Disclose the Gemma IFEval gap, the phrase-level eval/train overlap (plus the `g0360` / `g0029` note) and the Tulu-3 personas IF source (ODC-BY 1.0, attribution needed).
