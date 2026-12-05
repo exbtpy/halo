@@ -40,7 +40,7 @@ The first line scores the base model and the second the trained adapter. A local
 
 ## Limits
 
-Training data is synthetic. Rule checks are cheap signals; wrong corrections of correct input still need a person or a judge. On the full IFEval set Qwen v7b is level with its base; the writeup gives the numbers. Scope is text-only tutoring, not graded homework or exams. The Gemma 4 E4B tutor, trained on the same data with the same recipe, is the separate `ft-gemma` submission. Qwen3 4B has no partner track, so it enters the HuggingFace track.
+Training data is synthetic. Rule checks are cheap signals; wrong corrections of correct input still need a person or a judge. On the full IFEval set Qwen v7b is level with its base; the writeup gives the numbers. Scope is text-only tutoring, not graded homework or exams. The Gemma 4 E4B tutor, trained on the same data with the same recipe, is the separate `ft-gemma` submission. No partner track names Qwen3 4B, so it enters `ft-hf`, the HuggingFace model track. That is a model track, not a best-use track: Modal stays the only entry in `partner_tracks`.
 
 ## Acknowledgment
 
