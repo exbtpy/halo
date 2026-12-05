@@ -116,7 +116,7 @@ finetune:
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "alonso/data/train_v7b_qwen.jsonl, built from base-model self-distillation prompts in alonso/data/v7/ and replay rows from alonso/data/train_v5.jsonl"
   generated_with: ["Qwen/Qwen3-4B-Instruct-2507"]
-  eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-qwen3-4b-lora-v7b --base-model Qwen/Qwen3-4B-Instruct-2507 --seeds 0,1,2 --out /tmp/alonso-qwen-v7b" # Change --model to a local adapter or model directory to score it.
+  eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-qwen3-4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-qwen-v7b" # Merged weights load directly; no --base-model is needed.
   eval_data: "alonso/data/eval_prompts.jsonl and alonso/eval/compare/probes_academic.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -127,7 +127,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: Halo 1.3.0 SFT training and evaluation on 1x H200. The recorded $3.50 spend covers the Qwen v7 and v7b work together and is not isolated to v7b."
+  used: "Modal: Halo 1.3.0 SFT training and evaluation on 1x H200. The recorded $3.50 covers the whole v7/v7b job, including Gemma v7; it is not a Qwen-only cost."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -163,7 +163,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Codex", model: "GPT-6-Luna (medium)"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}]
+agents: [{name: "Codex", model: "GPT-6-Luna (medium)"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}, {name: "Claude Code", model: "Opus 5.5"}]
 notes: >-
   Draft manifest for the second post-training track. The public fork needs a separate branch named work-ft-hf with this manifest and a matching competition/SUBMISSION.md. The v7b training code, data and measured results are on origin/ftl/v7 and must be present on the eventual public ft-hf branch. The 460 instruction-following prompts came from allenai/tulu-3-sft-personas-instruction-following under ODC-BY 1.0; the Qwen base model generated the replies used for training. Owner confirmation for builds_on is pending. Qwen v7b is rank 64; vLLM serving must set max_lora_rank to at least 64. The private checkpoint is exbtpy/alonso-qwen3-4b-lora-v7b. The full training dataset does not yet have a Hugging Face repository. Keep model, dataset and writeup private until the owner approves publishing; final_review remains false.
 limitations: >-

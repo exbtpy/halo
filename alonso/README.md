@@ -24,10 +24,10 @@ The lead submission is `ft-gemma` on the public fork's `work` branch and uses Ge
 This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The current Gemma competition pick is v7b, trained with Halo SFT on one H200; its training code and data are on `origin/ftl/v7` and must be included in the final branch. The Qwen v7b twin is a separate `ft-hf` draft, with its own future `work-ft-hf` branch. Historical v4 results below are not submission results.
 
 ```bash
-python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-lora-v7b --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out /tmp/alonso-gemma-v7b
+python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-gemma-v7b
 ```
 
-The command above scores the adapter once its Hugging Face repo is public. Training and measured v7b results are documented in the competition submission files and in `REPRODUCE.md`.
+The command above scores the merged model once its Hugging Face repo is public; a `--base-model` argument is not needed. Training and measured v7b results are documented in the competition submission files and in `REPRODUCE.md`.
 
 ## Historical v4 results
 

@@ -78,7 +78,7 @@ run:
 result:
   metric: "share of replies that pass every rule check, mean over sampling seeds"
   unit: "percent"
-  baseline: 26.2    # base Gemma, mean [26.2, 26.2, 26.2]; source: alonso/eval/results_v5_h100.md
+  baseline: 26.2    # base Gemma, mean [26.2, 26.2, 26.2], measured on 1x H100; source: alonso/eval/results_v5_h100.md
   value: 68.8       # Gemma v7b, mean over sampling seeds 0, 1, 2
   repeats: 3        # sampling seeds measured on each side
   seed: 42
@@ -117,7 +117,7 @@ finetune:
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "alonso/data/train_v7b_gemma.jsonl (897 rows): 437 checked self-distilled replies from decontaminated allenai/tulu-3-sft-personas-instruction-following prompts (ODC-BY 1.0) mixed with 460 replay rows from alonso/data/train_v5.jsonl"
   generated_with: ["modal: google/gemma-4-E4B-it"]
-  eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-lora-v7b --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out /tmp/alonso-gemma-v7b" # Change --model to a local adapter or model directory to score it.
+  eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-gemma-v7b" # Merged weights load directly; no --base-model is needed.
   eval_data: "alonso/data/eval_prompts.jsonl and alonso/eval/compare/probes_academic.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -164,7 +164,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Codex", model: "GPT-6-Luna (medium)"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}]
+agents: [{name: "Codex", model: "GPT-6-Luna (medium)"}, {name: "Mistral Vibe", model: "GLM 5.3 Flash"}, {name: "Claude Code", model: "Opus 5.5"}]
 notes: >-
   The v7b training code, data and measured results are on origin/ftl/v7 and must be present on the eventual public ft-gemma branch. Halo 1.3.0 on Modal used one H200. Training started from the v5 SFT adapter, used 437 checked self-distilled replies mixed with 460 replay rows for one epoch, then folded the adapters into rank 64. The private checkpoint is exbtpy/alonso-gemma4-e4b-lora-v7b. The full training dataset has no Hugging Face repository yet. The clean one-H200 rule-check eval took 215 seconds; the final 541-prompt IFEval rerun scored 81.7 strict versus 85.8 for the base. vLLM LoRA serving needs --max-lora-rank 64 or higher. Keep model, dataset and writeup private until the owner approves publishing; final_review remains false.
 limitations: >-
