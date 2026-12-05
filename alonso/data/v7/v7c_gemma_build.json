@@ -1,0 +1,19 @@
+{
+  "generated": 1100,
+  "kept_self_distilled": 1050,
+  "dropped": {
+    "ai_or_provider_name": 11,
+    "highlight": 2,
+    "postscript": 8,
+    "json": 7,
+    "comma": 3,
+    "lowercase": 7,
+    "unfinished": 3,
+    "title": 2,
+    "capital": 7
+  },
+  "replay": 525,
+  "ratio_if_to_replay": "1050:525",
+  "total_rows": 1575,
+  "seed": 42
+}
