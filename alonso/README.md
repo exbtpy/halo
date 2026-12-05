@@ -8,28 +8,30 @@ Alonso is iAmerica's AI tutor for Spanish-speaking adults in higher education in
 - no invented learner facts
 - it never names any AI model, company or provider
 
-This project trains **two Alonso tutors from two model families on the same data with the same recipe**, using White Circle's **Halo** framework on **Modal** GPUs. The contrast itself is the point: we are not ranking the families, and we are not making a political argument.
+The Halo Competition submission has two related post-trained Alonso tutors, using White Circle's **Halo** framework on **Modal** GPUs. Gemma v7b is the lead `ft-gemma` submission; Qwen v7b is a separate `ft-hf` submission. The tracks use different recipes and have separate manifests.
 
-| Tutor | Base model | Config (v4) | Status |
+| Tutor | Base model | Recipe | Status |
 |---|---|---|---|
-| Gemma | `google/gemma-4-E4B-it` | `train/gemma4-e4b-alonso-lora-v4.yaml` | **Trained.** v4, final checkpoint after 2 epochs |
-| Qwen | `Qwen/Qwen3-4B-Instruct-2507` (no think blocks) | `train/qwen3-4b-alonso-lora-v4.yaml` | **Trained.** v4, same recipe and data |
+| Gemma | `google/gemma-4-E4B-it` | `train/halo_sft_v7_modal.py` (v7b) | **Selected.** Private rank-64 adapter |
+| Qwen | `Qwen/Qwen3-4B-Instruct-2507` | `train/halo_sft_v7_modal.py` (v7b) | **Draft.** Private rank-64 adapter; separate public branch required |
 
 Owner: exbtpy. The repo, adapters and Hugging Face uploads stay private until exbtpy approves a public release.
 
-This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The competition recipe is **v4b on 1× H100** (`train/gemma4-e4b-alonso-lora-v4b-h100.yaml` on `data/train_v4b.jsonl`, seed 42). The Gemma tutor is the `ft-gemma` submission; the Qwen tutor is the same-data twin. From the Halo repo root:
+## Competition branch plan
+
+The lead submission is `ft-gemma` on the public fork's `work` branch and uses Gemma v7b. The Qwen v7b twin is an `ft-hf` draft at `writeup/submission_ft-hf.yaml`; its final public submission will need a separate `work-ft-hf` branch with its own manifest and `competition/SUBMISSION.md`. Do not publish either branch or the model and dataset repositories until the owner approves.
+
+This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The current Gemma competition pick is v7b, trained with Halo SFT on one H200; its training code and data are on `origin/ftl/v7` and must be included in the final branch. The Qwen v7b twin is a separate `ft-hf` draft, with its own future `work-ft-hf` branch. Historical v4 results below are not submission results.
 
 ```bash
-modal run alonso/train/halo_modal.py --config alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml --data alonso/data/train_v4b.jsonl
-halo launch sft alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml
-python3 alonso/eval/eval_submit.py --base google/gemma-4-E4B-it --adapter /ckpt/alonso-gemma4-e4b-lora-v4b/checkpoint-TODO --seeds 0,1,2 --out alonso/eval/submit_gemma
+python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-gemma-v7b
 ```
 
-The result tables below are the earlier L40S v4 runs (Halo 1.3.0rc2, unseeded). They are not this submission's headline numbers; those stay unset until the H100 retrain and the 3-seed eval have been run.
+The command above scores the merged model once its Hugging Face repo is public; a `--base-model` argument is not needed. Training and measured v7b results are documented in the competition submission files and in `REPRODUCE.md`.
 
-## Results
+## Historical v4 results
 
-Lead with rule checks and the probe criteria. The judge is `gemma-4-26B-A4B-it` at T=0. It is from the Gemma family (the same family as the Gemma tutor and as the model that generated the training data) and it has a measurable position-A bias, so pairwise scores are secondary.
+These results are from earlier v4 experiments, not the competition submissions below. The judge is `gemma-4-26B-A4B-it` at T=0. It is from the Gemma family (the same family as the Gemma tutor and as the model that generated the training data) and it has a measurable position-A bias, so pairwise scores are secondary.
 
 Sources: `eval/compare/summary_eval6.json`, `eval/compare/judge_probes_gemma34.json`, `eval/compare/judge_probes_qwen34.json`, `eval/compare/rules_eval_*_v3v4.json`, `eval/summary_v4.json`. The 50 eval prompts and 30 probes were never used in training.
 
