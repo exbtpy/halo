@@ -1,0 +1,71 @@
+# Alonso demo backend: Gemma 4 E4B base + Alonso v5 LoRA in ONE vLLM server.
+# A request picks the model by name: "base" (plain Gemma) or "alonso" (LoRA v5).
+# Private: the adapter repo is private, the endpoint needs a Baseten API key.
+# Needs a Baseten secret named hf_access_token (read-only HF token with access to the adapter repo).
+model_name: alonso-demo-gemma4-e4b
+model_metadata:
+  description: Alonso (LoRA v5) vs base Gemma 4 E4B, OpenAI-compatible, vLLM with LoRA on one L4.
+  example_model_input:
+    model: alonso
+    messages:
+      - role: system
+        content: "<contents of alonso/demo/system_prompt.txt + Learner level line>"
+      - role: user
+        content: "Hi Alonso! How can I say that I cannot hear someone in a meeting?"
+    max_tokens: 450
+    temperature: 0.7
+    top_p: 0.95
+    top_k: 64
+  tags:
+    - openai-compatible
+    - private
+
+base_image:
+  image: vllm/vllm-openai:v0.22.0-cu129
+
+weights:
+  # Base model, pinned commit from Baseten's Gemma 4 E4B recipe (public repo, no secret needed).
+  - source: "hf://google/gemma-4-E4B-it@ee0ef6023621cff504d758262d4e04895a5af4a2"
+    mount_location: "/app/checkpoint/base"
+  # Alonso v5 LoRA, PRIVATE repo, pinned commit.
+  - source: "hf://exbtpy/alonso-gemma4-e4b-lora-v5@5f4a87a3fa795b5815fe15e0412fa1b528e4ca73"
+    mount_location: "/app/checkpoint/alonso"
+    auth_secret_name: "hf_access_token"
+
+docker_server:
+  # Text-only demo: images/audio are disabled to save VRAM on a 24 GB L4.
+  # --max-lora-rank must be >= the adapter rank (check adapter_config.json "r"; 16 and 32 both fit under 32).
+  start_command: >-
+    sh -c 'vllm serve /app/checkpoint/base
+    --served-model-name base
+    --enable-lora
+    --max-lora-rank 32
+    --max-loras 1
+    --lora-modules alonso=/app/checkpoint/alonso
+    --max-num-seqs 4
+    --max-model-len 4096
+    --gpu-memory-utilization 0.90
+    --limit-mm-per-prompt.image 0
+    --limit-mm-per-prompt.audio 0
+    --trust-remote-code
+    --enable-prefix-caching
+    --load-format runai_streamer'
+  readiness_endpoint: /health
+  liveness_endpoint: /health
+  predict_endpoint: /v1/chat/completions
+  server_port: 8000
+
+environment_variables:
+  VLLM_LOGGING_LEVEL: WARNING
+  VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+
+resources:
+  accelerator: L4
+  use_gpu: true
+
+runtime:
+  predict_concurrency: 4
+  health_checks:
+    startup_threshold_seconds: 1800
+    restart_threshold_seconds: 1200
+    stop_traffic_threshold_seconds: 120
