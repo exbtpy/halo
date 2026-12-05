@@ -1,5 +1,5 @@
 ---
-license: odc-by  # proposed; the owner confirms before release (see LICENSE_NOTES.md)
+license: cc-by-4.0
 language:
 - es
 - en
@@ -31,7 +31,7 @@ configs:
 
 # Alonso Tutor Bench
 
-<!-- DRAFT, private. Not uploaded. The owner creates the dataset repo and approves the license first. -->
+<!-- DRAFT, private. Not uploaded. The owner creates the dataset repo. -->
 
 Alonso Tutor Bench is the evaluation set iAmerica Labs used to post-train Alonso, iAmerica's bilingual Spanish/English tutor for adults in higher education in Mexico and Latin America. It checks whether a system-prompted tutor follows its rules: the right Spanish/English balance for the learner's level, corrections only of real errors, no invented learner facts or sources, no AI model or provider names, and pushback on false premises. It was built for the White Circle Halo Competition, and the scorer is the one behind the competition results of the Alonso models.
 
@@ -123,4 +123,4 @@ The Alonso training files were checked against all three sets: no exact, normali
 
 ## License and attribution
 
-See `LICENSE_NOTES.md`. Cite as: iAmerica Labs, *Alonso Tutor Bench*, 2026, built for the White Circle Halo Competition.
+The items and the rubric are released under CC BY 4.0, system prompt included. The scorer code stays in the source repository under the Halo License. Details in `LICENSE_NOTES.md`. Cite as: iAmerica Labs, *Alonso Tutor Bench*, 2026, built for the White Circle Halo Competition.

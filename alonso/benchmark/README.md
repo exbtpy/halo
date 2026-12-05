@@ -2,7 +2,7 @@
 
 The Alonso tutoring eval, packaged as an open benchmark: 50 eval prompts, 30 probes, 30 fresh items, the rule scorer and the judge rubric. The dataset card in `release/README.md` describes the items, the checks, how to score and the reference results; this page covers the files in the repository.
 
-`release/` is the folder that would become the Hugging Face dataset repo. It holds byte copies of the source files, plus the card and `LICENSE_NOTES.md`. Nothing has been uploaded, and the license is a proposal until the owner confirms it.
+`release/` is the folder that would become the Hugging Face dataset repo. It holds byte copies of the source files, plus the card and `LICENSE_NOTES.md`. Nothing has been uploaded. The release is licensed CC BY 4.0; the code here stays under the repository's Halo License.
 
 | File | What it does |
 |---|---|
