@@ -1,0 +1,1 @@
+v7b gemma: kept 437 self-distilled IF rows of 460 (dropped {'ai_or_provider_name': 4, 'unfinished': 2, 'postscript': 4, 'highlight': 2, 'title': 1, 'json': 3, 'capital': 5, 'lowercase': 2}), + 460 replay rows = 897

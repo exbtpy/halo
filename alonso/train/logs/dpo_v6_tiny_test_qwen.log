@@ -1,0 +1,33 @@
+472 valid pairs from alonso/data/dpo_v6.jsonl
+tokenization: {"pairs": 472, "prefix_mismatch": 0, "sequences_over_max_length": 0, "mean_prompt_tokens": 712.4, "mean_chosen_tokens": 152.0, "mean_rejected_tokens": 194.8, "max_seq_tokens": 1525, "total_sequence_tokens": 836230}
+config: {"beta": 0.1, "lr": 2e-05, "loss_type": ["sigmoid"], "epochs": 2.0, "effective_batch": 8, "max_length": 2048, "train_pairs": 448, "steps_per_epoch": 56, "total_steps": 112, "base_model": "/workspace/dpo-v6-work/tok_Qwen3-4B-Instruct-2507", "adapter": "/ckpt/alonso-qwen3-4b-lora-v5/checkpoint-158", "output_dir": "/ckpt/alonso-qwen3-4b-lora-v6", "hf_repo": "exbtpy/alonso-qwen3-4b-lora-v6", "push": false}
+trainable params (v5 adapter, rank 4): 8,192
+ 33%|███▎      | 1/3 [00:06<00:12,  6.19s/it]
+                                             
+ 33%|███▎      | 1/3 [00:06<00:12,  6.19s/it]
+ 67%|██████▋   | 2/3 [00:13<00:07,  7.14s/it]
+                                             
+ 67%|██████▋   | 2/3 [00:13<00:07,  7.14s/it]
+100%|██████████| 3/3 [00:19<00:00,  6.32s/it]
+                                             
+ 50%|█████     | 3/6 [00:02<00:03,  1.00s/it][A
+ 67%|██████▋   | 4/6 [00:04<00:02,  1.12s/it][A
+ 83%|████████▎ | 5/6 [00:06<00:01,  1.43s/it][A
+100%|██████████| 6/6 [00:07<00:00,  1.44s/it][A
+                                             
+                                             
+[A
+100%|██████████| 3/3 [00:28<00:00,  6.32s/it]
+100%|██████████| 6/6 [00:07<00:00,  1.44s/it][A
+                                             [A
+                                             
+100%|██████████| 3/3 [00:28<00:00,  6.32s/it]
+100%|██████████| 3/3 [00:28<00:00,  9.43s/it]
+{'eval_loss': '0.693', 'eval_runtime': '8.952', 'eval_samples_per_second': '0.67', 'eval_steps_per_second': '0.67', 'eval_entropy': '11.92', 'eval_num_tokens': '1.178e+04', 'eval_logits/chosen': '0.0002049', 'eval_logits/rejected': '0.0001872', 'eval_mean_token_accuracy': '0', 'eval_rewards/chosen': '0.0002563', 'eval_rewards/rejected': '-4.272e-05', 'eval_rewards/accuracies': '0.8333', 'eval_rewards/margins': '0.0002991', 'eval_logps/chosen': '-1605', 'eval_logps/rejected': '-2402', 'epoch': '0.3333'}
+{'train_runtime': '28.3', 'train_samples_per_second': '0.212', 'train_steps_per_second': '0.106', 'train_loss': '0.6931', 'epoch': '0.3333'}
+TRAIN_SUMMARY {"train_wall_s": 28.6, "steps": 3}
+saved adapter to /tmp/dpo_tiny_qwen/final ['README.md', 'adapter_config.json', 'adapter_model.safetensors', 'chat_template.jinja', 'dpo_run.json', 'tokenizer.json', 'tokenizer_config.json']
+first step: {'loss': 0.6931, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0}
+last step : {'loss': 0.6931, 'rewards/chosen': 0.0001, 'rewards/rejected': 0.0001, 'rewards/accuracies': 0.5, 'rewards/margins': 0.0001}
+saved adapter tensors: 28 | r = 4 | targets = ['o_proj', 'down_proj', 'gate_proj', 'k_proj', 'v_proj', 'up_proj', 'q_proj']
+TINY_TEST_OK

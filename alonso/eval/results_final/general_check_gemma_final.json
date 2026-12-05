@@ -1,0 +1,42 @@
+{
+ "family": "gemma",
+ "base": "google/gemma-4-E4B-it",
+ "limits": {
+  "ifeval": 541,
+  "mmlu_per_subject": 8,
+  "gsm8k": 200
+ },
+ "variants": {
+  "v7b": {
+   "ifeval": {
+    "sample_len": 541.0,
+    "prompt_level_strict_acc,none": 0.8170055452865065,
+    "prompt_level_strict_acc_stderr,none": 0.016639282183680784,
+    "inst_level_strict_acc,none": 0.8717026378896883,
+    "prompt_level_loose_acc,none": 0.8299445471349353,
+    "prompt_level_loose_acc_stderr,none": 0.016166758064800196,
+    "inst_level_loose_acc,none": 0.8848920863309353
+   },
+   "gsm8k": {
+    "sample_len": 200.0,
+    "exact_match,strict-match": 0.825,
+    "exact_match_stderr,strict-match": 0.026935153843310695,
+    "exact_match,flexible-extract": 0.83,
+    "exact_match_stderr,flexible-extract": 0.02662790314934043
+   },
+   "mmlu": {
+    "sample_len": 456.0,
+    "acc,none": 0.6557017543859649,
+    "acc_stderr,none": 0.020787940258369792
+   },
+   "tool_use": {
+    "n": 47,
+    "valid_json_pct": 100.0,
+    "name_correct_pct": 100.0,
+    "exact_call_pct": 100.0
+   },
+   "secs": 228
+  }
+ },
+ "total_secs": 498
+}

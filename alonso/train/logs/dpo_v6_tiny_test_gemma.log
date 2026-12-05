@@ -1,0 +1,34 @@
+472 valid pairs from alonso/data/dpo_v6.jsonl
+tokenization: {"pairs": 472, "prefix_mismatch": 0, "sequences_over_max_length": 0, "mean_prompt_tokens": 727.2, "mean_chosen_tokens": 145.8, "mean_rejected_tokens": 184.8, "max_seq_tokens": 1431, "total_sequence_tokens": 842603}
+config: {"beta": 0.1, "lr": 2e-05, "loss_type": ["sigmoid"], "epochs": 2.0, "effective_batch": 8, "max_length": 2048, "train_pairs": 448, "steps_per_epoch": 56, "total_steps": 112, "base_model": "/workspace/dpo-v6-work/tok_gemma-4-E4B-it", "adapter": "/ckpt/alonso-gemma4-e4b-lora-v5/checkpoint-160", "output_dir": "/ckpt/alonso-gemma4-e4b-lora-v6", "hf_repo": "exbtpy/alonso-gemma4-e4b-lora-v6", "push": false}
+trainable params (v5 adapter, rank 4): 24,320
+ 33%|███▎      | 1/3 [00:11<00:23, 11.82s/it]
+                                             
+ 33%|███▎      | 1/3 [00:11<00:23, 11.82s/it]
+ 67%|██████▋   | 2/3 [00:28<00:14, 14.89s/it]
+                                             
+ 67%|██████▋   | 2/3 [00:28<00:14, 14.89s/it]
+100%|██████████| 3/3 [00:42<00:00, 14.41s/it]
+                                             
+ 33%|███▎      | 2/6 [00:03<00:07,  1.78s/it][A
+ 50%|█████     | 3/6 [00:07<00:07,  2.64s/it][A
+ 67%|██████▋   | 4/6 [00:10<00:05,  2.95s/it][A
+ 83%|████████▎ | 5/6 [00:15<00:03,  3.61s/it][A
+100%|██████████| 6/6 [00:19<00:00,  3.62s/it][A
+                                             
+                                             
+[A
+100%|██████████| 3/3 [01:05<00:00, 14.41s/it]
+100%|██████████| 6/6 [00:19<00:00,  3.62s/it][A
+                                             [A
+                                             
+100%|██████████| 3/3 [01:05<00:00, 14.41s/it]
+100%|██████████| 3/3 [01:05<00:00, 21.80s/it]
+{'eval_loss': '0.6928', 'eval_runtime': '22.7', 'eval_samples_per_second': '0.264', 'eval_steps_per_second': '0.264', 'eval_entropy': '12.46', 'eval_num_tokens': '1.166e+04', 'eval_logits/chosen': '1.238e-05', 'eval_logits/rejected': '2.594e-05', 'eval_mean_token_accuracy': '0', 'eval_rewards/chosen': '-0.0002584', 'eval_rewards/rejected': '-0.001046', 'eval_rewards/accuracies': '0.5', 'eval_rewards/margins': '0.0007874', 'eval_logps/chosen': '-1644', 'eval_logps/rejected': '-2502', 'epoch': '0.3333'}
+{'train_runtime': '65.4', 'train_samples_per_second': '0.092', 'train_steps_per_second': '0.046', 'train_loss': '0.6928', 'epoch': '0.3333'}
+TRAIN_SUMMARY {"train_wall_s": 65.7, "steps": 3}
+saved adapter to /tmp/dpo_tiny_gemma/final ['README.md', 'adapter_config.json', 'adapter_model.safetensors', 'chat_template.jinja', 'dpo_run.json', 'tokenizer.json', 'tokenizer_config.json']
+first step: {'loss': 0.6931, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0}
+last step : {'loss': 0.6922, 'rewards/chosen': 0.0017, 'rewards/rejected': -0.0003, 'rewards/accuracies': 1.0, 'rewards/margins': 0.0019}
+saved adapter tensors: 76 | r = 4 | targets = ['up_proj', 'down_proj', 'gate_proj', 'o_proj', 'q_proj', 'k_proj', 'v_proj']
+TINY_TEST_OK

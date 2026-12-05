@@ -1,0 +1,22 @@
+{
+ "family": "qwen",
+ "adapter_repo": "exbtpy/alonso-qwen3-4b-lora-v7b",
+ "adapter_rev": "1ca3d36375b00ea2405e7c93d7c39ed8b2c337af",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "adapter_download_secs": 3.0,
+ "adapter_files_bytes": {
+  ".gitattributes": 1570,
+  "chat_template.jinja": 2630,
+  "adapter_config.json": 1245,
+  "tokenizer_config.json": 695,
+  "tokenizer.json": 11422650,
+  "adapter_model.safetensors": 264309400
+ },
+ "official_eval_secs": 163.6,
+ "official_eval_exit": 0,
+ "fresh_adapter_secs": 74.3,
+ "fresh_adapter_exit": 0,
+ "fresh_base_secs": 84.7,
+ "fresh_base_exit": 0,
+ "total_secs": 325.6
+}

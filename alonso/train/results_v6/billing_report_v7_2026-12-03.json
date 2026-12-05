@@ -1,0 +1,331 @@
+[
+  {
+    "object_id": "ap-0BmJBZLAMUaAuwl420peBk",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.03407277"
+  },
+  {
+    "object_id": "ap-1gzsc9AQs2QFX6nc2iTLtY",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.42504367"
+  },
+  {
+    "object_id": "ap-2TCvJ3FJhvWuU8lvThyksd",
+    "description": "alonso-v7b-selfdistill",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.10166894"
+  },
+  {
+    "object_id": "ap-5O8sKwzzrFzpXP8JtiintZ",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00276760"
+  },
+  {
+    "object_id": "ap-5nJv62rB3JDP01qMB5gJPW",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.43070059"
+  },
+  {
+    "object_id": "ap-6krbmkJjFtRGRPzoFHc7H6",
+    "description": "alonso-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.21141737"
+  },
+  {
+    "object_id": "ap-8nCaMxsUbkrVb3wgozIqSO",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.03237027"
+  },
+  {
+    "object_id": "ap-8ynHq9eRJDOemS8TBlvV1a",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00314750"
+  },
+  {
+    "object_id": "ap-9MNaQNxeUtfB9v2rjhb1MT",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.42801353"
+  },
+  {
+    "object_id": "ap-9ZbnG4SR4pq8ATGzMkfs9k",
+    "description": "alonso-probe",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00047037"
+  },
+  {
+    "object_id": "ap-AlKPXLQJtsCeGGlz10oNfO",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00340693"
+  },
+  {
+    "object_id": "ap-BB2qkoW4fjeUNAJ4blJW6s",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "1.17605087"
+  },
+  {
+    "object_id": "ap-DOwujI5tHfp5MeBbOHTIQJ",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.39045265"
+  },
+  {
+    "object_id": "ap-HqJNm3rCybfbGIbH3yMD39",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.32203698"
+  },
+  {
+    "object_id": "ap-J0mrZnpfMEe22PngJKhQrC",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.03275136"
+  },
+  {
+    "object_id": "ap-JUCM1nvsJrzAvwDYRwGuGy",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00309824"
+  },
+  {
+    "object_id": "ap-K5oQlKysdujNdd93QF90mO",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.31596396"
+  },
+  {
+    "object_id": "ap-KIBU0XjRAS8QoMeFd18h6Y",
+    "description": "alonso-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.09074011"
+  },
+  {
+    "object_id": "ap-KLIGWqybgiD9cttkkwyGRa",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.02495231"
+  },
+  {
+    "object_id": "ap-LavI42p8nsI953SszeTHwb",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00274846"
+  },
+  {
+    "object_id": "ap-NIkUZcdXOrvsDGzMOcyQvB",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.15814582"
+  },
+  {
+    "object_id": "ap-Oru72OKuLP7Hfh8mebRm7W",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.29773652"
+  },
+  {
+    "object_id": "ap-Pn7aeuVSIRxU5Pj2LsOWZD",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.39666500"
+  },
+  {
+    "object_id": "ap-QABytSztKcaCKhG6EUl4i7",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.17509935"
+  },
+  {
+    "object_id": "ap-S1tRhWTBCNby910TYR2K9S",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.24413480"
+  },
+  {
+    "object_id": "ap-T9bFXh8bVOhCtGjBIQL0em",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00222606"
+  },
+  {
+    "object_id": "ap-Twa1NmuP6yL45vbCMIcxWD",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00307783"
+  },
+  {
+    "object_id": "ap-UVdPKGhICKNuqUGJLydv6S",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.25034402"
+  },
+  {
+    "object_id": "ap-VNnRt4olVXPSMkqYOkq4AV",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.46254288"
+  },
+  {
+    "object_id": "ap-XnMujACSa7OLxSQbOrYUOi",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.31721059"
+  },
+  {
+    "object_id": "ap-YfL6jZcToq3edQv5I0XS7z",
+    "description": "alonso-demo",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.39763364"
+  },
+  {
+    "object_id": "ap-b8Qxdhl3efJRGP2zWhDXhd",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00217755"
+  },
+  {
+    "object_id": "ap-bYl1H3etyCy9TLi6i52ogx",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.01398286"
+  },
+  {
+    "object_id": "ap-eAEpd88RSSe6nbMF2V5yzf",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.43346077"
+  },
+  {
+    "object_id": "ap-fO3oimNSjmnUbdmHiPjudt",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00247336"
+  },
+  {
+    "object_id": "ap-fjg0BBefjdHUpzMWblNPu0",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.43613663"
+  },
+  {
+    "object_id": "ap-fwEjXU2WcaijCOdwckND0O",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.15593369"
+  },
+  {
+    "object_id": "ap-gXNCseYCVivkEJ2w2ecOnn",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.38608785"
+  },
+  {
+    "object_id": "ap-j2UoLbOu8ZY9YEZXpvp31W",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.77770226"
+  },
+  {
+    "object_id": "ap-jQU0v0OnKzN4bwbpkImQWW",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.06713272"
+  },
+  {
+    "object_id": "ap-jRTtJcPCTZqTLXTdwTxpyz",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.36261873"
+  },
+  {
+    "object_id": "ap-kOkyDcluiDyg2EOOurztDR",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00247334"
+  },
+  {
+    "object_id": "ap-nJzcv6DXzjV5EqGsNnKKXh",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.33810727"
+  },
+  {
+    "object_id": "ap-nRKHPpvpXzmgLsM6IAo4KR",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00227350"
+  },
+  {
+    "object_id": "ap-radMI3oYVkpIOEkmyv75xu",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.15545054"
+  },
+  {
+    "object_id": "ap-tCuw1HFHC0RBkRrxUuKRAF",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.79167569"
+  },
+  {
+    "object_id": "ap-w9KVvZd3yqQbQGnqr0Egzz",
+    "description": "alonso-halo-dpo-v6",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.43664749"
+  }
+]

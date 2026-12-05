@@ -1,0 +1,93 @@
+[
+  {
+    "object_id": "ap-2UHSYZEuZumJYi5msNOjhf",
+    "description": "alonso-v7b-selfdistill",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.15706115"
+  },
+  {
+    "object_id": "ap-539d53MdST2KKfXXbLuI2K",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.35751690"
+  },
+  {
+    "object_id": "ap-5wJhRHR6Wm5OHskM6VV04g",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.10803565"
+  },
+  {
+    "object_id": "ap-8NzizBsTX5TRXzQ9HeaLDu",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00123941"
+  },
+  {
+    "object_id": "ap-9eSxeeihpFIDv0u0R03myP",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.18178454"
+  },
+  {
+    "object_id": "ap-FlVrBkEUgrg62T8yXTPtJs",
+    "description": "alonso-final-rerun",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "1.27743920"
+  },
+  {
+    "object_id": "ap-Y7idmo7zw88f3HwkxggQVU",
+    "description": "alonso-eval-v6",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.44114733"
+  },
+  {
+    "object_id": "ap-YfL6jZcToq3edQv5I0XS7z",
+    "description": "alonso-demo",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.45326495"
+  },
+  {
+    "object_id": "ap-c6WHgOCoOqCMzvX7BpAXeE",
+    "description": "alonso-halo-sft-v7",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.41010062"
+  },
+  {
+    "object_id": "ap-mHVFtQLQ6v0CtNau4rWtLG",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.30074533"
+  },
+  {
+    "object_id": "ap-oviTW6dsNbabstTBNOSQvy",
+    "description": "alonso-vllm-rank-probe",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.16594520"
+  },
+  {
+    "object_id": "ap-vIKwBrtq7C6fU91ozOabdH",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.29736319"
+  },
+  {
+    "object_id": "ap-xRDoQAs3YL5Nv0qZ4u9MPX",
+    "description": "alonso-general-check",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.26948363"
+  }
+]

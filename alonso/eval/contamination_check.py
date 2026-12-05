@@ -53,6 +53,14 @@ def read_jsonl(path):
     return rows
 
 
+def as_messages(row):
+    """DPO rows ({prompt, chosen, rejected}) are flattened to one message list: prompt + chosen + rejected, so the
+    rejected replies are checked as well. Rows that already have `messages` are returned unchanged."""
+    if "messages" not in row and "prompt" in row:
+        return dict(row, messages=list(row["prompt"]) + list(row.get("chosen", [])) + list(row.get("rejected", [])))
+    return row
+
+
 def turns_of(row, roles):
     """Turn texts of a row whose role is in `roles`, with an index suffix."""
     out = []
@@ -252,7 +260,7 @@ def main():
                     help="Jaccard flag threshold (default 0.5)")
     args = ap.parse_args()
 
-    train_rows = read_jsonl(args.train)
+    train_rows = [as_messages(r) for r in read_jsonl(args.train)]
     eval_rows = read_jsonl(args.eval)
     probe_rows = read_jsonl(args.probes)
 

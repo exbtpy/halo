@@ -1,0 +1,55 @@
+{
+ "family": "qwen",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "/ckpt/alonso-qwen3-4b-lora-v7b/final",
+ "out": "/ckpt/alonso-qwen3-4b-v7b-merged",
+ "repo": "exbtpy/alonso-qwen3-4b-v7b-merged",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "n_params": 4022468096,
+ "merge_secs": 17.2,
+ "files": {
+  "chat_template.jinja": 2630,
+  "config.json": 1594,
+  "generation_config.json": 213,
+  "model-00001-of-00002.safetensors": 4990818672,
+  "model-00002-of-00002.safetensors": 3054163328,
+  "model.safetensors.index.json": 32855,
+  "tokenizer.json": 11422650,
+  "tokenizer_config.json": 695
+ },
+ "has_chat_template_jinja": true,
+ "dtype": "bfloat16",
+ "safe_serialization": true,
+ "hf_user": "exbtpy",
+ "upload_secs": 31.1,
+ "hf_commit": "98d3c857bf3d2f66fb3e7da173cdb13412d8f347",
+ "private_after_upload": true,
+ "hf_files": [
+  ".gitattributes",
+  "README.md",
+  "chat_template.jinja",
+  "config.json",
+  "generation_config.json",
+  "model-00001-of-00002.safetensors",
+  "model-00002-of-00002.safetensors",
+  "model.safetensors.index.json",
+  "tokenizer.json",
+  "tokenizer_config.json"
+ ],
+ "eval_secs": 68.3,
+ "eval_exit": 0,
+ "merged_seed0": {
+  "eval": 76.0,
+  "probes": 53.3,
+  "all": 67.5
+ },
+ "adapter_seed0": {
+  "eval": 76.0,
+  "probes": 53.3,
+  "all": 67.5
+ },
+ "n_prompts": 80,
+ "generations_identical": 80,
+ "prompt_ids_match": true,
+ "total_secs": 136.7
+}
