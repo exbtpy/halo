@@ -4,7 +4,7 @@ Gemma v7c tests a larger set of self-distilled instruction-following prompts and
 
 The prompt set was selected from `allenai/tulu-3-sft-personas-instruction-following` under ODC-BY 1.0. The builder used 1,100 decontaminated prompts. Gemma's greedy answers, generated without a system prompt, passed the v7b automatic checks on 1,050 prompts. The training mix contains 1,050 IF rows and 525 `train_v5` replay rows, a 2:1 ratio.
 
-The earlier record motivating this run lists v7b at 81.7 strict IFEval and base at 85.8. The table below uses one fresh, same-job run for base, v7b and v7c, with the full 541-prompt set.
+The writeup's 85.8 base and 81.7 v7b strict IFEval figures come from a separate run. The 86.51 base and 81.33 v7b figures in this file come from a fresh same-job rerun that also scored v7c. These are distinct runs and must not be mixed or substituted for the writeup figures. The table below compares only the base, v7b and v7c results from that same rerun on all 541 IFEval prompts.
 
 ## Comparison
 
@@ -35,7 +35,7 @@ The 1,100 selected prompts had no normalized matches or shared 8-grams with the 
 | General-check inference time by model | base 143 s; v7b 155 s; v7c 155 s | `alonso/eval/general_check_modal.py` output |
 | Three-model `eval_submit.py` time | 533.7 s | H200; base, v7b, v7c; three seeds each |
 | V7c `eval_submit.py` time | 167.4 s | H200; seeds 0, 1, 2 |
-| Non-training, non-evaluation `run.command` time | unset | The Halo and CUDA smoke command was not timed; the manifest keeps `run.minutes` empty |
+| Non-training, non-evaluation `run.command` time | unset | The Halo and CUDA smoke command was not timed; `run.minutes` remains unset |
 | Modal v7c experiment cost | $2.11053195 | Sum of v7c app resources; unrelated account apps excluded |
 
 The vLLM general check completed in 12 minutes 42 seconds, within the two-hour evaluation limit. `eval_submit.py` completed in 8 minutes 53.7 seconds for all three models, and in 2 minutes 47.4 seconds for v7c. The smoke command's 30-minute rerun budget is recorded in the manifest; its actual duration remains unset because it was not measured.
