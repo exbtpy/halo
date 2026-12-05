@@ -15,27 +15,31 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America. We post-train `google/gemma-4-E4B-it` with Halo SFT + LoRA (`alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml`) on `alonso/data/train_v4b.jsonl` so it keeps a level-appropriate Spanish/English balance, corrects only real errors, does not invent learner facts or citations, and never names an AI model, company or provider, not even in a denial. A second tutor, `Qwen/Qwen3-4B-Instruct-2507`, trains on the same file, seed and recipe so we can compare families; only the Gemma tutor is this ft-gemma submission. Training and data work run on Modal (`alonso/train/halo_modal.py`). Headline scores are not filled in yet: the Halo 1.3.0 H100 retrain and the 3-seed eval have not been run.
+Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America. iAmerica Labs, iAmerica's research, open-source and LLM-training branch, post-trained `google/gemma-4-E4B-it` with Halo 1.3.0 so the tutor runs on weights we own instead of a long system prompt on a hosted model. The adapter keeps a level-appropriate Spanish/English balance, corrects only real errors, does not invent learner facts, names or citations, and never names an AI model, company or provider, including in a denial.
+
+The submitted model is Gemma v7b, a rank-64 LoRA (`exbtpy/alonso-gemma4-e4b-lora-v7b`; merged bf16 weights at `exbtpy/alonso-gemma4-e4b-v7b-merged`). It is built in two Halo SFT stages on one H200. Stage one is persona SFT on `alonso/data/train_v5.jsonl` (`alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml`, seed 42). Stage two is a short SFT on the base model's own answers to instruction-following prompts from `allenai/tulu-3-sft-personas-instruction-following`, mixed 1:1 with replay rows from `train_v5` (`alonso/data/train_v7b_gemma.jsonl`). Stage two exists because stage one alone cost the model a clear share of its IFEval score; it recovers most of that loss without lowering the tutor score.
 
 ## Result
 
-Metric: share of replies that pass every rule check, in percent, mean over sampling seeds. Baseline (base model) and value (base + adapter) are unset. Training seed: 42. Hardware named for the intended rerun: 1x H100. Conditions: `alonso/eval/eval_submit.py` rule checks only (no judge) on `alonso/data/eval_prompts.jsonl` (50) plus `alonso/eval/compare/probes_academic.jsonl` (30); sampling temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450; three sampling seeds 0,1,2. `result.seed` 42 is the training seed, not a sampling seed. The adapter checkpoint step is unknown until the H100 run finishes.
+Metric: share of replies that pass every rule check, in percent, mean over sampling seeds 0, 1 and 2. Value (base + Gemma v7b adapter): 68.8. Baseline (base model `google/gemma-4-E4B-it`): 26.2, from `alonso/eval/results_v5_h100.md` (same scorer, prompts and seeds 0, 1, 2, measured on 1x H100). Repeats: 3. Training seed: 42. Hardware: 1x H200. Conditions: `alonso/eval/eval_submit.py` rule checks only (no judge) on `alonso/data/eval_prompts.jsonl` (50) plus `alonso/eval/compare/probes_academic.jsonl` (30); sampling temperature 0.7, top_p 0.95, top_k 64, max_new_tokens 450. The writeup adds an LLM judge, fresh held-out items and a general check for regressions (IFEval, GSM8K, MMLU, tool use).
 
 ## How to reproduce
 
 ```bash
-python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 --out alonso/eval/submit_gemma
+python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 --out <out dir>
+python3 alonso/eval/eval_submit.py --model <local copy of exbtpy/alonso-gemma4-e4b-lora-v7b> --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out <out dir>
 ```
 
-To score the trained model, run the same command and change only the `--model` value to its local adapter, merged-model directory or full-model directory. For a LoRA adapter, `--base-model` defaults to `google/gemma-4-E4B-it` and can be overridden. Needs 1 GPU. Intended hardware: H100. Runtime in minutes is unset. Train first with `halo launch sft alonso/train/gemma4-e4b-alonso-lora-v4b-h100.yaml` (or the Modal wrapper in `alonso/train/halo_modal.py`, passing `--data alonso/data/train_v4b.jsonl`). `HALO_FLEX_SLIDING=0` is optional on H100 and untested there.
+The first line scores the base model and the second the trained adapter. A local copy of the merged repo also works as `--model`, with no `--base-model`. Needs 1 GPU. To serve the adapter with vLLM, pass `--enable-lora --max-lora-rank 64`; the merged weights need no LoRA flags. Training: `halo launch sft alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml` for stage one, then `alonso/train/halo_sft_v7_modal.py` (merge, `halo launch sft`, combine) for stage two; the exact steps are in `alonso/REPRODUCE.md`.
 
 ## What it builds on
 
-nothing
+- `google/gemma-4-E4B-it` (Apache 2.0), the base model.
+- `allenai/tulu-3-sft-personas-instruction-following` (ODC-BY 1.0): the prompts of the stage-two instruction-following rows. The answers are the base model's own.
 
 ## Limits
 
-Training data is synthetic. Rule checks are cheap signals; wrong corrections of correct input still need a human or a judge. Scope is text-only tutoring, not graded homework or exams. The H100 retrain and 3-seed eval have not been run, so baseline and value are unset. `HALO_FLEX_SLIDING=0` is untested on H100. The 5% train/eval split will differ from the unseeded L40S v4 runs because seed is now 42.
+Training data is synthetic. Rule checks are cheap signals; wrong corrections of correct input still need a person or a judge. Gemma v7b still trails its base on the full IFEval set; the writeup gives the numbers. Scope is text-only tutoring, not graded homework or exams. The Qwen3 4B twin is a separate `ft-hf` submission on its own branch.
 
 ## Acknowledgment
 
