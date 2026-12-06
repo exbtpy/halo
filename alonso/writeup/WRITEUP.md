@@ -154,6 +154,7 @@ Serving: the adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA 
 | Gemma v7b merged, bf16 | `exbtpy/alonso-gemma4-e4b-v7b-merged` |
 | Qwen v7b LoRA (rank 64) | `exbtpy/alonso-qwen3-4b-lora-v7b` |
 | Qwen v7b merged, bf16 | `exbtpy/alonso-qwen3-4b-v7b-merged` |
+| Live demo, both merged models (private ZeroGPU Space) | [`exbtpy/alonso-demo`](https://huggingface.co/spaces/exbtpy/alonso-demo) |
 | Training data | Hugging Face dataset repo: not created yet |
 
 <!-- TODO before publishing: confirm each repo is public and the dataset repo exists. -->
