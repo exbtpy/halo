@@ -35,6 +35,7 @@ VLLM_IMAGE = "vllm/vllm-openai:v0.32.0"
 VLLM_IDLE_SECONDS = 180
 GEMMA_MODEL = "exbtpy/alonso-gemma4-e4b-v7b-merged"
 QWEN_MODEL = "exbtpy/alonso-qwen3-4b-v7b-merged"
+VLLM_GEMMA_GPU = os.environ.get("ALONSO_GEMMA_GPU", "L4")
 
 vllm_app = modal.App("alonso-demo-vllm")
 vllm_image = (
@@ -50,40 +51,42 @@ qwen_vllm_cache = modal.Volume.from_name("alonso-demo-vllm-qwen-cache", create_i
 vllm_secrets = [modal.Secret.from_name("huggingface"), modal.Secret.from_name("alonso-demo-gate")]
 
 
-def _start_vllm(model_id: str, dtype: str, max_model_len: int) -> None:
+def _start_vllm(
+    model_id: str, dtype: str, max_model_len: int, limit_mm_per_prompt: str | None = None
+) -> None:
     api_key = os.environ.get("DEMO_PASSWORD")
     if not api_key:
         raise RuntimeError("DEMO_PASSWORD is required to serve the authenticated OpenAI API")
-    subprocess.Popen(
-        [
-            "vllm",
-            "serve",
-            model_id,
-            "--host",
-            "0.0.0.0",
-            "--port",
-            "8000",
-            "--served-model-name",
-            model_id,
-            "--dtype",
-            dtype,
-            "--max-model-len",
-            str(max_model_len),
-            "--max-num-seqs",
-            "1",
-            "--gpu-memory-utilization",
-            "0.82",
-            "--enforce-eager",
-            "--api-key",
-            api_key,
-        ],
-        env=os.environ.copy(),
-    )
+    command = [
+        "vllm",
+        "serve",
+        model_id,
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--served-model-name",
+        model_id,
+        "--dtype",
+        dtype,
+        "--max-model-len",
+        str(max_model_len),
+        "--max-num-seqs",
+        "1",
+        "--gpu-memory-utilization",
+        "0.82",
+        "--enforce-eager",
+        "--api-key",
+        api_key,
+    ]
+    if limit_mm_per_prompt is not None:
+        command.extend(["--limit-mm-per-prompt", limit_mm_per_prompt])
+    subprocess.Popen(command, env=os.environ.copy())
 
 
 @vllm_app.function(
     image=vllm_image,
-    gpu="L40S",
+    gpu=VLLM_GEMMA_GPU,
     volumes={"/cache": gemma_vllm_cache},
     secrets=vllm_secrets,
     min_containers=0,
@@ -93,7 +96,7 @@ def _start_vllm(model_id: str, dtype: str, max_model_len: int) -> None:
 )
 @modal.web_server(port=8000, startup_timeout=15 * 60)
 def serve_gemma_v7b() -> None:
-    _start_vllm(GEMMA_MODEL, "bfloat16", 2048)
+    _start_vllm(GEMMA_MODEL, "bfloat16", 2048, limit_mm_per_prompt='{"image":0,"audio":0}')
 
 
 @vllm_app.function(
@@ -116,42 +119,36 @@ def serve_qwen_v7b() -> None:
     secrets=[modal.Secret.from_name("alonso-demo-gate")],
     timeout=30 * 60,
 )
-def test_vllm_endpoints(gemma_url: str, qwen_url: str) -> list[dict[str, object]]:
+def test_vllm_endpoint(model_id: str, base_url: str) -> dict[str, object]:
     api_key = os.environ.get("DEMO_PASSWORD")
     if not api_key:
         raise RuntimeError("DEMO_PASSWORD is required to test the authenticated OpenAI API")
 
-    results = []
-    for model_id, base_url in ((GEMMA_MODEL, gemma_url), (QWEN_MODEL, qwen_url)):
-        payload = {
-            "model": model_id,
-            "messages": [{"role": "user", "content": "Reply with exactly: API ready."}],
-            "temperature": 0,
-            "max_tokens": 32,
-        }
-        request = urllib.request.Request(
-            base_url.rstrip("/") + "/v1/chat/completions",
-            data=json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        )
-        started = time.monotonic()
-        with urllib.request.urlopen(request, timeout=20 * 60) as response:
-            body = json.load(response)
-            status = response.status
-        content = body["choices"][0]["message"].get("content") or ""
-        if status != 200 or not content.strip():
-            raise RuntimeError(f"{model_id} returned an empty or unsuccessful chat completion")
-        results.append(
-            {
-                "model": model_id,
-                "status": status,
-                "latency_seconds": round(time.monotonic() - started, 2),
-                "response_model": body.get("model"),
-                "response_chars": len(content),
-            }
-        )
-    return results
-
+    payload = {
+        "model": model_id,
+        "messages": [{"role": "user", "content": "Reply with exactly: API ready."}],
+        "temperature": 0,
+        "max_tokens": 32,
+    }
+    request = urllib.request.Request(
+        base_url.rstrip("/") + "/v1/chat/completions",
+        data=json.dumps(payload).encode(),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+    )
+    started = time.monotonic()
+    with urllib.request.urlopen(request, timeout=20 * 60) as response:
+        body = json.load(response)
+        status = response.status
+    content = body["choices"][0]["message"].get("content") or ""
+    if status != 200 or not content.strip():
+        raise RuntimeError(f"{model_id} returned an empty or unsuccessful chat completion")
+    return {
+        "model": model_id,
+        "status": status,
+        "latency_seconds": round(time.monotonic() - started, 2),
+        "response_model": body.get("model"),
+        "response_chars": len(content),
+    }
 
 @app.cls(
     image=image,
