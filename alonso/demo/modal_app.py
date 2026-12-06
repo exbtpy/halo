@@ -1,19 +1,20 @@
-"""Host the Alonso demo (alonso/demo/hf_space/app.py) on Modal.
+"""Host the Alonso demo UI and merged-model OpenAI APIs on Modal.
 
-One L4, scale to zero after 180s, max 1 container, password gate.
-
-Serving is transformers + PEFT, same load path as the evals (CausalLM, audio off,
-then the LoRA). vLLM with --enable-lora was tried (v0.22.0, max_lora_rank 64) and
-rejected: the server listed the `alonso` adapter but its outputs were identical to
-base, even with prefix caching off and sequential requests. A second full copy of
-Gemma 4 E4B (~15 GB) would not fit next to the first on a 24 GB L4, so a merged
-vLLM pair is not possible. PEFT `merge_adapter()` is used for the Alonso side so
-generation is dense, then `unmerge_adapter()` restores the base.
+The Gradio UI uses Transformers and PEFT. The separate `alonso-demo-vllm` app
+serves the merged Gemma and Qwen repositories from one vLLM process per model.
+Each endpoint has its own GPU and cache volume, scales to zero after 180 seconds,
+and accepts the `DEMO_PASSWORD` value from `alonso-demo-gate` as its bearer key.
 
 Deploy:  modal deploy alonso/demo/modal_app.py
 Secrets: "huggingface" (HF_TOKEN) and "alonso-demo-gate" (DEMO_PASSWORD).
-The Gradio UI in hf_space/app.py is still portable to an HF Space.
+Deploy only the API app: modal deploy alonso/demo/modal_app.py::vllm_app
 """
+
+import json
+import os
+import subprocess
+import time
+import urllib.request
 from pathlib import Path
 
 import modal
@@ -30,6 +31,120 @@ image = (
 )
 cache = modal.Volume.from_name("alonso-demo-cache", create_if_missing=True)
 app = modal.App("alonso-demo")
+
+VLLM_IMAGE = "vllm/vllm-openai:v0.32.0"
+VLLM_IDLE_SECONDS = 180
+GEMMA_MODEL = "exbtpy/alonso-gemma4-e4b-v7b-merged"
+QWEN_MODEL = "exbtpy/alonso-qwen3-4b-v7b-merged"
+VLLM_GEMMA_GPU = os.environ.get("ALONSO_GEMMA_GPU", "L4")
+
+vllm_app = modal.App("alonso-demo-vllm")
+vllm_image = modal.Image.from_registry(
+    VLLM_IMAGE,
+    add_python="3.12",
+    setup_dockerfile_commands=["ENTRYPOINT []"],
+).env({"HF_HOME": "/cache/hf", "HF_HUB_DISABLE_TELEMETRY": "1", "TOKENIZERS_PARALLELISM": "false"})
+gemma_vllm_cache = modal.Volume.from_name("alonso-demo-vllm-gemma-cache", create_if_missing=True)
+qwen_vllm_cache = modal.Volume.from_name("alonso-demo-vllm-qwen-cache", create_if_missing=True)
+vllm_secrets = [modal.Secret.from_name("huggingface"), modal.Secret.from_name("alonso-demo-gate")]
+
+
+def _start_vllm(model_id: str, dtype: str, max_model_len: int, limit_mm_per_prompt: str | None = None) -> None:
+    api_key = os.environ.get("DEMO_PASSWORD")
+    if not api_key:
+        raise RuntimeError("DEMO_PASSWORD is required to serve the authenticated OpenAI API")
+    command = [
+        "vllm",
+        "serve",
+        model_id,
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--served-model-name",
+        model_id,
+        "--dtype",
+        dtype,
+        "--max-model-len",
+        str(max_model_len),
+        "--max-num-seqs",
+        "1",
+        "--gpu-memory-utilization",
+        "0.82",
+        "--enforce-eager",
+        "--api-key",
+        api_key,
+    ]
+    if limit_mm_per_prompt is not None:
+        command.extend(["--limit-mm-per-prompt", limit_mm_per_prompt])
+    subprocess.Popen(command, env=os.environ.copy())
+
+
+@vllm_app.function(
+    image=vllm_image,
+    gpu=VLLM_GEMMA_GPU,
+    volumes={"/cache": gemma_vllm_cache},
+    secrets=vllm_secrets,
+    min_containers=0,
+    max_containers=1,
+    scaledown_window=VLLM_IDLE_SECONDS,
+    timeout=60 * 60,
+)
+@modal.web_server(port=8000, startup_timeout=15 * 60)
+def serve_gemma_v7b() -> None:
+    _start_vllm(GEMMA_MODEL, "bfloat16", 2048, limit_mm_per_prompt='{"image":0,"audio":0}')
+
+
+@vllm_app.function(
+    image=vllm_image,
+    gpu="T4",
+    volumes={"/cache": qwen_vllm_cache},
+    secrets=vllm_secrets,
+    min_containers=0,
+    max_containers=1,
+    scaledown_window=VLLM_IDLE_SECONDS,
+    timeout=60 * 60,
+)
+@modal.web_server(port=8000, startup_timeout=15 * 60)
+def serve_qwen_v7b() -> None:
+    _start_vllm(QWEN_MODEL, "half", 2048)
+
+
+@vllm_app.function(
+    image=modal.Image.debian_slim(python_version="3.12"),
+    secrets=[modal.Secret.from_name("alonso-demo-gate")],
+    timeout=30 * 60,
+)
+def test_vllm_endpoint(model_id: str, base_url: str) -> dict[str, object]:
+    api_key = os.environ.get("DEMO_PASSWORD")
+    if not api_key:
+        raise RuntimeError("DEMO_PASSWORD is required to test the authenticated OpenAI API")
+
+    payload = {
+        "model": model_id,
+        "messages": [{"role": "user", "content": "Reply with exactly: API ready."}],
+        "temperature": 0,
+        "max_tokens": 32,
+    }
+    request = urllib.request.Request(
+        base_url.rstrip("/") + "/v1/chat/completions",
+        data=json.dumps(payload).encode(),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+    )
+    started = time.monotonic()
+    with urllib.request.urlopen(request, timeout=20 * 60) as response:
+        body = json.load(response)
+        status = response.status
+    content = body["choices"][0]["message"].get("content") or ""
+    if status != 200 or not content.strip():
+        raise RuntimeError(f"{model_id} returned an empty or unsuccessful chat completion")
+    return {
+        "model": model_id,
+        "status": status,
+        "latency_seconds": round(time.monotonic() - started, 2),
+        "response_model": body.get("model"),
+        "response_chars": len(content),
+    }
 
 
 @app.cls(
