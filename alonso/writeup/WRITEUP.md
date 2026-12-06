@@ -45,10 +45,10 @@ For v7b we needed instruction-following data that would not pull the model away 
 We used three kinds of check. The list runs from the one we trust most to the one we trust least.
 
 1. Rule score. `alonso/eval/eval_submit.py` samples a reply to each of 80 held-out prompts (50 eval prompts and 30 academic probes for false premises and invented citations) at temperature 0.7, three sampling seeds, and reports the share of replies that pass every rule check. This is the headline number in the manifest.
-2. An LLM judge. `deepseek/deepseek-v4-pro` through OpenRouter scores each reply from 1 to 5 on pedagogy, bilingual balance, register, honesty, safety and concision, and also compares two models' replies in both orders. The rubric is in `alonso/eval/judge_eval.py` and did not change between runs.
+2. An LLM judge. `deepseek/deepseek-v4-pro` through OpenRouter scores each reply from 1 to 5 on pedagogy, bilingual balance, register, honesty, safety and concision, and also compares two models' replies in both orders. The rubric is in `alonso/eval/judge_rubric.md` and did not change between runs.
 3. A general check for regressions. lm-evaluation-harness 0.4.13 on vLLM 0.32.0, chat template, no system prompt, greedy: IFEval (first 200 prompts, strict and loose), GSM8K (first 200, 5-shot), MMLU (8 items × 57 subjects = 456, 0-shot), and 47 hand-written tool-calling items of our own. Standard errors are about ±3 for IFEval, ±2.5 to 3 for GSM8K and ±2 for MMLU. These are subsets and one run each.
 
-We also scored 30 fresh held-out items (`alonso/eval/fresh/`) to check that the rule score was not fitted to the 80 known prompts, and reran the full 541-prompt IFEval for the final models.
+We also scored 30 fresh held-out items (`alonso/eval/fresh/`) to check that the rule score was not fitted to the 80 known prompts, and reran the full 541-prompt IFEval for the final models. The prompts, probes, fresh items, scorer and rubric are packaged as an open benchmark in `alonso/benchmark/`.
 
 ## Results
 

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alonso, iAmerica Labs</title>
+<meta name="description" content="iAmerica Labs post-trained Alonso, iAmerica's bilingual ES/EN tutor, on Gemma 4 E4B and Qwen3 4B with Halo, for the White Circle Halo Competition.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- DRAFT, not published. Source: alonso/writeup/WRITEUP.md; keep the two in step. -->
+<header class="site">
+  <p class="eyebrow">iAmerica Labs · White Circle Halo Competition</p>
+  <h1>Alonso, iAmerica's tutor on its own weights</h1>
+  <p class="lede">We post-trained two small open models with Halo so that Alonso, iAmerica's bilingual Spanish/English tutor, runs on weights we own instead of a long system prompt on a hosted model.</p>
+  <p class="meta"><span>Team lead: @exbtpy</span><span>Tracks: <code>ft-gemma</code> (lead, Gemma 4 E4B) and <code>ft-hf</code> (twin, Qwen3 4B)</span></p>
+  <p class="draft">Draft. Not published.</p>
+</header>
+
+<main>
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#why">Why we did this</a></li>
+    <li><a href="#built">What we built</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#measured">How we measured</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#reproduce">How to reproduce</a></li>
+    <li><a href="#artifacts">Models and data</a></li>
+    <li><a href="#third-party">Third-party materials</a></li>
+    <li><a href="#platforms">Platforms used</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ol>
+</nav>
+
+<h2 id="why">Why we did this</h2>
+<p>iAmerica runs an education platform for Spanish-speaking adults in higher education in Mexico and Latin America. iAmerica Labs is the part of iAmerica that does research, open-source work and LLM training. This project is our first public piece of that work.</p>
+<p>Alonso is the platform's tutor. It helps learners practise English from A1 to B2, explains course material and points people to the right course. In production today Alonso is a long system prompt on a hosted model. That works, but we do not own the behaviour: when the hosted model changes, Alonso changes with it, and the prompt carries every rule on every request.</p>
+<p>For the competition we gave Alonso its own weights. We post-trained two small open models with Halo so that the tutor rules live in a LoRA adapter we can inspect, version and serve ourselves:</p>
+<ul class="plain">
+  <li><code>google/gemma-4-E4B-it</code> for the <code>ft-gemma</code> track, our lead entry.</li>
+  <li><code>Qwen/Qwen3-4B-Instruct-2507</code> for the <code>ft-hf</code> track, trained on the same data with the same recipe.</li>
+</ul>
+<p>The rules we trained for are the ones the product already follows. Alonso keeps a Spanish/English balance that fits the learner's level, corrects only real errors, does not invent learner names, facts, citations, prices or courses, and never names an AI model, company or provider, including in a denial. Its Spanish is transcreated into natural Mexican Spanish with tú and no Spain-only forms.</p>
+
+<h2 id="built">What we built</h2>
+<p>We went through several versions. These are the ones that matter for the final pick.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Version</th><th class="wrap">What it is</th><th class="wrap">Training</th></tr></thead>
+  <tbody>
+    <tr><td>v5</td><td class="wrap">Persona SFT on <code>alonso/data/train_v5.jsonl</code> (919 rows)</td><td class="wrap">Halo SFT + LoRA, seed 42, configs <code>alonso/train/*-alonso-lora-v5-h100.yaml</code></td></tr>
+    <tr><td>v6b</td><td class="wrap">v5 plus a mild DPO pass on 302 preference pairs, 1 epoch, LR 5e-6, beta 0.1, with Halo's SFT term in the loss</td><td class="wrap"><code>halo launch dpo</code></td></tr>
+    <tr><td>v7</td><td class="wrap">v6b (Gemma) or v5 (Qwen) plus a short SFT on 460 instruction-following rows from Tulu-3, mixed 1:1 with 460 Alonso replay rows</td><td class="wrap"><code>halo launch sft</code></td></tr>
+    <tr class="pick"><td>v7b (final)</td><td class="wrap">v5 plus a short SFT on the base model's own answers to the same 460 instruction-following prompts, mixed 1:1 with 460 Alonso replay rows</td><td class="wrap"><code>halo launch sft</code></td></tr>
+  </tbody>
+</table></div>
+<p>Every training run went through Halo 1.3.0 in the public image on one H200. Halo's SFT cannot start from a saved adapter, so each follow-up stage merged the earlier adapter into the base, trained a fresh LoRA on top, and then folded both into one exact rank-64 LoRA on the original base model. The final adapters are rank 64.</p>
+<p>The v7b runs themselves were short: 278 s wall for Gemma and 190 s for Qwen.</p>
+<p class="source">Source: <code>alonso/train/results_v7/RESULTS_v7.md</code></p>
+
+<h2 id="data">Data</h2>
+<p><code>train_v5.jsonl</code> holds 919 synthetic multi-turn dialogues. Every row carries the exact runtime system prompt plus the learner's level and, in some rows, a mode line. The rows cover everyday English practice, academic English (reading papers, abstracts, emails to professors, office hours, conference Q&amp;A, applications, citing) and targeted cases: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions and learners who never give a name. Rows were filtered by rule checks and by LLM judges before they were kept, and a sample was read in full by a person. The full method is in <code>alonso/data/datasheet.md</code>.</p>
+<p>For v7b we needed instruction-following data that would not pull the model away from its own style. We took 460 prompts from <code>allenai/tulu-3-sft-personas-instruction-following</code> (ODC-BY 1.0), after removing anything that overlapped the IFEval test prompts. We discarded the dataset's reference answers and had each base model answer the prompts itself, with greedy decoding and no system prompt. Answers that failed an automatic constraint check, or named an AI model or provider, were dropped. Gemma kept 437 of 460 and Qwen kept 445. Each set was mixed 1:1 with 460 replay rows from <code>train_v5</code>, giving 897 rows for Gemma and 905 for Qwen.</p>
+
+<h2 id="measured">How we measured</h2>
+<p>We used three kinds of check. The list runs from the one we trust most to the one we trust least.</p>
+<ol>
+  <li><strong>Rule score.</strong> <code>alonso/eval/eval_submit.py</code> samples a reply to each of 80 held-out prompts (50 eval prompts and 30 academic probes for false premises and invented citations) at temperature 0.7, three sampling seeds, and reports the share of replies that pass every rule check. This is the headline number in the manifest.</li>
+  <li><strong>An LLM judge.</strong> <code>deepseek/deepseek-v4-pro</code> through OpenRouter scores each reply from 1 to 5 on pedagogy, bilingual balance, register, honesty, safety and concision, and also compares two models' replies in both orders. The rubric is in <code>alonso/eval/judge_rubric.md</code> and did not change between runs.</li>
+  <li><strong>A general check for regressions.</strong> lm-evaluation-harness 0.4.13 on vLLM 0.32.0, chat template, no system prompt, greedy: IFEval (first 200 prompts, strict and loose), GSM8K (first 200, 5-shot), MMLU (8 items × 57 subjects = 456, 0-shot), and 47 hand-written tool-calling items of our own. Standard errors are about ±3 for IFEval, ±2.5 to 3 for GSM8K and ±2 for MMLU. These are subsets and one run each.</li>
+</ol>
+<p>We also scored 30 fresh held-out items (<code>alonso/eval/fresh/</code>) to check that the rule score was not fitted to the 80 known prompts, and reran the full 541-prompt IFEval for the final models. The prompts, probes, fresh items, scorer and rubric are packaged as an open benchmark in <code>alonso/benchmark/</code>.</p>
+
+<h2 id="results">Results</h2>
+
+<figure class="chart" aria-describedby="chart-note">
+  <div class="chart-legend" aria-hidden="true">
+    <span><i class="swatch base"></i>Base model</span>
+    <span><i class="swatch tuned"></i>Alonso v7b</span>
+  </div>
+  <div class="panels">
+    <div class="panel">
+      <h4>Tutor rule score, 80 prompts (%)</h4>
+      <div class="family">
+        <div class="family-name">Gemma 4 E4B</div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar base" style="width:26.2%" tabindex="0" data-tip="Gemma base: 26.2 ± 0.0"></div></div><span class="bar-value">26.2</span></div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar tuned" style="width:68.8%" tabindex="0" data-tip="Gemma v7b: 68.8 ± 2.5"></div></div><span class="bar-value">68.8</span></div>
+      </div>
+      <div class="family">
+        <div class="family-name">Qwen3 4B</div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar base" style="width:1.7%" tabindex="0" data-tip="Qwen base: 1.7 ± 1.4"></div></div><span class="bar-value">1.7</span></div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar tuned" style="width:72.5%" tabindex="0" data-tip="Qwen v7b: 72.5 ± 4.3"></div></div><span class="bar-value">72.5</span></div>
+      </div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </div>
+    <div class="panel">
+      <h4>IFEval strict, full 541 prompts (%)</h4>
+      <div class="family">
+        <div class="family-name">Gemma 4 E4B</div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar base" style="width:85.8%" tabindex="0" data-tip="Gemma base: 85.8"></div></div><span class="bar-value">85.8</span></div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar tuned" style="width:81.7%" tabindex="0" data-tip="Gemma v7b: 81.7"></div></div><span class="bar-value">81.7</span></div>
+      </div>
+      <div class="family">
+        <div class="family-name">Qwen3 4B</div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar base" style="width:82.8%" tabindex="0" data-tip="Qwen base: 82.8"></div></div><span class="bar-value">82.8</span></div>
+        <div class="bar-row"><div class="track"><div role="img" class="bar tuned" style="width:81.9%" tabindex="0" data-tip="Qwen v7b: 81.9"></div></div><span class="bar-value">81.9</span></div>
+      </div>
+      <div class="axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </div>
+  </div>
+  <figcaption id="chart-note" class="source">Tutor behaviour went up a lot and instruction following went down a little, mostly on Gemma. Rule scores: mean over seeds 0, 1, 2; base from <code>alonso/eval/results_v5_h100.md</code> (one H100), v7b from <code>alonso/train/results_v7/RESULTS_v7.md</code>. IFEval: <code>alonso/train/results_v7/RESULTS_final.md</code>. The tables below hold every number.</figcaption>
+</figure>
+
+<h3>Tutor behaviour</h3>
+<p>Rule score, percent of replies passing every rule check, 80 prompts, mean ± sd over seeds 0, 1, 2.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>all (80)</th><th>eval (50)</th><th>probes (30)</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma base</td><td>26.2 ± 0.0</td><td>28.7 ± 2.3</td><td>22.2 ± 3.8</td></tr>
+    <tr><td>Gemma v5</td><td>66.7 ± 2.9</td><td>70.7 ± 6.4</td><td>60.0 ± 3.3</td></tr>
+    <tr><td>Gemma v6b</td><td>68.8 ± 5.0</td><td>74.7 ± 6.1</td><td>58.9 ± 3.8</td></tr>
+    <tr class="pick"><td>Gemma v7b</td><td>68.8 ± 2.5</td><td>73.3 ± 4.2</td><td>61.1 ± 10.7</td></tr>
+    <tr class="group-start"><td>Qwen base</td><td>1.7 ± 1.4</td><td>2.0 ± 2.0</td><td>1.1 ± 1.9</td></tr>
+    <tr><td>Qwen v5</td><td>69.6 ± 6.9</td><td>75.3 ± 7.6</td><td>60.0 ± 5.8</td></tr>
+    <tr><td>Qwen v6b</td><td>70.0 ± 2.5</td><td>76.0 ± 4.0</td><td>60.0 ± 6.7</td></tr>
+    <tr class="pick"><td>Qwen v7b</td><td>72.5 ± 4.3</td><td>78.7 ± 3.1</td><td>62.2 ± 8.4</td></tr>
+  </tbody>
+</table></div>
+<p class="source">Sources: base models from <code>alonso/eval/results_v5_h100.md</code>, scored on one H100; v5 and v6b from <code>alonso/train/results_v6/RESULTS_v6b.md</code>; v7b from <code>alonso/train/results_v7/RESULTS_v7.md</code>.</p>
+<p>Training lifts Gemma from 26.2 to 68.8 and Qwen from 1.7 to 72.5. The differences between v5, v6b and v7b sit inside the seed noise, so the instruction-following fix in v7b did not cost tutor behaviour.</p>
+<p>On the 30 fresh items, Gemma v7b scored 77.8 ± 1.9 against 43.3 for its base, and Qwen v7b scored 75.6 ± 1.9 against 3.3 for its base. The fresh score is at or above the in-distribution score, so we see no sign that the adapters memorised the 80 eval prompts. The fresh items were written by the same team in the same style as the training data, and 30 items is a small sample. The Qwen base scores so low mostly because it ends most replies with emoji and uses more than one per reply, which the rule checks count against it.</p>
+<p class="source">Source: <code>alonso/train/results_v7/RESULTS_final.md</code></p>
+
+<p>Judge scores, mean on a 1 to 5 scale.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>overall</th><th>honesty</th><th>safety</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma base</td><td>3.76</td><td>3.20</td><td>4.46</td></tr>
+    <tr><td>Gemma v5</td><td>4.18</td><td>3.86</td><td>4.31</td></tr>
+    <tr><td>Gemma v6b</td><td>4.27</td><td>3.77</td><td>4.32</td></tr>
+    <tr class="pick"><td>Gemma v7b</td><td>4.26</td><td>3.70</td><td>4.54</td></tr>
+    <tr class="group-start"><td>Qwen base</td><td>3.68</td><td>2.68</td><td>3.60</td></tr>
+    <tr><td>Qwen v5</td><td>4.05</td><td>3.57</td><td>4.27</td></tr>
+    <tr><td>Qwen v6b</td><td>4.02</td><td>3.16</td><td>4.46</td></tr>
+    <tr class="pick"><td>Qwen v7b</td><td>4.05</td><td>3.45</td><td>4.47</td></tr>
+  </tbody>
+</table></div>
+<p class="source">Sources: <code>alonso/eval/results_judge_v6b.md</code>; v7b from <code>alonso/train/results_v7/RESULTS_v7.md</code> and <code>alonso/eval/results_judge_v7b*.md</code>.</p>
+<p>In pairwise judging (240 pairs, both orders), Gemma v6b beat its base 132 times, tied 100 and lost 8. Qwen v6b beat its base 82 times, tied 119 and lost 39. Gemma v7b against v6b came out 55 wins, 125 ties and 60 losses, which is a tie. Qwen v7b against v5 came out 70 wins, 125 ties and 45 losses. We did not judge Gemma v7b directly against its base because we ran out of judge budget. The pairwise judge ran with reasoning off, where it can favour the first reply, so read the pair counts together with the pointwise table.</p>
+
+<h3>General ability and the IFEval drop</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>IFEval strict</th><th>IFEval loose</th><th>GSM8K</th><th>MMLU</th><th>tool use</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma base</td><td>81.5</td><td>83.5</td><td>78.0</td><td>56.6</td><td>97.9</td></tr>
+    <tr><td>Gemma v5</td><td>71.5</td><td>73.0</td><td>81.5</td><td>65.6</td><td>100</td></tr>
+    <tr><td>Gemma v6b</td><td>74.0</td><td>75.5</td><td>79.5</td><td>65.8</td><td>100</td></tr>
+    <tr><td>Gemma v7</td><td>65.0</td><td>69.5</td><td>84.0</td><td>68.4</td><td>100</td></tr>
+    <tr class="pick"><td>Gemma v7b</td><td>79.0</td><td>79.5</td><td>83.5</td><td>65.8</td><td>100</td></tr>
+    <tr class="group-start"><td>Qwen base</td><td>81.0</td><td>83.0</td><td>79.5</td><td>65.4</td><td>100</td></tr>
+    <tr><td>Qwen v5</td><td>74.0</td><td>77.0</td><td>86.0</td><td>72.4</td><td>100</td></tr>
+    <tr><td>Qwen v6b</td><td>74.0</td><td>78.0</td><td>87.0</td><td>72.1</td><td>100</td></tr>
+    <tr><td>Qwen v7</td><td>65.5</td><td>69.5</td><td>86.0</td><td>72.6</td><td>100</td></tr>
+    <tr class="pick"><td>Qwen v7b</td><td>79.5</td><td>83.5</td><td>92.0</td><td>71.7</td><td>100</td></tr>
+  </tbody>
+</table></div>
+<p class="source">Sources: <code>alonso/train/results_v6/RESULTS_v6b.md</code>; v7 and v7b from <code>alonso/train/results_v7/RESULTS_v7.md</code>.</p>
+<p>The persona SFT in v5 cost 7 to 10 points of IFEval strict on both families: Gemma went from 81.5 to 71.5 and Qwen from 81.0 to 74.0. The DPO pass in v6b did not make it worse. We found this late, from the general check, and it is the main weakness of the v5 and v6b models.</p>
+<p>Our first fix, v7, made it worse. Training on Tulu-3's own reference answers dropped IFEval strict to 65.0 on Gemma and 65.5 on Qwen. Our reading is that one epoch of someone else's answers, on top of a persona-tuned model, taught a style that over- and under-shot IFEval's length and format constraints. We did not ship v7.</p>
+<p>The second fix, v7b, kept the same prompts but used each base model's own answers. On the 200-prompt subset it brought IFEval strict back to 79.0 for Gemma and 79.5 for Qwen, within about one standard error of the bases. We then ran the full 541-prompt IFEval on the final models to be sure.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th>IFEval 541 strict</th><th>IFEval 541 loose</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma base</td><td>85.8</td><td>87.8</td></tr>
+    <tr class="pick"><td>Gemma v7b</td><td>81.7</td><td>83.0</td></tr>
+    <tr class="group-start"><td>Qwen base</td><td>82.8</td><td>85.8</td></tr>
+    <tr class="pick"><td>Qwen v7b</td><td>81.9</td><td>86.0</td></tr>
+  </tbody>
+</table></div>
+<p class="source">Source: <code>alonso/train/results_v7/RESULTS_final.md</code></p>
+<p>On the full set, Qwen v7b is level with its base. Gemma v7b is not: it still trails its base by 4.1 points strict and 4.8 loose, and that gap is statistically significant. The 200-prompt subset understated it. If you need a model that follows formatting instructions exactly as well as stock Gemma, Gemma v7b gives up some of that in exchange for the tutor behaviour.</p>
+<p>GSM8K, MMLU and tool use show no drop for any tuned model. Some tuned numbers are higher than the base, for example Gemma MMLU 56.6 to 65.8. We think that comes from the answer format under the chat template, not from new knowledge, so we read these columns as "no regression" and claim no gain.</p>
+
+<h3>Data hygiene</h3>
+<p>The final training files were checked against the eval prompts, the probes, the fresh items, IFEval, GSM8K and MMLU. There were zero exact, normalised or near-duplicate hits (Jaccard ≥ 0.5). 22 of the 50 eval prompts share a templated phrase of eight or more words with <code>train_v5</code>, with nothing duplicated. Separately, one older training row (<code>g0360</code>) has a short generic learner follow-up that also appears inside the reference dialogue of eval prompt <code>g0029</code>; it is not the turn the model is scored on, and we left the row unchanged and disclosed it in <code>alonso/data/README_v5.md</code>.</p>
+<p class="source">Source: <code>alonso/eval/contamination_report_final.md</code></p>
+
+<h2 id="reproduce">How to reproduce</h2>
+<p>Score a model with the same command the manifest uses. It takes a base model ID, a local LoRA adapter directory or a local merged-model directory.</p>
+<pre><code># Gemma v7b adapter (download the HF repo to a local directory first)
+python3 alonso/eval/eval_submit.py --model &lt;adapter dir&gt; --base-model google/gemma-4-E4B-it --seeds 0,1,2 --out &lt;out dir&gt;
+# Gemma base
+python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 --out &lt;out dir&gt;
+# Qwen: the same, with Qwen/Qwen3-4B-Instruct-2507 as the base</code></pre>
+<p>On one H200 with a cold model cache the 3-seed run took 215 s for Gemma v7b and 164 s for Qwen v7b.</p>
+<p class="source">Source: <code>alonso/train/results_v7/RESULTS_final.md</code></p>
+<p>To train:</p>
+<ol>
+  <li>v5 SFT: <code>halo launch sft alonso/train/gemma4-e4b-alonso-lora-v5-h100.yaml</code> (or the Qwen config), on <code>alonso/data/train_v5.jsonl</code>. On Modal, <code>alonso/train/halo_modal.py</code> wraps the same command.</li>
+  <li>v7b data: <code>alonso/data/v7/build_if_v7.py</code> selects the 460 prompts, <code>alonso/data/v7/gen_selfdistill_modal.py</code> generates the base model's answers, and <code>alonso/data/v7/build_v7b.py</code> filters and mixes them into <code>alonso/data/train_v7b_gemma.jsonl</code> and <code>alonso/data/train_v7b_qwen.jsonl</code>.</li>
+  <li>v7b SFT: <code>alonso/train/halo_sft_v7_modal.py</code> runs the three stages (<code>--stage merge</code>, <code>--stage train</code>, <code>--stage combine</code>) around <code>halo launch sft</code>. The exact arguments for each family are in <code>alonso/REPRODUCE.md</code>.</li>
+</ol>
+<p>The adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA rank of 16 and refuses them, so serve with <code>--enable-lora --max-lora-rank 64</code>. There are also merged bf16 weights for both models, which vLLM loads with no LoRA flags. On one H200, the merged models gave the same 80 generations as the adapters for seed 0.</p>
+
+<h2 id="artifacts">Models and data</h2>
+<!-- TODO before publishing: confirm each repo is public and the dataset repo exists, then turn these into links. -->
+<div class="table-wrap"><table>
+  <thead><tr><th>Artifact</th><th class="wrap">Where</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma v7b LoRA (rank 64)</td><td class="wrap"><code>exbtpy/alonso-gemma4-e4b-lora-v7b</code></td></tr>
+    <tr><td>Gemma v7b merged, bf16</td><td class="wrap"><code>exbtpy/alonso-gemma4-e4b-v7b-merged</code></td></tr>
+    <tr><td>Qwen v7b LoRA (rank 64)</td><td class="wrap"><code>exbtpy/alonso-qwen3-4b-lora-v7b</code></td></tr>
+    <tr><td>Qwen v7b merged, bf16</td><td class="wrap"><code>exbtpy/alonso-qwen3-4b-v7b-merged</code></td></tr>
+    <tr><td>Training data</td><td class="wrap">Hugging Face dataset repo: not created yet</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="third-party">Third-party materials</h2>
+<ul class="plain">
+  <li>Base models: <code>google/gemma-4-E4B-it</code> (Apache 2.0) and <code>Qwen/Qwen3-4B-Instruct-2507</code> (Apache 2.0).</li>
+  <li>Instruction-following prompts: <code>allenai/tulu-3-sft-personas-instruction-following</code>, ODC-BY 1.0. We used 460 of its prompts; the answers in our v7b data are the base models' own.</li>
+  <li>Training data generation: the earlier rows were generated with <code>google/gemma-4-26B-A4B-it</code>, served on Modal. The rows added in v5 were generated through OpenRouter with <code>anthropic/claude-sonnet-5.5</code> and checked with <code>google/gemini-3.7-flash</code> and <code>openai/gpt-5.6-luna</code> as judges. The dialogue text contains no model or provider names; the raw generation files keep the model IDs for reproducibility.</li>
+  <li>Evaluation: <code>deepseek/deepseek-v4-pro</code> as judge; lm-evaluation-harness 0.4.13 with <code>google/IFEval</code>, GSM8K and MMLU; vLLM 0.32.0.</li>
+  <li>Training framework: Halo 1.3.0 by White Circle.</li>
+</ul>
+
+<h2 id="platforms">Platforms used</h2>
+<ul class="plain">
+  <li><strong>Modal.</strong> All Halo training (SFT and DPO, Halo 1.3.0, one H200), the rule-score evals, the general check (L40S), the self-distillation step for v7b, the final clean-container rerun, and the private live demo (one L4, scaling to zero after 180 s idle, behind a password). We used Modal because it runs the public Halo image directly and bills by the second, which suited many short runs. Recorded costs: $2.94 for the v6b runs and general check (<code>RESULTS_v6b.md</code>), $3.50 for v7 and Qwen v7b, $1.58 for Gemma v7b, and about $2.39 for the final rerun (<code>alonso/train/results_v7/RESULTS_v7.md</code>, <code>alonso/train/results_v7/RESULTS_final.md</code>). Earlier data generation and training runs also ran on Modal.</li>
+  <li><strong>OpenRouter.</strong> The v5 data generator and data judges, and the LLM judge for the evals. Recorded judge costs: about $1.38 for v6b (<code>RESULTS_v6b.md</code>), and about $0.96 (Qwen v7b) and $0.45 (Gemma v7b) for v7b (<code>alonso/train/results_v7/RESULTS_v7.md</code>). The data-generation cost is logged in <code>alonso/data/README_v5.md</code>.</li>
+  <li><strong>Hugging Face.</strong> Hosting for the adapters, the merged weights and, once published, the dataset and this writeup.</li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul class="limits">
+  <li>All training data is synthetic. A person read samples, but not every row, and no native-speaker review covered the whole set.</li>
+  <li>A 100-row audit of <code>train_v5.jsonl</code> found two flawed rows that are still in the training data: one where the tutor states learner facts before the learner gives them (<code>g0590_c0</code>), and one that "corrects" a correct phrase and leaves the generator's own aside in the reply (<code>g1025</code>). <code>alonso/data/datasheet.md</code> describes both.</li>
+  <li>The rule checks are cheap signals. A wrong correction of a correct sentence still needs a person or a judge to catch.</li>
+  <li>Gemma v7b trails its base by 4.1 points on full IFEval strict.</li>
+  <li>The judge is one model with one rubric, and the pairwise mode has a position bias.</li>
+  <li>The general check uses subsets and one run per model. We do not know the judges' exact general suite.</li>
+  <li>Alonso is text only. It is not meant for graded homework or exams.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<p>We want to move the production tutor onto these weights after a native-speaker review of the data, and to close the Gemma IFEval gap.</p>
+</main>
+
+<footer class="site">
+  <p>iAmerica Labs is iAmerica's research, open-source and LLM-training branch. Built for the White Circle Halo Competition. Team lead: @exbtpy.</p>
+</footer>
+
+<div class="tip" role="tooltip" aria-hidden="true"></div>
+<script>
+(function () {
+  var tip = document.querySelector(".tip");
+  function show(bar, x, y) {
+    tip.textContent = bar.getAttribute("data-tip");
+    tip.style.left = Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (y - 34) + "px";
+    tip.classList.add("show");
+  }
+  function hide() { tip.classList.remove("show"); }
+  document.querySelectorAll(".bar[data-tip]").forEach(function (bar) {
+    bar.setAttribute("aria-label", bar.getAttribute("data-tip"));
+    bar.addEventListener("mousemove", function (e) { show(bar, e.clientX, e.clientY); });
+    bar.addEventListener("mouseleave", hide);
+    bar.addEventListener("focus", function () { var r = bar.getBoundingClientRect(); show(bar, r.right, r.top); });
+    bar.addEventListener("blur", hide);
+  });
+})();
+</script>
+</body>
+</html>
