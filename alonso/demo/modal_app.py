@@ -9,6 +9,7 @@ Deploy:  modal deploy alonso/demo/modal_app.py
 Secrets: "huggingface" (HF_TOKEN) and "alonso-demo-gate" (DEMO_PASSWORD).
 Deploy only the API app: modal deploy alonso/demo/modal_app.py::vllm_app
 """
+
 import json
 import os
 import subprocess
@@ -38,22 +39,17 @@ QWEN_MODEL = "exbtpy/alonso-qwen3-4b-v7b-merged"
 VLLM_GEMMA_GPU = os.environ.get("ALONSO_GEMMA_GPU", "L4")
 
 vllm_app = modal.App("alonso-demo-vllm")
-vllm_image = (
-    modal.Image.from_registry(
-        VLLM_IMAGE,
-        add_python="3.12",
-        setup_dockerfile_commands=["ENTRYPOINT []"],
-    )
-    .env({"HF_HOME": "/cache/hf", "HF_HUB_DISABLE_TELEMETRY": "1", "TOKENIZERS_PARALLELISM": "false"})
-)
+vllm_image = modal.Image.from_registry(
+    VLLM_IMAGE,
+    add_python="3.12",
+    setup_dockerfile_commands=["ENTRYPOINT []"],
+).env({"HF_HOME": "/cache/hf", "HF_HUB_DISABLE_TELEMETRY": "1", "TOKENIZERS_PARALLELISM": "false"})
 gemma_vllm_cache = modal.Volume.from_name("alonso-demo-vllm-gemma-cache", create_if_missing=True)
 qwen_vllm_cache = modal.Volume.from_name("alonso-demo-vllm-qwen-cache", create_if_missing=True)
 vllm_secrets = [modal.Secret.from_name("huggingface"), modal.Secret.from_name("alonso-demo-gate")]
 
 
-def _start_vllm(
-    model_id: str, dtype: str, max_model_len: int, limit_mm_per_prompt: str | None = None
-) -> None:
+def _start_vllm(model_id: str, dtype: str, max_model_len: int, limit_mm_per_prompt: str | None = None) -> None:
     api_key = os.environ.get("DEMO_PASSWORD")
     if not api_key:
         raise RuntimeError("DEMO_PASSWORD is required to serve the authenticated OpenAI API")
@@ -149,6 +145,7 @@ def test_vllm_endpoint(model_id: str, base_url: str) -> dict[str, object]:
         "response_model": body.get("model"),
         "response_chars": len(content),
     }
+
 
 @app.cls(
     image=image,
