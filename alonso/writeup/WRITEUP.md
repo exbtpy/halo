@@ -148,14 +148,12 @@ Serving: the adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA 
 
 | Artifact | Where |
 |---|---|
-| Gemma v7b LoRA (rank 64) | `exbtpy/alonso-gemma4-e4b-lora-v7b` |
-| Gemma v7b merged, bf16 | `exbtpy/alonso-gemma4-e4b-v7b-merged` |
-| Qwen v7b LoRA (rank 64) | `exbtpy/alonso-qwen3-4b-lora-v7b` |
-| Qwen v7b merged, bf16 | `exbtpy/alonso-qwen3-4b-v7b-merged` |
-| Live demo, both merged models (private ZeroGPU Space) | [`exbtpy/alonso-demo`](https://huggingface.co/spaces/exbtpy/alonso-demo) |
-| Training data | Hugging Face dataset repo: not created yet |
-
-<!-- TODO before publishing: confirm each repo is public and the dataset repo exists. -->
+| Gemma v7b LoRA (rank 64) | [`exbtpy/alonso-gemma4-e4b-lora-v7b`](https://huggingface.co/exbtpy/alonso-gemma4-e4b-lora-v7b) |
+| Gemma v7b merged, bf16 | [`exbtpy/alonso-gemma4-e4b-v7b-merged`](https://huggingface.co/exbtpy/alonso-gemma4-e4b-v7b-merged) |
+| Qwen v7b LoRA (rank 64) | [`exbtpy/alonso-qwen3-4b-lora-v7b`](https://huggingface.co/exbtpy/alonso-qwen3-4b-lora-v7b) |
+| Qwen v7b merged, bf16 | [`exbtpy/alonso-qwen3-4b-v7b-merged`](https://huggingface.co/exbtpy/alonso-qwen3-4b-v7b-merged) |
+| Live demo, both merged models (ZeroGPU Space) | [`exbtpy/alonso-demo`](https://huggingface.co/spaces/exbtpy/alonso-demo) |
+| Training data | [`exbtpy/alonso-tutor-sft`](https://huggingface.co/datasets/exbtpy/alonso-tutor-sft) |
 
 ## Third-party materials
 
@@ -169,7 +167,7 @@ Serving: the adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA 
 
 - Modal. All Halo training (SFT and DPO, Halo 1.3.0, one H200), the rule-score evals, the general check (L40S), the self-distillation step for v7b, the final clean-container rerun, and the private live demo (one L4, scaling to zero after 180 s idle, behind a password). We used Modal because it runs the public Halo image directly and bills by the second, which suited many short runs. Recorded costs: $2.94 for the v6b runs and general check (`RESULTS_v6b.md`), $3.50 for v7 and Qwen v7b, $1.58 for Gemma v7b, and about $2.39 for the final rerun (`alonso/train/results_v7/RESULTS_v7.md`, `alonso/train/results_v7/RESULTS_final.md`). Earlier data generation and training runs also ran on Modal.
 - OpenRouter. The v5 data generator and data judges, and the LLM judge for the evals. Recorded judge costs: about $1.38 for v6b (`RESULTS_v6b.md`), and about $0.96 (Qwen v7b) and $0.45 (Gemma v7b) for v7b (`alonso/train/results_v7/RESULTS_v7.md`). The data-generation cost is logged in `alonso/data/README_v5.md`.
-- Hugging Face. Hosting for the adapters, the merged weights and, once published, the dataset and this writeup.
+- Hugging Face. Hosting for the adapters, the merged weights, the dataset, the demo Space and this writeup.
 
 ## Limits
 

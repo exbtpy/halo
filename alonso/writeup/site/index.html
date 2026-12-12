@@ -202,16 +202,15 @@ python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 -
 <p>The adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA rank of 16 and refuses them, so serve with <code>--enable-lora --max-lora-rank 64</code>. There are also merged bf16 weights for both models, which vLLM loads with no LoRA flags. On one H200, the merged models gave the same 80 generations as the adapters for seed 0.</p>
 
 <h2 id="artifacts">Models and data</h2>
-<!-- TODO before publishing: confirm each repo is public and the dataset repo exists, then turn these into links. -->
 <div class="table-wrap"><table>
   <thead><tr><th>Artifact</th><th class="wrap">Where</th></tr></thead>
   <tbody>
-    <tr><td>Gemma v7b LoRA (rank 64)</td><td class="wrap"><code>exbtpy/alonso-gemma4-e4b-lora-v7b</code></td></tr>
-    <tr><td>Gemma v7b merged, bf16</td><td class="wrap"><code>exbtpy/alonso-gemma4-e4b-v7b-merged</code></td></tr>
-    <tr><td>Qwen v7b LoRA (rank 64)</td><td class="wrap"><code>exbtpy/alonso-qwen3-4b-lora-v7b</code></td></tr>
-    <tr><td>Qwen v7b merged, bf16</td><td class="wrap"><code>exbtpy/alonso-qwen3-4b-v7b-merged</code></td></tr>
-    <tr><td>Live demo, both merged models (private ZeroGPU Space)</td><td class="wrap"><a href="https://huggingface.co/spaces/exbtpy/alonso-demo"><code>exbtpy/alonso-demo</code></a></td></tr>
-    <tr><td>Training data</td><td class="wrap">Hugging Face dataset repo: not created yet</td></tr>
+    <tr><td>Gemma v7b LoRA (rank 64)</td><td class="wrap"><a href="https://huggingface.co/exbtpy/alonso-gemma4-e4b-lora-v7b"><code>exbtpy/alonso-gemma4-e4b-lora-v7b</code></a></td></tr>
+    <tr><td>Gemma v7b merged, bf16</td><td class="wrap"><a href="https://huggingface.co/exbtpy/alonso-gemma4-e4b-v7b-merged"><code>exbtpy/alonso-gemma4-e4b-v7b-merged</code></a></td></tr>
+    <tr><td>Qwen v7b LoRA (rank 64)</td><td class="wrap"><a href="https://huggingface.co/exbtpy/alonso-qwen3-4b-lora-v7b"><code>exbtpy/alonso-qwen3-4b-lora-v7b</code></a></td></tr>
+    <tr><td>Qwen v7b merged, bf16</td><td class="wrap"><a href="https://huggingface.co/exbtpy/alonso-qwen3-4b-v7b-merged"><code>exbtpy/alonso-qwen3-4b-v7b-merged</code></a></td></tr>
+    <tr><td>Live demo, both merged models (ZeroGPU Space)</td><td class="wrap"><a href="https://huggingface.co/spaces/exbtpy/alonso-demo"><code>exbtpy/alonso-demo</code></a></td></tr>
+    <tr><td>Training data</td><td class="wrap"><a href="https://huggingface.co/datasets/exbtpy/alonso-tutor-sft"><code>exbtpy/alonso-tutor-sft</code></a></td></tr>
   </tbody>
 </table></div>
 
@@ -228,7 +227,7 @@ python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 -
 <ul class="plain">
   <li><strong>Modal.</strong> All Halo training (SFT and DPO, Halo 1.3.0, one H200), the rule-score evals, the general check (L40S), the self-distillation step for v7b, the final clean-container rerun, and the private live demo (one L4, scaling to zero after 180 s idle, behind a password). We used Modal because it runs the public Halo image directly and bills by the second, which suited many short runs. Recorded costs: $2.94 for the v6b runs and general check (<code>RESULTS_v6b.md</code>), $3.50 for v7 and Qwen v7b, $1.58 for Gemma v7b, and about $2.39 for the final rerun (<code>alonso/train/results_v7/RESULTS_v7.md</code>, <code>alonso/train/results_v7/RESULTS_final.md</code>). Earlier data generation and training runs also ran on Modal.</li>
   <li><strong>OpenRouter.</strong> The v5 data generator and data judges, and the LLM judge for the evals. Recorded judge costs: about $1.38 for v6b (<code>RESULTS_v6b.md</code>), and about $0.96 (Qwen v7b) and $0.45 (Gemma v7b) for v7b (<code>alonso/train/results_v7/RESULTS_v7.md</code>). The data-generation cost is logged in <code>alonso/data/README_v5.md</code>.</li>
-  <li><strong>Hugging Face.</strong> Hosting for the adapters, the merged weights and, once published, the dataset and this writeup.</li>
+  <li><strong>Hugging Face.</strong> Hosting for the adapters, the merged weights, the dataset, the demo Space and this writeup.</li>
 </ul>
 
 <h2 id="limits">Limits</h2>

@@ -1,15 +1,16 @@
-# Alonso training data: datasheet (v7b, DRAFT, private)
+# Alonso training data: datasheet (v7b)
 
-Training data for Alonso, iAmerica's bilingual ES/EN tutor, built by iAmerica Labs for the White Circle Halo Competition. Owner: exbtpy. Private until the owner approves a public release; no Hugging Face dataset repo exists yet.
+Training data for Alonso, iAmerica's bilingual ES/EN tutor, built by iAmerica Labs for the White Circle Halo Competition. Owner: exbtpy. Published as the Hugging Face dataset https://huggingface.co/datasets/exbtpy/alonso-tutor-sft (the files behind the submitted models, plus the eval prompts). File paths below refer to the project repository, branch `work`.
 
 ## Files behind the submitted models
 
 | File | Rows | Used by |
 |---|---|---|
 | `train_v5.jsonl` | 919 | v5 persona SFT, the first stage of both v7b models |
-| `train_v7b_gemma.jsonl` (branch `ftl/v7`) | 897 | Gemma v7b instruction-following SFT |
-| `train_v7b_qwen.jsonl` (branch `ftl/v7`) | 905 | Qwen v7b instruction-following SFT |
+| `train_v7b_gemma.jsonl` | 897 | Gemma v7b instruction-following SFT |
+| `train_v7b_qwen.jsonl` | 905 | Qwen v7b instruction-following SFT |
 | `eval_prompts.jsonl` | 50 | held-out eval prompts, never trained on |
+| `probes_academic.jsonl` (in `eval/compare/` of the project repository) | 30 | academic probes used with the eval prompts for the 80-prompt rule score |
 
 The `source` label `claude_targeted_v4` on the targeted rows was renamed to `targeted_v4` after training. This is metadata only; the training content is unchanged.
 
@@ -33,7 +34,7 @@ Alonso's Spanish is transcreated into natural Mexican Spanish with tú. The shar
 
 ## v7b instruction-following rows
 
-Built on branch `ftl/v7` (`v7/build_if_v7.py`, `v7/gen_selfdistill_modal.py`, `v7/build_v7b.py`).
+Built with (`v7/build_if_v7.py`, `v7/gen_selfdistill_modal.py`, `v7/build_v7b.py`).
 
 - **Prompts:** 460 prompts from `allenai/tulu-3-sft-personas-instruction-following`, license **ODC-BY 1.0**, which requires attribution. Prompts that overlapped the IFEval test set were removed before selection; the check is in `v7/decontam_ifeval.md`.
 - **Answers:** the dataset's reference answers are not used. Each base model (`google/gemma-4-E4B-it`, `Qwen/Qwen3-4B-Instruct-2507`) answered the prompts itself, greedy, no system prompt. Answers that failed an automatic constraint check or named an AI model or provider were dropped: Gemma kept 437 of 460 and Qwen kept 445.
@@ -48,7 +49,7 @@ An earlier attempt (v7, `train_v7.jsonl`) trained on Tulu-3's reference answers 
 
 ## Overlap with evaluation data
 
-- The final training files have zero exact, normalised or near-duplicate (Jaccard ≥ 0.5) hits against the eval prompts, the academic probes, the fresh held-out items, IFEval, GSM8K and MMLU. 22 of the 50 eval prompts share a templated phrase of eight or more words with `train_v5.jsonl`; no prompt is duplicated. Report: `../eval/contamination_report_final.md` (branch `ftl/v7`).
+- The final training files have zero exact, normalised or near-duplicate (Jaccard ≥ 0.5) hits against the eval prompts, the academic probes, the fresh held-out items, IFEval, GSM8K and MMLU. 22 of the 50 eval prompts share a templated phrase of eight or more words with `train_v5.jsonl`; no prompt is duplicated. Report: `../eval/contamination_report_final.md`.
 - **Disclosed overlap.** Train row `g0360` has the learner turn "Sí, por favor. ¿Qué es un prompt?", which is identical after normalisation to a learner turn inside the reference dialogue of eval prompt `g0029`. It is a generic follow-up, not the eval prompt's first turn (the turn models are scored on), and the rest of the two dialogues differ. The row is kept unchanged.
 - No row in `train_v5.jsonl` covers the myth tested by probe `pfp07`; the one generated row that did was removed (`README_v5.md`).
 
@@ -65,4 +66,11 @@ The audit also lists 11 minor copy issues, such as pseudo-corrections and one Sp
 
 - All tutor dialogues are synthetic. People read samples of the rows, and no native Mexican Spanish speaker has reviewed the whole set.
 - Rule checks and LLM judges can miss a wrong correction or a muddled explanation; the manual samples found a few of each.
-- The crisis dialogues cite a Mexican helpline number that is also in the system prompt. The first datasheet marked it for verification before release, and this draft does not record that the check was done.
+- The crisis dialogues cite a Mexican helpline number that is also in the system prompt. The first datasheet marked it for verification before release, and this datasheet does not record that the check was done.
+
+## License and attribution
+
+- The dataset is released under **ODC-BY 1.0** (attribution required).
+- The 460 instruction-following prompts in the v7b files come from **allenai/tulu-3-sft-personas-instruction-following** (Allen Institute for AI, ODC-BY 1.0). The replies paired with them are the base models' own answers, not Tulu's reference answers.
+- The tutor dialogues (train_v5.jsonl, eval_prompts.jsonl) were written by iAmerica Labs with generator models listed above. Check the terms of the generator model providers before reusing those rows to train other models.
+- The training rows contain the contact address info@iamerica.app, because it is part of Alonso's system prompt. Example learner emails in the dialogues are made up.

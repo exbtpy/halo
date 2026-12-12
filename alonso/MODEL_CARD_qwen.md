@@ -1,6 +1,6 @@
 # Model card: Alonso, Qwen tutor (Qwen3-4B-Instruct-2507 LoRA, v7b)
 
-**Status.** The repos named here stay private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-hf` track). Owner: exbtpy. The Gemma tutor, trained on the same data with the same recipe, is described in `MODEL_CARD_gemma.md`.
+**Status.** The repos named here are public on Hugging Face. Built by iAmerica Labs for the White Circle Halo Competition (`ft-hf` track). Owner: exbtpy. The Gemma tutor, trained on the same data with the same recipe, is described in `MODEL_CARD_gemma.md`.
 
 Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America: English practice from A1 to B2, study help and course guidance.
 

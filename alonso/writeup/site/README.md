@@ -17,4 +17,4 @@ The writeup for Alonso, iAmerica's bilingual Spanish/English tutor, post-trained
 
 The page source lives in `alonso/writeup/site/` of the project repository, and `alonso/writeup/WRITEUP.md` holds the same text.
 
-<!-- Space: iamerica-labs/alonso-writeup (private). Keep index.html and WRITEUP.md in step. -->
+<!-- Space: iamerica-labs/alonso-writeup. Keep index.html and WRITEUP.md in step. -->

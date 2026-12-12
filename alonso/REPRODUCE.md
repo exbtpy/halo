@@ -2,7 +2,7 @@
 
 Run commands from the Halo repository root. The v7b training files live on `origin/ftl/v7`; the final submission branches must include the corresponding code and data. Halo 1.3.0 ran on Modal with one H200 for the v5-and-later training runs.
 
-The adapter and training-data repositories are private while the owner reviews these drafts. The scoring commands below need the model repositories to be public before a clean rerun without credentials. Keep outputs outside the checkout.
+The adapter, merged-model and training-data repositories are public on Hugging Face, so the commands below run without credentials. Keep outputs outside the checkout.
 
 In both manifests, `run.command` is a base-safe Halo and CUDA smoke: `python3 -c "import halo, torch; print(torch.cuda.get_device_name(0))"`. It does not train or score a model. Its exact runtime was not recorded, so `run.minutes` stays unset. The full model scoring command is in `finetune.eval_command`.
 

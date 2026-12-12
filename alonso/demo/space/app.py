@@ -1,6 +1,6 @@
 """Alonso demo on ZeroGPU: the merged v7b Gemma 4 E4B and Qwen3 4B tutors behind one model picker.
 
-Both merged repos are private: the Space reads them with its HF_TOKEN secret (a read-only token).
+Both merged repos are public. HF_TOKEN is optional (only needed if the repos are ever made private again).
 """
 import os
 from pathlib import Path

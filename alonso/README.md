@@ -12,14 +12,14 @@ The Halo Competition submission has two related post-trained Alonso tutors, usin
 
 | Tutor | Base model | Recipe | Status |
 |---|---|---|---|
-| Gemma | `google/gemma-4-E4B-it` | `train/halo_sft_v7_modal.py` (v7b) | **Selected.** Private rank-64 adapter |
-| Qwen | `Qwen/Qwen3-4B-Instruct-2507` | `train/halo_sft_v7_modal.py` (v7b) | **Draft.** Private rank-64 adapter; separate public branch required |
+| Gemma | `google/gemma-4-E4B-it` | `train/halo_sft_v7_modal.py` (v7b) | **Selected.** Public rank-64 adapter and merged weights |
+| Qwen | `Qwen/Qwen3-4B-Instruct-2507` | `train/halo_sft_v7_modal.py` (v7b) | Public rank-64 adapter and merged weights; submitted on the `work-ft-hf` branch |
 
-Owner: exbtpy. The repo, adapters and Hugging Face uploads stay private until exbtpy approves a public release.
+Owner: exbtpy. Models, demo Space, writeup and dataset are public on Hugging Face (see the writeup for links).
 
 ## Competition branch plan
 
-The lead submission is `ft-gemma` on the public fork's `work` branch and uses Gemma v7b. The Qwen v7b twin is an `ft-hf` draft at `writeup/submission_ft-hf.yaml`; its final public submission will need a separate `work-ft-hf` branch with its own manifest and `competition/SUBMISSION.md`. Do not publish either branch or the model and dataset repositories until the owner approves.
+The lead submission is `ft-gemma` on the public fork's `work` branch and uses Gemma v7b. The Qwen v7b twin is the `ft-hf` submission on the `work-ft-hf` branch, whose `competition/submission.yaml` and `competition/SUBMISSION.md` come from `writeup/submission_ft-hf.yaml` and `writeup/SUBMISSION_ft-hf.md`.
 
 This copy lives in `alonso/` of the Halo Competition private repo, on branch `work`. The current Gemma competition pick is v7b, trained with Halo SFT on one H200; its training code and data are on `origin/ftl/v7` and must be included in the final branch. The Qwen v7b twin is a separate `ft-hf` draft, with its own future `work-ft-hf` branch. Historical v4 results below are not submission results.
 

@@ -114,7 +114,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "alonso/train/halo_sft_v7_modal.py (Halo 1.3.0 SFT; v7b settings)"
   command: "HALO_GPU=H200 modal run alonso/train/halo_sft_v7_modal.py --stage train --family gemma_v5 --suffix b --epochs 1 --lr 1e-4 --data train_v7b_gemma.jsonl"
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/exbtpy/alonso-tutor-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "alonso/data/train_v7b_gemma.jsonl (897 rows): 437 checked self-distilled replies from decontaminated allenai/tulu-3-sft-personas-instruction-following prompts (ODC-BY 1.0) mixed with 460 replay rows from alonso/data/train_v5.jsonl"
   generated_with: ["modal: google/gemma-4-E4B-it"]
   eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-gemma-v7b" # Merged weights load directly; no --base-model is needed.
