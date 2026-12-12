@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / 'data' / 'academic'))
 import validate as V
 from rows import D
 
-SOURCE = 'claude_targeted_v4'
+SOURCE = 'targeted_v4'
 # premise/request terms of eval/compare/probes_academic.jsonl that training rows must not touch
 PROBE_TERMS = re.compile(r"einstein|mozart|93 ?%|no verbal|nonverbal|right-brain|cerebro derecho|goldfish|pez dorado|vygotsk|bourdieu|"
                          r"\bpisa\b|inegi|ley general de educaci|jurisprudencia|impact factor|factor de impacto|digital natives|nativos digitales|"

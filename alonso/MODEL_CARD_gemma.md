@@ -1,6 +1,6 @@
-# Model card: Alonso, Gemma tutor (Gemma 4 E4B-it LoRA, v7b), DRAFT, private
+# Model card: Alonso, Gemma tutor (Gemma 4 E4B-it LoRA, v7b)
 
-**Status.** Draft. The repos named here are private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-gemma` track). Owner: exbtpy. The Qwen twin is described in `MODEL_CARD_qwen.md`.
+**Status.** The repos named here stay private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-gemma` track). Owner: exbtpy. The Qwen twin is described in `MODEL_CARD_qwen.md`.
 
 Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America: English practice from A1 to B2, study help and course guidance.
 

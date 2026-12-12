@@ -1,6 +1,6 @@
 # Submission
 
-<!-- Draft for the ft-hf track. It becomes competition/SUBMISSION.md on the work-ft-hf branch of the public fork.
+<!-- For the ft-hf track. It becomes competition/SUBMISSION.md on the work-ft-hf branch of the public fork.
 One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
 update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
 

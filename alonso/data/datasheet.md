@@ -11,6 +11,8 @@ Training data for Alonso, iAmerica's bilingual ES/EN tutor, built by iAmerica La
 | `train_v7b_qwen.jsonl` (branch `ftl/v7`) | 905 | Qwen v7b instruction-following SFT |
 | `eval_prompts.jsonl` | 50 | held-out eval prompts, never trained on |
 
+The `source` label `claude_targeted_v4` on the targeted rows was renamed to `targeted_v4` after training. This is metadata only; the training content is unchanged.
+
 Every row is a multi-turn chat (`messages`: system, user, assistant, ...) ending on an assistant turn, with metadata columns such as `id`, `source`, `level`, `mode` and `kind`.
 
 ## `train_v5.jsonl`

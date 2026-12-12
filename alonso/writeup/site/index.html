@@ -8,13 +8,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- DRAFT, not published. Source: alonso/writeup/WRITEUP.md; keep the two in step. -->
+<!-- Source: alonso/writeup/WRITEUP.md; keep the two in step. -->
 <header class="site">
   <p class="eyebrow">iAmerica Labs · White Circle Halo Competition</p>
   <h1>Alonso, iAmerica's tutor on its own weights</h1>
   <p class="lede">We post-trained two small open models with Halo so that Alonso, iAmerica's bilingual Spanish/English tutor, runs on weights we own instead of a long system prompt on a hosted model.</p>
   <p class="meta"><span>Team lead: @exbtpy</span><span>Tracks: <code>ft-gemma</code> (lead, Gemma 4 E4B) and <code>ft-hf</code> (twin, Qwen3 4B)</span></p>
-  <p class="draft">Draft. Not published.</p>
 </header>
 
 <main>
@@ -59,7 +58,7 @@
 <p class="source">Source: <code>alonso/train/results_v7/RESULTS_v7.md</code></p>
 
 <h2 id="data">Data</h2>
-<p><code>train_v5.jsonl</code> holds 919 synthetic multi-turn dialogues. Every row carries the exact runtime system prompt plus the learner's level and, in some rows, a mode line. The rows cover everyday English practice, academic English (reading papers, abstracts, emails to professors, office hours, conference Q&amp;A, applications, citing) and targeted cases: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions and learners who never give a name. Rows were filtered by rule checks and by LLM judges before they were kept, and a sample was read in full by a person. The full method is in <code>alonso/data/datasheet.md</code>.</p>
+<p><code>train_v5.jsonl</code> holds 919 synthetic multi-turn dialogues. Every row carries the exact runtime system prompt plus the learner's level and, in some rows, a mode line. The rows cover everyday English practice, academic English (reading papers, abstracts, emails to professors, office hours, conference Q&amp;A, applications, citing) and targeted cases: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions and learners who never give a name. Rows were filtered by rule checks and by LLM judges before they were kept, and a sample was read in full by a person. The full method is in <code>alonso/data/datasheet.md</code>. The <code>source</code> label <code>claude_targeted_v4</code> on the targeted rows was renamed to <code>targeted_v4</code> after training; this is metadata only, and the training content is unchanged.</p>
 <p>For v7b we needed instruction-following data that would not pull the model away from its own style. We took 460 prompts from <code>allenai/tulu-3-sft-personas-instruction-following</code> (ODC-BY 1.0), after removing anything that overlapped the IFEval test prompts. We discarded the dataset's reference answers and had each base model answer the prompts itself, with greedy decoding and no system prompt. Answers that failed an automatic constraint check, or named an AI model or provider, were dropped. Gemma kept 437 of 460 and Qwen kept 445. Each set was mixed 1:1 with 460 replay rows from <code>train_v5</code>, giving 897 rows for Gemma and 905 for Qwen.</p>
 
 <h2 id="measured">How we measured</h2>
@@ -238,6 +237,7 @@ python3 alonso/eval/eval_submit.py --model google/gemma-4-E4B-it --seeds 0,1,2 -
   <li>A 100-row audit of <code>train_v5.jsonl</code> found two flawed rows that are still in the training data: one where the tutor states learner facts before the learner gives them (<code>g0590_c0</code>), and one that "corrects" a correct phrase and leaves the generator's own aside in the reply (<code>g1025</code>). <code>alonso/data/datasheet.md</code> describes both.</li>
   <li>The rule checks are cheap signals. A wrong correction of a correct sentence still needs a person or a judge to catch.</li>
   <li>Gemma v7b trails its base by 4.1 points on full IFEval strict.</li>
+  <li><strong>Qwen "I am hungry" error.</strong> In a demo test, Qwen v7b wrongly said that English "I am hungry" uses the verb "to have", carrying over Spanish "tengo hambre". This is a known error, and the model was not retrained to fix it.</li>
   <li>The judge is one model with one rubric, and the pairwise mode has a position bias.</li>
   <li>The general check uses subsets and one run per model. We do not know the judges' exact general suite.</li>
   <li>Alonso is text only. It is not meant for graded homework or exams.</li>

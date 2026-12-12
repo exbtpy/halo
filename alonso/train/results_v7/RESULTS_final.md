@@ -1,6 +1,6 @@
 # Alonso final judge-style rerun: Gemma v7b and Qwen v7b
 
-All times America/Mexico_City (CST, UTC-6), 2026-12-04. Cutoff: 2026-12-13, 11:59pm CET = 4:59pm Mexico City. Nothing here was made public; the adapters stay in private HF repos.
+All times America/Mexico_City (CST, UTC-6), 2026-12-04. Cutoff: 2026-12-13, 11:59 PM PT = 1:59am Dec 14 Mexico City. Nothing here was made public; the adapters stay in private HF repos.
 
 ## 1. Result in one table
 
