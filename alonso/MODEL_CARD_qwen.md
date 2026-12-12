@@ -1,6 +1,6 @@
-# Model card: Alonso, Qwen tutor (Qwen3-4B-Instruct-2507 LoRA, v7b), DRAFT, private
+# Model card: Alonso, Qwen tutor (Qwen3-4B-Instruct-2507 LoRA, v7b)
 
-**Status.** Draft. The repos named here are private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-hf` track). Owner: exbtpy. The Gemma tutor, trained on the same data with the same recipe, is described in `MODEL_CARD_gemma.md`.
+**Status.** The repos named here stay private until the owner approves a public release. Built by iAmerica Labs for the White Circle Halo Competition (`ft-hf` track). Owner: exbtpy. The Gemma tutor, trained on the same data with the same recipe, is described in `MODEL_CARD_gemma.md`.
 
 Alonso is iAmerica's bilingual ES/EN tutor for Spanish-speaking adults in higher education in Mexico and Latin America: English practice from A1 to B2, study help and course guidance.
 
@@ -71,6 +71,7 @@ On the full 541-prompt IFEval, v7b scores 81.9 strict / 86.0 loose against the b
 - **Rule checks** are cheap signals. A wrong correction of a correct sentence still needs a person or the judge to catch.
 - **Judge.** One judge model, one rubric; the pairwise mode can favour the first reply.
 - **Eval overlap.** No exact or near-duplicate overlap between training files and any eval set; 22 of the 50 eval prompts share a templated phrase of 8+ words with `train_v5`. See `data/datasheet.md` for the `g0360` / `g0029` note.
+- **Known error: "I am hungry".** In a demo test, Qwen v7b wrongly said that English "I am hungry" uses the verb "to have", carrying over Spanish "tengo hambre". This is a known error, and the model was not retrained to fix it.
 - **Scope.** Text only. Not for graded homework or exams.
 
 ## Behaviour it was trained for

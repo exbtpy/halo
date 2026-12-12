@@ -4,8 +4,6 @@ Team lead: @exbtpy
 
 Tracks: `ft-gemma` (lead, Gemma 4 E4B) and `ft-hf` (twin, Qwen3 4B). Built by iAmerica Labs for the White Circle Halo Competition.
 
-<!-- DRAFT. Not published. -->
-
 ## Why we did this
 
 iAmerica runs an education platform for Spanish-speaking adults in higher education in Mexico and Latin America. iAmerica Labs is the part of iAmerica that does research, open-source work and LLM training. This project is our first public piece of that work.
@@ -36,7 +34,7 @@ The v7b runs themselves were short: 278 s wall for Gemma and 190 s for Qwen (sou
 
 ## Data
 
-`train_v5.jsonl` holds 919 synthetic multi-turn dialogues. Every row carries the exact runtime system prompt plus the learner's level and, in some rows, a mode line. The rows cover everyday English practice, academic English (reading papers, abstracts, emails to professors, office hours, conference Q&A, applications, citing) and targeted cases: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions and learners who never give a name. Rows were filtered by rule checks and by LLM judges before they were kept, and a sample was read in full by a person. The full method is in `alonso/data/datasheet.md`.
+`train_v5.jsonl` holds 919 synthetic multi-turn dialogues. Every row carries the exact runtime system prompt plus the learner's level and, in some rows, a mode line. The rows cover everyday English practice, academic English (reading papers, abstracts, emails to professors, office hours, conference Q&A, applications, citing) and targeted cases: correct input that must be confirmed as correct, false premises, requests for invented citations, identity questions and learners who never give a name. Rows were filtered by rule checks and by LLM judges before they were kept, and a sample was read in full by a person. The full method is in `alonso/data/datasheet.md`. The `source` label `claude_targeted_v4` on the targeted rows was renamed to `targeted_v4` after training; this is metadata only, and the training content is unchanged.
 
 For v7b we needed instruction-following data that would not pull the model away from its own style. We took 460 prompts from `allenai/tulu-3-sft-personas-instruction-following` (ODC-BY 1.0), after removing anything that overlapped the IFEval test prompts. We discarded the dataset's reference answers and had each base model answer the prompts itself, with greedy decoding and no system prompt. Answers that failed an automatic constraint check, or named an AI model or provider, were dropped. Gemma kept 437 of 460 and Qwen kept 445. Each set was mixed 1:1 with 460 replay rows from `train_v5`, giving 897 rows for Gemma and 905 for Qwen.
 
@@ -179,6 +177,7 @@ Serving: the adapters are rank 64. Stock vLLM 0.32.0 defaults to a maximum LoRA 
 - A 100-row audit of `train_v5.jsonl` found two flawed rows that are still in the training data: one where the tutor states learner facts before the learner gives them (`g0590_c0`), and one that "corrects" a correct phrase and leaves the generator's own aside in the reply (`g1025`). `alonso/data/datasheet.md` describes both.
 - The rule checks are cheap signals. A wrong correction of a correct sentence still needs a person or a judge to catch.
 - Gemma v7b trails its base by 4.1 points on full IFEval strict.
+- **Qwen "I am hungry" error.** In a demo test, Qwen v7b wrongly said that English "I am hungry" uses the verb "to have", carrying over Spanish "tengo hambre". This is a known error, and the model was not retrained to fix it.
 - The judge is one model with one rubric, and the pairwise mode has a position bias.
 - The general check uses subsets and one run per model. We do not know the judges' exact general suite.
 - Alonso is text only. It is not meant for graded homework or exams.

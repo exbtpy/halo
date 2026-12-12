@@ -1,6 +1,6 @@
 # Demo video script (60 to 90 s)
 
-<!-- DRAFT. Not recorded, not published. The owner records it and decides where it goes (manifest section 6, partner.video). -->
+<!-- Recorded on 2026-12-12 as a 5:05 Loom video: https://www.loom.com/share/9444e40bab47442298e47d1c2da8f7c0 . The recorded video is longer than this 60 to 90 s plan. Where it goes is the owner's decision (manifest section 6, partner.video). -->
 
 Target length about 75 s. Voiceover is about 140 words, read at a normal pace; the rest of the time is the replies streaming in. Every number on screen comes from the results file named in the shot list; do not add others.
 
