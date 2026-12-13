@@ -119,7 +119,7 @@ finetune:
   generated_with: ["modal: google/gemma-4-E4B-it"]
   eval_command: "python3 alonso/eval/eval_submit.py --model exbtpy/alonso-gemma4-e4b-v7b-merged --seeds 0,1,2 --out /tmp/alonso-gemma-v7b" # Merged weights load directly; no --base-model is needed.
   eval_data: "alonso/data/eval_prompts.jsonl and alonso/eval/compare/probes_academic.jsonl"
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/iAmericaApp/status/2131943917553848563"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
